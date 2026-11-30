@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="../assets/myp.css?v=9f6d3011">
-<script src="../assets/theme.js?v=056d126c"></script>
+<link rel="stylesheet" href="../assets/myp.css?v=600126a5">
+<script src="../assets/theme.js?v=33d6745c"></script>
 <style>
 /* Organic Molecules Lab (MYP 5, Unit 5: Useful organic compounds), 2026-11-21. Hand-written page.
    Tabs: #build, #fractions, #isomers, #crack, #polymer, #plastics. window.ocDebug for testing. */.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
@@ -223,7 +223,7 @@ select.pick{font:800 .9rem var(--ui);border-radius:10px;padding:6px;border:2px s
     var gf = t === 1 ? 'CₙH₂ₙ₊₂' : t === 2 ? 'CₙH₂ₙ' : 'CₙH₂ₙ₋₂';
     msg.className = 'msg'; msg.innerHTML = (t === 1 ? '<b>Alkane</b>: saturated, single bonds only.' : t === 2 ? '<b>Alkene</b>: unsaturated, one C=C. It decolourises bromine water.' : '<b>Alkyne</b>: unsaturated, one triple bond.') + ' General formula ' + gf + ': with n = ' + n + ' that gives ' + f(n, h) + '.' + (t === 1 && n <= 10 ? ' Boiling point ' + BP[n] + ' °C.' : '');
   }
-  function segSet(id, v) { [].forEach.call($(id).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
+  function segSet(id, v) { if (!$(id)) return; [].forEach.call($(id).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
   $('b-n').addEventListener('input', function () { B.n = +this.value; B.add = null; bDraw(); });
   [].forEach.call($('b-type').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { B.t = +b.dataset.v; B.add = null; segSet('b-type', b.dataset.v); bDraw(); }); });
   [].forEach.call($('b-add').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { B.add = b.dataset.a; bDraw(); }); });

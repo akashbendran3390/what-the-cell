@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="../assets/myp.css?v=9f6d3011">
-<script src="../assets/theme.js?v=056d126c"></script>
+<link rel="stylesheet" href="../assets/myp.css?v=600126a5">
+<script src="../assets/theme.js?v=33d6745c"></script>
 <style>
 /* Flight Lab (MYP 5, Unit 6: Flight), 2026-11-21. Hand-written page. g = 9.8 N/kg, air 1.29 kg/m3 (the unit's values).
    Tabs: #forces, #density, #pressure, #depth, #buoyancy, #balloon, #wing, #momentum. window.flDebug for testing. */
@@ -230,7 +230,7 @@ svg text{font-family:ui-sans-serif,system-ui,sans-serif}
     svg.appendChild(svgEl('polygon', { points: x2 + ',' + y2 + ' ' + (hx - uy * 9) + ',' + (hy + ux * 9) + ' ' + (hx + uy * 9) + ',' + (hy - ux * 9), fill: col }));
     if (label) { var lx = x2 + ux * 16 + (Math.abs(uy) > 0.5 ? 0 : 0), ly = y2 + uy * 16 + 4; txt(svg, lx + (Math.abs(ux) > 0.5 ? ux * 30 : 0), ly + (Math.abs(uy) > 0.5 ? (uy > 0 ? 8 : -2) : 0), label, { fill: col, bold: true, size: 13 }); }
   }
-  function segSet(id, v) { [].forEach.call($(id).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
+  function segSet(id, v) { if (!$(id)) return; [].forEach.call($(id).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
   function segOn(id, fn) { [].forEach.call($(id).querySelectorAll('button'), function (b) { b.addEventListener('click', function () { segSet(id, b.dataset.v); fn(b.dataset.v); }); }); }
   function fmt(n, dp) { var s = Number(n).toFixed(dp === undefined ? 0 : dp); var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return p.join('.'); }
   function slider(host, id, label, unit, min, max, step, val, fn) { var d = document.createElement('div'); d.innerHTML = '<label for="' + id + '">' + label + ': <b id="' + id + 'o"></b> ' + unit + '</label><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '">'; host.appendChild(d); $(id).addEventListener('input', fn); return $(id); }

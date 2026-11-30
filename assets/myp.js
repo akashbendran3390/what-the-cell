@@ -65,34 +65,45 @@
     Array.prototype.forEach.call(thumbs.children, function (b, j) { b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
     var c = thumbs.children[i]; if (c) thumbs.scrollLeft = c.offsetLeft - thumbs.clientWidth / 2 + 46;
   }
-  // Answers to the "Working with data" slides (answers.json beside the slides, 2026-11-26): each stays hidden until clicked
+  // Answers under the slide (2026-11-26 data slides; 2026-11-30 every question on every slide, from qa.json):
+  // each question is a button, and its answer opens under it when clicked
   var answers = {}, ansBox = document.createElement('div'); ansBox.className = 'm-answers'; ansBox.hidden = true;
   withBox.parentNode.insertBefore(ansBox, withBox.nextSibling);
+  function fmt(s) { return esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>'); }
   function paintAnswers() {
     var d = answers[i + 1]; ansBox.innerHTML = ''; ansBox.hidden = !d; if (!d) return;
     var head = document.createElement('div'); head.className = 'ma-head';
-    head.innerHTML = '<span class="lab">Answers for this slide</span>';
-    var items = [];
+    head.innerHTML = '<span class="lab">Questions on this slide</span><span class="ma-hint">Try it first, then click a question to check your answer.</span>';
+    var items = [], list = document.createElement('ol'); list.className = 'ma-list';
     d.q.forEach(function (x, j) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ma-btn'; b.setAttribute('aria-expanded', 'false');
-      b.textContent = 'Answer ' + (j + 1); b.title = x[0];
-      var p = document.createElement('div'); p.className = 'ma-text'; p.hidden = true;
-      var tag = /^\d+$/.test(String(x[1])) ? ' [' + x[1] + ']' : ' (level ' + x[1] + ')';
-      p.innerHTML = '<b>' + (j + 1) + '. ' + esc(x[0]) + esc(tag) + '</b><p>' + esc(x[2]) + '</p>';
-      b.addEventListener('click', function () { var open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open); b.classList.toggle('open', open); });
-      head.appendChild(b); items.push([b, p]);
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ma-q'; b.setAttribute('aria-expanded', 'false');
+      var tag = x[1] === '' || x[1] == null ? '' : (/^\d+$/.test(String(x[1])) ? ' [' + x[1] + ']' : ' (level ' + x[1] + ')');
+      b.innerHTML = '<span class="ma-qt">' + fmt(x[0]) + esc(tag) + '</span><span class="ma-show">Show answer</span>';
+      var p = document.createElement('div'); p.className = 'ma-text'; p.hidden = true; p.innerHTML = '<p>' + fmt(x[2]) + '</p>';
+      b.addEventListener('click', function () { var open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open); b.classList.toggle('open', open); b.querySelector('.ma-show').textContent = open ? 'Hide answer' : 'Show answer'; });
+      li.appendChild(b); li.appendChild(p); list.appendChild(li); items.push([b, p]);
     });
-    var all = document.createElement('button'); all.type = 'button'; all.className = 'ma-btn ma-all'; all.textContent = 'Show all';
-    all.addEventListener('click', function () {
-      var open = items.some(function (t) { return t[1].hidden; });
-      items.forEach(function (t) { t[1].hidden = !open; t[0].setAttribute('aria-expanded', open); t[0].classList.toggle('open', open); });
-      all.textContent = open ? 'Hide all' : 'Show all';
-    });
-    head.appendChild(all); ansBox.appendChild(head);
-    items.forEach(function (t) { ansBox.appendChild(t[1]); });
+    if (items.length > 1) {
+      var all = document.createElement('button'); all.type = 'button'; all.className = 'ma-btn ma-all'; all.textContent = 'Show all answers';
+      all.addEventListener('click', function () {
+        var open = items.some(function (t) { return t[1].hidden; });
+        items.forEach(function (t) { t[1].hidden = !open; t[0].setAttribute('aria-expanded', open); t[0].classList.toggle('open', open); t[0].querySelector('.ma-show').textContent = open ? 'Hide answer' : 'Show answer'; });
+        all.textContent = open ? 'Hide all answers' : 'Show all answers';
+      });
+      head.appendChild(all);
+    }
+    ansBox.appendChild(head); ansBox.appendChild(list);
   }
-  if (window.fetch) fetch(base + '../answers.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { answers = j || {}; paintAnswers(); }).catch(function () {});
-  viewer.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+  function markThumbs() {
+    Array.prototype.forEach.call(thumbs.children, function (b, j) { if (answers[j + 1] && !b.querySelector('.qa')) { var q = document.createElement('b'); q.className = 'qa'; q.title = 'Answers under this slide'; q.textContent = '?'; b.appendChild(q); } });
+  }
+  function load(u) { return window.fetch ? fetch(u).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }) : Promise.resolve({}); }
+  if (window.fetch && window.Promise) Promise.all([load(base + '../answers.json'), load(base + '../qa.json')]).then(function (r) {
+    var m = {};
+    [r[1] || {}, r[0] || {}].forEach(function (src) { Object.keys(src).forEach(function (k) { if (!m[k]) m[k] = { t: src[k].t, q: [] }; m[k].q = m[k].q.concat(src[k].q || []); }); });
+    answers = m; markThumbs(); paintAnswers();
+  });  viewer.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
   viewer.querySelector('.next').addEventListener('click', function () { show(i + 1); });
   range.addEventListener('input', function () { show(range.value - 1); });
   img.addEventListener('click', function () { show(i + 1); });

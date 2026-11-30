@@ -296,3 +296,23 @@ a.lesson:hover .l-pic{filter:saturate(1.15) brightness(1.05)}
 
 /* MYP 2 planned units (2026-11-30) */
 .upane-plan{padding:24px 26px}.upane-plan h3{margin:.2em 0 .5em}.upane-plan .up-tag{margin:0;font:700 .85rem var(--ui);opacity:.8}.upane-plan .up-soi{font-size:1.05rem;line-height:1.5;border-left:4px solid var(--c,#5F3DB8);padding-left:12px}.upane-plan .up-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 22px}.upane-plan h4{margin:.6em 0 .3em}.upane-plan ul{margin:0;padding-left:1.1em}.upane-plan li{margin:.2em 0}
+/* Questions on this slide (2026-11-30): every question is a button that opens its answer */
+.ma-hint{font:600 .85rem var(--ui);color:var(--muted)}
+.ma-head .ma-all{margin-left:auto}
+.ma-list{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:6px}
+.ma-q{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;font:600 15px/1.4 var(--ui);color:#2A1D5E;background:#fff;border:1px solid #D9D2F2;border-left:5px solid #5F3DB8;border-radius:10px;padding:8px 12px;cursor:pointer}
+.ma-q:hover{border-color:#5F3DB8}
+.ma-q .ma-qt{flex:1}
+.ma-q .ma-qt b{font-weight:800}
+.ma-show{flex:none;font:800 .78rem var(--ui);color:#fff;background:#5F3DB8;border-radius:99px;padding:3px 10px;margin-top:1px;white-space:nowrap}
+.ma-q.open{border-left-color:#B0356F}
+.ma-q.open .ma-show{background:#B0356F}
+.ma-list .ma-text{margin:4px 0 2px 14px}
+.ma-text p b{display:inline;color:inherit;margin:0}
+.thumbs button{position:relative}
+.thumbs button .qa{position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#B0356F;color:#fff;font:800 12px/18px var(--ui);text-align:center}
+:root[data-theme="dark"] .ma-q{background:#24204A;color:#EEEAFB;border-color:#3C3570}
+:root[data-theme="dark"] .ma-text{background:#1B1838;color:#EEEAFB}
+.viewer:fullscreen .ma-q,.viewer.fill .ma-q{font-size:18px;background:#2A2660;color:#fff;border-color:#4A4290}
+.viewer:fullscreen .ma-hint,.viewer.fill .ma-hint{color:#C9C3F0}
+@media (max-width:600px){.ma-q{flex-direction:column;gap:4px}.ma-hint{display:block;width:100%}}

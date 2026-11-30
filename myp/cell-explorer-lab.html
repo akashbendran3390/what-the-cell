@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- seo -->
+<meta name="description" content="Cell Explorer Lab. Focus a microscope, calculate magnification, sort prokaryotes and eukaryotes, make a slide, build animal and plant cells, race particles, watch osmosis, blow up a yeast balloon and match specialised cells. MYP Science resources from What the Cell.">
+<link rel="canonical" href="https://whatthecell.org/myp/cell-explorer-lab.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#2A1D5E">
+<meta property="og:site_name" content="What the Cell">
+<meta property="og:title" content="Cell Explorer Lab | What the Cell">
+<meta property="og:description" content="Cell Explorer Lab. Focus a microscope, calculate magnification, sort prokaryotes and eukaryotes, make a slide, build animal and plant cells, race particles, watch osmosis, blow up a yeast balloon and match specialised cells. MYP Science resources from What the Cell.">
+<meta property="og:url" content="https://whatthecell.org/myp/cell-explorer-lab.html">
+<meta property="og:image" content="https://whatthecell.org/logo-512.png">
+<!-- /seo -->
+<title>Cell Explorer Lab | What the Cell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="../assets/myp.css?v=9f6d3011">
+<script src="../assets/theme.js?v=056d126c"></script>
+<style>
+/* MYP 2 lab (2026-11-30): shared lab styles copied from molecules-lab.html by build-myp1-labs.ps1. */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{font:800 .95rem var(--ui);border:0;border-radius:14px;padding:10px 14px;cursor:pointer;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+.tabs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;margin-right:6px;background:var(--c);color:#fff;font-size:.85rem}
+.tabs button[aria-selected="true"] span{background:#fff;color:var(--c)}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:#fff;color:#1E0E4A;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px;min-width:0}
+.stagebox svg,.stagebox canvas{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel[hidden]{display:none}
+.intro{margin:0 0 14px;max-width:75ch}
+.msg{border-radius:18px;padding:12px 14px;background:var(--soft);border-left:7px solid var(--c,var(--sky));font-size:.98rem}
+.msg.good{--c:var(--mint)}.msg.bad{--c:var(--coral)}.msg.warn{--c:var(--tang)}
+.ctl{display:grid;gap:10px}
+.ctl label,.lbl{font:800 .85rem var(--ui);color:var(--muted);display:block}
+.ctl input[type=range]{width:100%;accent-color:var(--sky)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{font:800 .86rem var(--ui);border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn2{font:800 .95rem var(--ui);border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:var(--sky);color:#fff}
+.btn2.alt{background:var(--mint)}.btn2.warm{background:var(--tang)}.btn2.ghost{background:var(--soft);color:var(--ink)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:#1E0E4A;color:#8ADFDA;border-radius:14px;padding:8px 12px;font:800 1.15rem/1.15 ui-monospace,monospace;min-width:0}
+.stats small{display:block;font:700 .7rem var(--ui);color:#C9B8F5;text-transform:uppercase;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+table.t th{font:800 .78rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:6px;align-items:center}
+.ans input{font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.ans input.ok{border-color:var(--mint)}.ans input.no{border-color:var(--coral)}
+.eq{font:700 1.02rem/1.6 ui-monospace,monospace;background:var(--soft);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.hessrow{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--surface)}
+.hessrow select{font:800 .9rem var(--ui);border-radius:10px;padding:6px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.hessrow .eq{background:transparent;padding:0;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.rx{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:9px 11px;cursor:pointer}
+.rx b{display:block;font:800 .92rem var(--ui)}.rx small{color:var(--muted);font-size:.8rem}
+.rx[aria-pressed="true"]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--surface))}
+.why{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+sub,sup{font-size:.72em}
+.flame{transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) scaleX(.92)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.challenge{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.challenge .seg{display:inline-flex}
+.challenge .why{margin:0;flex-basis:100%}
+.ans1{display:inline-flex;gap:6px}.ans1 input{width:6rem;font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line)}
+.plist{display:grid;gap:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 5.2rem;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 2px;font-size:.92rem}
+.prow small{color:#6B6390}.prow input[type=range]{width:100%;accent-color:#5F3DB8}
+@media (max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 5rem}.prow input[type=range]{grid-column:1/-1;grid-row:2}}
+.stagebox .seg button{font-size:.8rem}
+.eqbig{font:700 1.15rem/2.2 ui-monospace,monospace;text-align:center;padding:8px 0 4px;overflow-x:auto}
+.co{display:inline-flex;align-items:center;gap:2px;margin-right:2px;vertical-align:middle}
+.co button{font:800 .8rem var(--ui);border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;background:var(--soft);color:var(--ink)}
+.co b{min-width:14px;text-align:center;color:#B0356F}
+#d-list .prow{grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr)}
+table.t{margin:0}
+.rbox{display:block;width:100%;height:190px;border:0;border-radius:16px;font:800 1.3rem var(--ui);background:#2E7DB8;color:#fff;cursor:pointer;margin-bottom:10px}.rbox.wait{background:#B5532A}.rbox.go{background:#4CA64C}
+.chip input{margin-right:5px;vertical-align:middle}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="m-band has-pic" style="--band1:#1F7A7A;--band2:#B0356F;--band3:#2A1D5E;--band-pic:url('art/myp/myp2-cells-chloro-b.jpg')">
+  <div class="m-wrap">
+    <header class="m-head">
+      <a class="m-mark" href="../index.html">What the Cell</a>
+      <nav class="m-nav site-nav" aria-label="MYP"><a href="../index.html">Home</a><a href="../myp.html">Overview</a><a href="../myp-science.html">MYP Science</a><a href="myp2-cells-classification.html">Cells and Classification</a><a href="../teachers.html">Teacher resources</a></nav>
+    </header>
+    <div class="m-crumbs"><a href="../myp-science.html">MYP Science</a> / <a href="../myp-science.html#myp2">MYP 2, Unit 1</a> / <a href="myp2-cells-classification.html">Cells and Classification</a></div>
+    <h1>Cell Explorer Lab</h1>
+    <p class="lede">Focus a microscope, calculate magnification, sort prokaryotes and eukaryotes, make a slide, build animal and plant cells, race particles, watch osmosis, blow up a yeast balloon and match specialised cells.</p>
+  </div>
+</div>
+
+<main><div class="m-wrap">
+  <div class="tabs" role="tablist" aria-label="Lab parts">
+    <button role="tab" aria-selected="true" data-t="microscope" style="--c:var(--coral)"><span>1</span>Microscope</button>
+    <button role="tab" aria-selected="false" data-t="magnify" style="--c:var(--tang)"><span>2</span>Magnify</button>
+    <button role="tab" aria-selected="false" data-t="types" style="--c:var(--sky)"><span>3</span>Cell types</button>
+    <button role="tab" aria-selected="false" data-t="slides" style="--c:var(--mint)"><span>4</span>Make a slide</button>
+    <button role="tab" aria-selected="false" data-t="organelles" style="--c:var(--pink)"><span>5</span>Organelles</button>
+    <button role="tab" aria-selected="false" data-t="diffusion" style="--c:var(--violet)"><span>6</span>Diffusion</button>
+    <button role="tab" aria-selected="false" data-t="osmosis" style="--c:var(--coral)"><span>7</span>Osmosis</button>
+    <button role="tab" aria-selected="false" data-t="yeast" style="--c:var(--tang)"><span>8</span>Yeast</button>
+    <button role="tab" aria-selected="false" data-t="special" style="--c:var(--sky)"><span>9</span>Specialised cells</button>
+    <button role="tab" aria-selected="false" data-t="quiz" style="--c:var(--violet)"><span>10</span>Unit quiz</button>
+  </div>
+
+  <section class="panel" id="p-microscope">
+    <p class="intro">Click each part of the microscope to learn its job. Then choose an objective and turn the <b>coarse</b> and <b>fine</b> focus until the cells are sharp.</p>
+    <div class="lab"><div class="stagebox"><svg id="mi-svg" viewBox="0 0 640 380" role="img" aria-label="A microscope and the view through it"></svg></div>
+    <div class="side"><div class="seg" id="mi-obj"></div><div class="ctl"><label for="mi-c">Coarse focus</label><input type="range" id="mi-c" min="0" max="100" value="15"></div><div class="ctl"><label for="mi-f">Fine focus</label><input type="range" id="mi-f" min="-10" max="10" step="0.5" value="0"></div>
+    <div class="stats"><div><small>Total magnification</small><span id="mi-mag">x40</span></div><div><small>Focus</small><span id="mi-foc">-</span></div></div><div class="msg" id="mi-msg">Click a part of the microscope.</div></div></div>
+    <div class="challenge" id="ch-mi"></div>
+  </section>
+
+  <section class="panel" id="p-magnify" hidden>
+    <p class="intro">Each cell is drawn on a photo at a known magnification. Measure the <b>image</b> with the ruler, then work out the <b>actual size</b>: actual = image / magnification. Remember 1 mm = 1000 &micro;m.</p>
+    <div class="lab"><div class="stagebox"><svg id="mg-svg" viewBox="0 0 640 320" role="img" aria-label="A magnified cell with a ruler"></svg></div>
+    <div class="side"><div class="seg" id="mg-cell"></div><div class="msg" id="mg-q"></div><div class="ctl"><label for="mg-a">Your answer (&micro;m)</label><input type="number" id="mg-a" step="0.1" style="width:120px"></div><button class="btn2" id="mg-chk">Check</button><div class="msg" id="mg-msg">Choose a cell.</div></div></div>
+    <div class="challenge" id="ch-mg"></div>
+  </section>
+
+  <section class="panel" id="p-types" hidden>
+    <p class="intro">Sort each cell. Is it a <b>prokaryote</b> (no nucleus) or a <b>eukaryote</b>? If it is a eukaryote, is the organism <b>unicellular</b> or <b>multicellular</b>?</p>
+    <div class="lab"><div class="stagebox"><svg id="ty-svg" viewBox="0 0 640 300" role="img" aria-label="A cell to classify"></svg><p id="ty-clue" style="font-size:17px"></p></div>
+    <div class="side"><div class="seg" id="ty-ans"></div><div class="stats"><div><small>Right</small><span id="ty-r">0</span></div><div><small>Of</small><span id="ty-n">0</span></div></div><div class="msg" id="ty-msg">Choose a group.</div><button class="btn2 ghost" id="ty-next">Next cell</button></div></div>
+    <div class="challenge" id="ch-ty"></div>
+  </section>
+
+  <section class="panel" id="p-slides" hidden>
+    <p class="intro">Put the steps for an onion skin slide in order. Click the steps one at a time. Then look at the bad slide and find its three mistakes.</p>
+    <div class="lab"><div class="stagebox"><div class="cards" id="sl-steps"></div><ol id="sl-done" style="margin-top:12px"></ol></div>
+    <div class="side"><div class="msg" id="sl-msg">Click the first step.</div><button class="btn2 ghost" id="sl-new">Start again</button><svg id="sl-bad" viewBox="0 0 300 220" style="margin-top:12px;background:#fff;border-radius:12px" role="img" aria-label="A bad slide"></svg><div class="seg" id="sl-mist"></div><div class="msg" id="sl-msg2">Click the three mistakes you can spot.</div></div></div>
+    <div class="challenge" id="ch-sl"></div>
+  </section>
+
+  <section class="panel" id="p-organelles" hidden>
+    <p class="intro">Build a cell. Choose <b>animal</b> or <b>plant</b>, then click each organelle to add it and read its job. A plant cell needs three extra parts.</p>
+    <div class="lab"><div class="stagebox"><svg id="or-svg" viewBox="0 0 640 340" role="img" aria-label="A cell being built"></svg></div>
+    <div class="side"><div class="seg" id="or-kind"></div><div class="cards" id="or-parts"></div><div class="msg" id="or-msg">Choose a cell, then add parts.</div></div></div>
+    <div class="challenge" id="ch-or"></div>
+  </section>
+
+  <section class="panel" id="p-diffusion" hidden>
+    <p class="intro">Particles start on the left. Remove the barrier and watch them spread. Change the <b>temperature</b>: hotter particles move faster.</p>
+    <div class="lab"><div class="stagebox"><canvas id="df-cv" width="640" height="300" style="width:100%;background:#fff;border-radius:12px"></canvas></div>
+    <div class="side"><div class="ctl"><label for="df-t">Temperature: <span id="df-tv">20</span> &deg;C</label><input type="range" id="df-t" min="0" max="80" value="20"></div><div class="row"><button class="btn2" id="df-go">Remove the barrier</button><button class="btn2 ghost" id="df-reset">Reset</button></div>
+    <div class="stats"><div><small>Left</small><span id="df-l">60</span></div><div><small>Right</small><span id="df-r">0</span></div><div><small>Time</small><span id="df-s">0 s</span></div></div><div class="msg" id="df-msg">The barrier is in. All 60 particles are on the left: high concentration.</div></div></div>
+    <div class="challenge" id="ch-df"></div>
+  </section>
+
+  <section class="panel" id="p-osmosis" hidden>
+    <p class="intro">Put a cell in a solution and watch which way <b>water</b> moves. Then try the potato test: weigh chips after an hour in salt solutions and plot the results.</p>
+    <div class="lab"><div class="stagebox"><svg id="os-svg" viewBox="0 0 640 320" role="img" aria-label="A cell in a solution"></svg></div>
+    <div class="side"><div class="seg" id="os-cell"></div><div class="seg" id="os-sol"></div><div class="msg" id="os-msg">Choose a cell and a solution.</div><button class="btn2 ghost" id="os-potato">Potato test</button></div></div>
+    <div id="os-pot" hidden><div class="lab"><div class="stagebox"><svg id="op-svg" viewBox="0 0 640 300" role="img" aria-label="Graph of potato results"></svg></div><div class="side"><div class="tablewrap"><table class="t" id="op-t"></table></div><div class="msg" id="op-msg">One result is an anomaly. Click the point that does not fit.</div></div></div></div>
+    <div class="challenge" id="ch-os"></div>
+  </section>
+
+  <section class="panel" id="p-yeast" hidden>
+    <p class="intro">Yeast respires sugar and makes carbon dioxide. Set the <b>temperature</b> and the <b>sugar</b>, then start the 20-minute timer and watch the balloon.</p>
+    <div class="lab"><div class="stagebox"><svg id="ye-svg" viewBox="0 0 640 320" role="img" aria-label="A bottle of yeast with a balloon"></svg></div>
+    <div class="side"><div class="ctl"><label for="ye-t">Temperature: <span id="ye-tv">30</span> &deg;C</label><input type="range" id="ye-t" min="0" max="70" step="5" value="30"></div><div class="ctl"><label for="ye-s">Sugar: <span id="ye-sv">2</span> g</label><input type="range" id="ye-s" min="0" max="5" step="1" value="2"></div>
+    <div class="row"><button class="btn2" id="ye-go">Start 20 minutes</button></div><div class="stats"><div><small>Gas</small><span id="ye-g">0 cm&sup3;</span></div><div><small>Time</small><span id="ye-m">0 min</span></div></div><div class="msg" id="ye-msg">Choose your conditions.</div><div class="tablewrap"><table class="t" id="ye-t2"></table></div></div></div>
+    <div class="challenge" id="ch-ye"></div>
+  </section>
+
+  <section class="panel" id="p-special" hidden>
+    <p class="intro">Match each specialised cell to its job and its adaptation. Then grow cells from a <b>stem cell</b>.</p>
+    <div class="lab"><div class="stagebox"><svg id="sp-svg" viewBox="0 0 640 260" role="img" aria-label="A specialised cell"></svg><p id="sp-name" style="font:700 22px 'Bricolage Grotesque',sans-serif;margin:6px 0"></p></div>
+    <div class="side"><div class="msg">Its job:</div><div class="seg" id="sp-job"></div><div class="msg">Its adaptation:</div><div class="seg" id="sp-ad"></div><div class="msg" id="sp-msg">Choose a job and an adaptation.</div><button class="btn2 ghost" id="sp-next">Next cell</button></div></div>
+    <div class="lab" style="margin-top:14px"><div class="stagebox"><svg id="st-svg" viewBox="0 0 640 200" role="img" aria-label="A stem cell differentiating"></svg></div>
+    <div class="side"><div class="seg" id="st-pick"></div><div class="msg" id="st-msg">A stem cell is unspecialised. Choose what it becomes.</div></div></div>
+    <div class="challenge" id="ch-sp"></div>
+  </section>
+
+  <section class="panel" id="p-quiz" hidden>
+    <p class="intro">Twelve mixed questions from the whole unit. Revise any topic you get wrong.</p>
+    <div id="q-box"></div><div class="row" style="margin-top:12px"><button class="btn2" id="q-chk">Check my answers</button><button class="btn2 ghost" id="q-new">New order</button></div><div class="msg" id="q-msg" style="margin-top:12px">Answer every question, then check.</div>
+  </section>
+  <p class="why" style="margin-top:24px">Cell Explorer Lab is made by What the Cell for MYP 2 Science, Unit 1: Cells and Classification. Drawings are simplified models, not to scale, and values are simplified for learning.</p>
+</div></main>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg', INK = '#1E0E4A', SKY = '#2E7DB8', MINT = '#2E9E6B', CORAL = '#E4572E', TANG = '#E89B1E', PINK = '#B0356F', VIO = '#5F3DB8', GREY = '#9AA3B5', GREEN = '#3B9A3B';
+  function el(S, t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; S.appendChild(e); return e; }
+  function line(S, x1, y1, x2, y2, c, w) { return el(S, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: c || INK, 'stroke-width': w || 2, 'stroke-linecap': 'round' }); }
+  function text(S, x, y, t, o) { o = o || {}; return el(S, 'text', { x: x, y: y, 'font-size': o.s || 14, 'font-weight': o.b ? 800 : 500, fill: o.c || INK, 'text-anchor': o.a || 'start', 'font-family': 'Atkinson Hyperlegible, sans-serif' }, t); }
+  function rect(S, x, y, w, h, f, r, st, sw) { return el(S, 'rect', { x: x, y: y, width: Math.max(0, w), height: Math.max(0, h), rx: r || 0, fill: f, stroke: st || 'none', 'stroke-width': sw || 2 }); }
+  function circ(S, x, y, r, f, st, w) { return el(S, 'circle', { cx: x, cy: y, r: r, fill: f, stroke: st || 'none', 'stroke-width': w || 1.5 }); }
+  function ell(S, x, y, rx, ry, f, st, w) { return el(S, 'ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: f, stroke: st || 'none', 'stroke-width': w || 1.5 }); }
+  function path(S, d, f, st, w) { return el(S, 'path', { d: d, fill: f || 'none', stroke: st || INK, 'stroke-width': w || 2, 'stroke-linejoin': 'round' }); }
+  function seg(box, opts, cb, start) { box.innerHTML = ''; opts.forEach(function (o, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.v = o[0]; b.textContent = o[1]; b.setAttribute('aria-pressed', i === (start == null ? -1 : start)); b.onclick = function () { [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b); }); if (cb) cb(o[0]); }; box.appendChild(b); }); }
+  function cur(box) { var b = box.querySelector('[aria-pressed="true"]'); return b ? b.dataset.v : null; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function quiz(id, q, opts, right, good, hint) { var box = $(id); box.innerHTML = '<b>Challenge:</b> <span>' + q + '</span><span class="seg"></span><p class="why"></p>'; var sg = box.querySelector('.seg'), why = box.querySelector('.why');
+    opts.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.textContent = o[1]; b.onclick = function () { if (o[0] === right) { why.innerHTML = '&#10004; ' + good; why.style.color = MINT; } else { why.innerHTML = '&#10008; Not quite. ' + hint; why.style.color = CORAL; } }; sg.appendChild(b); }); }
+  function setMsg(id, h, ok) { var m = $(id); m.innerHTML = h; m.className = 'msg' + (ok === true ? ' good' : ok === false ? ' bad' : ''); }
+
+  var NAMES = ['microscope', 'magnify', 'types', 'slides', 'organelles', 'diffusion', 'osmosis', 'yeast', 'special', 'quiz'];
+  var running = {};
+  function show(n) { NAMES.forEach(function (k) { $('p-' + k).hidden = k !== n; }); [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t === n); }); if (history.replaceState) history.replaceState(null, '', '#' + n); }
+  [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.dataset.t); }; });
+
+  // 1 microscope
+  var MP = [['Eyepiece lens', 'You look through it. It magnifies the image again, usually x10.', 120, 40], ['Coarse focus', 'Big focus moves. Use it only with the x4 and x10 objectives.', 196, 120], ['Fine focus', 'Small focus moves to sharpen the image.', 196, 160], ['Objective lenses', 'Magnify the specimen first: x4, x10 and x40.', 104, 190], ['Stage and clips', 'Hold the slide over the hole.', 128, 232], ['Diaphragm', 'Controls how much light passes up through the specimen.', 128, 258], ['Lamp', 'Shines light up through the specimen.', 128, 290], ['Arm', 'Carry the microscope by the arm, with your other hand under the base.', 210, 210]];
+  var miObj = 4, miTarget = { 4: 40, 10: 55, 40: 62 };
+  function miDraw() { var S = $('mi-svg'); S.innerHTML = '';
+    path(S, 'M200 60 Q250 140 222 300', 'none', '#555', 18); rect(S, 70, 320, 200, 24, '#333', 6); rect(S, 108, 22, 26, 50, '#888', 4, INK); rect(S, 100, 70, 42, 90, '#333', 6); rect(S, 96, 160, 50, 18, '#777', 4);
+    [[100, 178], [116, 180], [132, 178]].forEach(function (p, i) { rect(S, p[0], p[1], 10, 22 + i * 4, i === [4, 10, 40].indexOf(miObj) ? CORAL : '#999', 2); });
+    rect(S, 60, 225, 160, 12, '#222', 2); rect(S, 104, 250, 34, 10, '#555', 2); circ(S, 121, 292, 12, '#FFE58A', INK); circ(S, 196, 122, 14, '#bbb', INK); circ(S, 196, 160, 9, '#ccc', INK);
+    MP.forEach(function (p, i) { var c = circ(S, p[2], p[3], 9, VIO, '#fff', 2); c.style.cursor = 'pointer'; c.onclick = function () { setMsg('mi-msg', '<b>' + p[0] + ':</b> ' + p[1]); }; text(S, p[2], p[3] + 4, String(i + 1), { a: 'middle', s: 10, c: '#fff', b: 1 }).style.pointerEvents = 'none'; });
+    var mag = 10 * miObj; $('mi-mag').textContent = 'x' + mag; var err = Math.abs(+$('mi-c').value + +$('mi-f').value - miTarget[miObj]); var blur = Math.min(9, err / 2);
+    var defs = el(S, 'defs', {}); var f = el(defs, 'filter', { id: 'mib' }); el(f, 'feGaussianBlur', { stdDeviation: blur.toFixed(1) });
+    var cl = el(defs, 'clipPath', { id: 'mic' }); circ(cl, 450, 190, 150, '#fff'); circ(S, 450, 190, 152, '#111');
+    var g = el(S, 'g', { 'clip-path': 'url(#mic)' }); rect(g, 290, 30, 320, 320, '#F7F3E8'); var gg = el(g, 'g', { filter: 'url(#mib)' }); var sz = { 4: 36, 10: 80, 40: 260 }[miObj];
+    for (var r = -4; r < 6; r++) for (var c = -4; c < 6; c++) { var x = 450 + c * sz * 1.6 - sz * 0.8 + (r % 2) * sz * 0.5, y = 190 + r * sz * 0.8 - sz * 0.4; rect(gg, x, y, sz * 1.55, sz * 0.75, 'rgba(180,140,60,.15)', 2, '#9B7B3A', 1.5); circ(gg, x + sz * 0.4, y + sz * 0.35, sz * 0.09, '#B07A20'); }
+    $('mi-foc').textContent = err < 3 ? 'sharp' : err < 10 ? 'nearly' : 'blurry'; if (miObj === 40 && +$('mi-c').value > 70) setMsg('mi-msg', '&#9888; Crash! The x40 lens hit the slide. At x40 use only the <b>fine</b> focus.', false); }
+  seg($('mi-obj'), [['4', 'x4 objective'], ['10', 'x10 objective'], ['40', 'x40 objective']], function (v) { miObj = +v; if (miObj === 40) setMsg('mi-msg', 'At x40 use only the <b>fine</b> focus.'); miDraw(); }, 0);
+  $('mi-c').oninput = miDraw; $('mi-f').oninput = miDraw; miDraw();
+  quiz('ch-mi', 'Which knob should you use to focus at x400 total magnification?', [['a', 'Coarse focus'], ['b', 'Fine focus'], ['c', 'Diaphragm']], 'b', 'The fine focus. The x40 objective sits very close to the slide, so the coarse focus could crash it.', 'At high power the lens is very close to the slide.');
+
+  // 2 magnify
+  var MG = [['Cheek cell', 400, 60, CORAL], ['Onion cell', 100, 250, TANG], ['Red blood cell', 5000, 7, '#C0392B'], ['Yeast cell', 8000, 5, VIO], ['Bacterium', 20000, 2, SKY]], mgK = 0;
+  function mgDraw() { var S = $('mg-svg'); S.innerHTML = ''; var m = MG[mgK], img = m[1] * m[2] / 1000; rect(S, 0, 0, 640, 320, '#F2F7FB', 12); var px = img * 8; var x0 = 320 - px / 2;
+    if (mgK === 1) rect(S, x0, 90, px, px * 0.35, '#FBE9C6', 6, m[3], 3); else if (mgK === 4) rect(S, x0, 120, px, px * 0.28, '#D6E8F5', 30, m[3], 3); else ell(S, 320, 140, px / 2, px * (mgK === 2 ? 0.5 : 0.4), mgK === 2 ? '#F2B5AE' : '#E8E0F7', m[3], 3);
+    if (mgK === 0) circ(S, 330, 135, 9, VIO); rect(S, 40, 240, 560, 36, '#FFF7DD', 4, INK, 1.5);
+    for (var i = 0; i <= 70; i++) { var x = 40 + i * 8; line(S, x, 240, x, i % 10 === 0 ? 260 : i % 5 === 0 ? 254 : 248, INK, 1); if (i % 10 === 0) text(S, x, 272, String(i / 10 * 10), { a: 'middle', s: 11 }); }
+    text(S, 604, 272, 'mm', { s: 11 }); line(S, x0, 225, x0 + px, 225, CORAL, 2); line(S, x0, 218, x0, 232, CORAL, 2); line(S, x0 + px, 218, x0 + px, 232, CORAL, 2);
+    setMsg('mg-q', '<b>' + m[0] + '</b>, magnified <b>x' + m[1] + '</b>. Read the image length on the ruler (red line), then calculate the actual size in &micro;m.'); }
+  seg($('mg-cell'), MG.map(function (m, i) { return [String(i), m[0]]; }), function (v) { mgK = +v; $('mg-a').value = ''; mgDraw(); setMsg('mg-msg', 'Image length in mm &divide; ' + MG[mgK][1] + ', then &times; 1000 for &micro;m.'); }, 0);
+  $('mg-chk').onclick = function () { var m = MG[mgK], a = +$('mg-a').value, ok = Math.abs(a - m[2]) <= m[2] * 0.12; setMsg('mg-msg', ok ? '&#10004; About ' + m[2] + ' &micro;m. Image ' + (m[1] * m[2] / 1000) + ' mm = ' + (m[1] * m[2]) + ' &micro;m; &divide; ' + m[1] + ' = ' + m[2] + ' &micro;m.' : '&#10008; Not quite. Change the image length into &micro;m first (&times; 1000), then divide by ' + m[1] + '.', ok); };
+  mgDraw();
+  quiz('ch-mg', 'A drawing is 40 mm long. The real cell is 80 &micro;m. What is the magnification?', [['a', 'x0.5'], ['b', 'x50'], ['c', 'x500']], 'c', '40 mm = 40 000 &micro;m, and 40 000 / 80 = x500.', 'Make the units the same before you divide.');
+
+  // 3 cell types
+  var TY = [['E. coli', 'Rod-shaped. DNA loose in the cytoplasm, no nucleus. Lives in your gut.', 'P', 'rod'], ['Yeast', 'Oval cell with a nucleus. Lives alone and buds to reproduce.', 'U', 'oval'], ['Amoeba', 'Changes shape to move. Has a nucleus. One cell is the whole organism.', 'U', 'blob'], ['Cheek cell', 'Flat, irregular cell with a nucleus, from a human.', 'M', 'flat'], ['Staphylococcus', 'Tiny round cells in clusters. No nucleus.', 'P', 'cocci'], ['Onion cell', 'Box-shaped with a cell wall and a nucleus, from a plant.', 'M', 'box'], ['Paramecium', 'Slipper-shaped, covered in tiny hairs, with a nucleus. Lives alone in ponds.', 'U', 'slipper'], ['Muscle cell', 'Long cell with a nucleus, packed with mitochondria, from an animal.', 'M', 'long'], ['Cyanobacterium', 'Green chains of tiny cells that photosynthesise. No nucleus.', 'P', 'chain']], tyOrd = shuffle(TY.map(function (x, i) { return i; })), tyK = 0, tyR = 0, tyN = 0, tyDone = false;
+  function tyDraw(k) { var S = $('ty-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 300, '#F2F7FB', 12); var c = 320, m = 150;
+    if (k === 'rod') { rect(S, 200, 110, 240, 80, '#D6E8F5', 40, SKY, 3); path(S, 'M240 150 q30 -30 60 0 t60 0', 'none', VIO, 3); }
+    else if (k === 'oval') { ell(S, c, m, 100, 75, '#EFE6D2', TANG, 3); circ(S, c + 20, m - 5, 22, '#C9B8E8', INK); ell(S, c + 110, m - 40, 30, 24, '#EFE6D2', TANG, 3); }
+    else if (k === 'blob') { path(S, 'M200 150 C200 80 300 60 340 100 C380 60 460 100 440 160 C470 220 360 240 320 210 C260 250 190 210 200 150 Z', '#E5F1E5', MINT, 3); circ(S, 320, 150, 22, '#C9B8E8', INK); }
+    else if (k === 'flat') { path(S, 'M180 120 L300 80 L460 110 L440 200 L300 230 L190 200 Z', '#E8EEF8', SKY, 3); circ(S, 320, 155, 18, '#7B8FD9', INK); }
+    else if (k === 'cocci') { [[260, 130], [290, 120], [280, 155], [310, 150], [250, 165], [320, 180], [290, 185]].forEach(function (p) { circ(S, p[0] + 30, p[1], 18, '#F5E3B5', TANG, 2.5); }); }
+    else if (k === 'box') { rect(S, 200, 90, 240, 120, '#EAF6DF', 4, GREEN, 6); rect(S, 210, 100, 220, 100, '#DCEFF8', 10, SKY, 1.5); circ(S, 400, 120, 14, '#C9B8E8', INK); }
+    else if (k === 'slipper') { path(S, 'M180 150 C180 90 320 80 440 110 C480 125 470 190 430 200 C320 220 180 210 180 150 Z', '#E5EEF8', SKY, 3); for (var i = 0; i < 40; i++) { var a = i / 40 * Math.PI * 2; line(S, 320 + Math.cos(a) * 140, 150 + Math.sin(a) * 58, 320 + Math.cos(a) * 152, 150 + Math.sin(a) * 66, SKY, 1); } circ(S, 320, 150, 20, '#C9B8E8', INK); }
+    else if (k === 'long') { rect(S, 100, 120, 440, 60, '#F6D9DE', 30, PINK, 3); for (var j = 0; j < 9; j++) ell(S, 140 + j * 45, 150, 12, 6, '#E89B1E'); circ(S, 320, 150, 12, '#C9B8E8', INK); }
+    else { for (var q = 0; q < 8; q++) ell(S, 140 + q * 48, 150, 22, 16, '#BFE3B5', GREEN, 2.5); }
+    text(S, 620, 290, 'Simplified drawing, not to scale', { a: 'end', s: 11, c: GREY }); }
+  var TN = { P: 'Prokaryote', U: 'Eukaryote: unicellular', M: 'Eukaryote: part of a multicellular organism' };
+  function tyShow() { var x = TY[tyOrd[tyK]]; tyDone = false; tyDraw(x[3]); $('ty-clue').innerHTML = '<b>' + x[0] + ':</b> ' + x[1];
+    seg($('ty-ans'), [['P', TN.P], ['U', TN.U], ['M', TN.M]], function (v) { if (tyDone) return; tyDone = true; tyN++; var ok = v === x[2]; if (ok) tyR++; $('ty-r').textContent = tyR; $('ty-n').textContent = tyN; setMsg('ty-msg', (ok ? '&#10004; ' : '&#10008; ') + TN[x[2]] + '. ' + (x[2] === 'P' ? 'No nucleus: a prokaryote.' : 'It has a nucleus: a eukaryote.'), ok); }); setMsg('ty-msg', 'Choose a group.'); }
+  $('ty-next').onclick = function () { tyK = (tyK + 1) % TY.length; tyShow(); }; tyShow();
+  quiz('ch-ty', 'Which structure do prokaryotic cells NOT have?', [['a', 'Cell membrane'], ['b', 'Ribosomes'], ['c', 'Nucleus']], 'c', 'Prokaryotes have no nucleus; their DNA is loose in the cytoplasm. All cells have a membrane and ribosomes.', 'All cells have a membrane, cytoplasm, DNA and ribosomes.');
+
+  // 4 slides
+  var SL = ['Put one drop of iodine on the middle of the slide', 'Peel a thin layer of onion skin with forceps', 'Lay the skin flat in the drop', 'Lower the coverslip from 45 degrees with a needle', 'Blot extra liquid with a paper towel', 'Focus at x40 first, then x100'], slNext = 0;
+  function slBuild() { slNext = 0; $('sl-done').innerHTML = ''; $('sl-steps').innerHTML = shuffle(SL.map(function (s, i) { return i; })).map(function (i) { return '<button class="rx" data-i="' + i + '"><b>' + SL[i] + '</b></button>'; }).join('');
+    [].forEach.call($('sl-steps').children, function (b) { b.onclick = function () { var i = +b.dataset.i; if (i === slNext) { slNext++; b.disabled = true; b.style.opacity = 0.35; $('sl-done').innerHTML += '<li>' + SL[i] + '</li>'; setMsg('sl-msg', slNext === SL.length ? '&#10004; All six steps in order.' : '&#10004; Yes. What comes next?', true); } else setMsg('sl-msg', '&#10008; Not yet. Think about what must happen first.', false); }; }); setMsg('sl-msg', 'Click the first step.'); }
+  $('sl-new').onclick = slBuild; slBuild();
+  (function () { var S = $('sl-bad'); rect(S, 10, 40, 280, 120, '#EAF4FB', 6, INK, 1.5); rect(S, 70, 50, 160, 100, 'rgba(255,255,255,.5)', 2, GREY); path(S, 'M90 70 L210 60 L200 140 L95 120 Z', '#F1E0B8', TANG, 2); path(S, 'M110 80 L160 110 L120 115 Z', '#E2C98F', TANG, 2); circ(S, 180, 90, 10, '#fff', INK, 3); circ(S, 150, 125, 7, '#fff', INK, 3); ell(S, 250, 150, 30, 8, '#F1C36A'); text(S, 150, 190, 'A bad slide', { a: 'middle', s: 13, b: 1 }); })();
+  var MIST = [['f', 'The skin is folded'], ['b', 'Air bubbles'], ['s', 'Too much stain spilled'], ['t', 'The slide is too thin'], ['c', 'The coverslip is square']], found = {};
+  seg($('sl-mist'), MIST.map(function (m) { return [m[0], m[1]]; }), function (v) { if ('fbs'.indexOf(v) >= 0) { found[v] = 1; var n = Object.keys(found).length; setMsg('sl-msg2', '&#10004; Yes. ' + (n === 3 ? 'All three found: skin flat, coverslip lowered slowly, blot extra liquid.' : n + ' of 3 found.'), true); } else setMsg('sl-msg2', '&#10008; That is not a mistake.', false); });
+  quiz('ch-sl', 'Why is the coverslip lowered slowly from an angle?', [['a', 'To push out air bubbles'], ['b', 'To stain the cells'], ['c', 'To magnify the cells']], 'a', 'Lowering it from one edge pushes the air out, so there are no bubbles.', 'Bubbles look like thick black circles.');
+
+  // 5 organelles
+  var OP = [['nucleus', 'Nucleus', 'holds DNA and controls the cell', 'b'], ['membrane', 'Cell membrane', 'controls what enters and leaves', 'b'], ['cyto', 'Cytoplasm', 'jelly where reactions happen', 'b'], ['mito', 'Mitochondria', 'release energy by respiration', 'b'], ['ribo', 'Ribosomes', 'make proteins', 'b'], ['wall', 'Cell wall', 'supports and protects a plant cell', 'p'], ['chloro', 'Chloroplasts', 'photosynthesis', 'p'], ['vac', 'Large vacuole', 'cell sap; keeps the cell firm', 'p']], orKind = 'a', orHave = {};
+  function orDraw() { var S = $('or-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 340, '#F7FAFC', 12); var pl = orKind === 'p';
+    if (orHave.wall && pl) rect(S, 150, 30, 340, 280, '#DFF1D0', 14, GREEN, 10);
+    if (orHave.cyto) { if (pl) rect(S, 162, 42, 316, 256, '#F4F1E4', 10); else path(S, 'M170 120 C170 50 300 40 380 60 C470 80 490 160 460 230 C430 300 280 310 210 280 C160 250 170 200 170 120 Z', '#F4F1E4'); }
+    if (orHave.membrane) { if (pl) rect(S, 162, 42, 316, 256, 'none', 10, INK, 2); else path(S, 'M170 120 C170 50 300 40 380 60 C470 80 490 160 460 230 C430 300 280 310 210 280 C160 250 170 200 170 120 Z', 'none', INK, 2.5); }
+    if (orHave.vac && pl) rect(S, 200, 90, 200, 160, '#D6ECF8', 30, SKY, 2);
+    if (orHave.nucleus) { circ(S, pl ? 420 : 320, pl ? 90 : 170, pl ? 28 : 40, '#C9B8E8', VIO, 2.5); circ(S, pl ? 425 : 326, pl ? 92 : 172, 9, '#8E74CF'); }
+    if (orHave.mito) [[230, 120], [400, 230], pl ? [440, 190] : [250, 240]].forEach(function (p) { ell(S, p[0], p[1], 20, 10, '#F7C98B', TANG, 2); path(S, 'M' + (p[0] - 14) + ' ' + p[1] + ' q4 -7 8 0 t8 0 t8 0', 'none', TANG, 1.5); });
+    if (orHave.chloro && pl) [[190, 70], [450, 140], [190, 270], [300, 275], [440, 270], [185, 170]].forEach(function (p) { ell(S, p[0], p[1], 15, 8, '#3BAA3B', '#1E6B1E', 1.5); });
+    if (orHave.ribo) for (var i = 0; i < 26; i++) circ(S, 190 + (i * 53) % 260, 70 + (i * 37) % 210, 2.5, INK);
+    text(S, 620, 330, pl ? 'Plant cell model (not to scale)' : 'Animal cell model (not to scale)', { a: 'end', s: 11, c: GREY }); }
+  function orParts() { $('or-parts').innerHTML = OP.map(function (p, i) { return '<button class="rx" data-i="' + i + '"' + (orHave[p[0]] ? ' aria-pressed="true"' : '') + '><b>' + p[1] + '</b></button>'; }).join('');
+    [].forEach.call($('or-parts').children, function (b) { b.onclick = function () { var p = OP[+b.dataset.i]; if (p[3] === 'p' && orKind === 'a') { setMsg('or-msg', '&#10008; Animal cells have no ' + p[1].toLowerCase() + '.', false); return; } orHave[p[0]] = 1; orDraw(); orParts(); var need = OP.filter(function (q) { return q[3] === 'b' || orKind === 'p'; }), got = need.filter(function (q) { return orHave[q[0]]; }).length; setMsg('or-msg', '<b>' + p[1] + ':</b> ' + p[2] + '. (' + got + ' of ' + need.length + ' parts.)' + (got === need.length ? ' &#10004; Your ' + (orKind === 'p' ? 'plant' : 'animal') + ' cell is complete.' : ''), got === need.length ? true : null); }; }); }
+  seg($('or-kind'), [['a', 'Animal cell'], ['p', 'Plant cell']], function (v) { orKind = v; orHave = {}; orDraw(); orParts(); setMsg('or-msg', 'Add the parts one at a time.'); }, 0); orDraw(); orParts();
+  quiz('ch-or', 'Which organelle releases energy from glucose?', [['a', 'Nucleus'], ['b', 'Mitochondrion'], ['c', 'Chloroplast']], 'b', 'Mitochondria release energy by respiration. Chloroplasts make glucose; they do not release its energy.', 'Think about respiration.');
+
+  // 6 diffusion
+  var dfP = [], dfOpen = false, dfT0 = 0, dfRaf = 0;
+  function dfReset() { dfP = []; for (var i = 0; i < 60; i++) dfP.push({ x: 20 + Math.random() * 280, y: 20 + Math.random() * 260, a: Math.random() * 6.28 }); dfOpen = false; dfT0 = 0; setMsg('df-msg', 'The barrier is in. All 60 particles are on the left: high concentration.'); dfFrame(true); }
+  function dfFrame(once) { var cv = $('df-cv'), x = cv.getContext('2d'), T = +$('df-t').value, sp = 0.6 + T / 25; x.clearRect(0, 0, 640, 300); x.fillStyle = '#F2F7FB'; x.fillRect(0, 0, 640, 300); if (!dfOpen) { x.fillStyle = INK; x.fillRect(318, 0, 4, 300); }
+    var L = 0; dfP.forEach(function (p) { if (!once) { p.a += (Math.random() - 0.5) * 1.2; p.x += Math.cos(p.a) * sp; p.y += Math.sin(p.a) * sp; if (p.y < 8 || p.y > 292) { p.a = -p.a; p.y = Math.max(8, Math.min(292, p.y)); } var hi = dfOpen ? 632 : 312; if (p.x < 8 || p.x > hi) { p.a = Math.PI - p.a; p.x = Math.max(8, Math.min(hi, p.x)); } } if (p.x < 320) L++; x.beginPath(); x.arc(p.x, p.y, 6, 0, 6.29); x.fillStyle = VIO; x.fill(); });
+    $('df-l').textContent = L; $('df-r').textContent = 60 - L; if (dfOpen) { dfT0 += sp / 30; $('df-s').textContent = Math.round(dfT0) + ' s'; if (Math.abs(L - 30) <= 3 && !running.dfEven) { running.dfEven = 1; setMsg('df-msg', '&#10004; About even after ' + Math.round(dfT0) + ' s at ' + T + ' &deg;C. Particles still move both ways, but there is no <b>net</b> movement now.', true); } } }
+  function dfLoop() { if (!$('p-diffusion').hidden) dfFrame(false); dfRaf = requestAnimationFrame(dfLoop); }
+  $('df-t').oninput = function () { $('df-tv').textContent = this.value; }; $('df-go').onclick = function () { dfOpen = true; dfT0 = 0; running.dfEven = 0; setMsg('df-msg', 'Net movement from left (high) to right (low). Watch the numbers.'); }; $('df-reset').onclick = dfReset;
+  dfReset(); dfLoop();
+  quiz('ch-df', 'Why does diffusion speed up when it is warmer?', [['a', 'The particles get bigger'], ['b', 'The particles move faster'], ['c', 'The particles want to spread out']], 'b', 'Warmer particles have more energy and move faster, so they spread out sooner.', 'Particles do not want anything; think about their speed.');
+
+  // 7 osmosis
+  var osCell = 'r', osSol = 'w';
+  function osDraw() { var S = $('os-svg'); S.innerHTML = ''; var sol = { w: ['#E8F4FC', 'pure water'], s: ['#FFF4D8', 'same concentration'], c: ['#FCE5D8', 'strong salt solution'] }[osSol]; rect(S, 0, 0, 640, 320, sol[0], 12); text(S, 20, 30, 'Solution: ' + sol[1], { b: 1 });
+    var dir = osSol === 'w' ? 1 : osSol === 'c' ? -1 : 0, res = '';
+    if (osCell === 'r') { var r = dir > 0 ? 90 : dir < 0 ? 55 : 75; if (dir > 0) { path(S, 'M230 160 l-20 -30 l30 10 l10 -35 l20 30 l30 -25 l5 35 l35 0 l-20 30 l30 25 l-35 10 l0 35 l-30 -20 l-25 30 l-10 -35 l-35 5 l15 -30 Z', '#F2B5AE', '#C0392B', 2); res = 'Water moved <b>in</b> by osmosis. The red blood cell swelled and <b>burst</b>: it has no wall.'; } else { ell(S, 320, 160, r * 1.4, r, '#F2B5AE', '#C0392B', 3); if (dir < 0) for (var i = 0; i < 12; i++) { var a = i / 12 * 6.28; circ(S, 320 + Math.cos(a) * r * 1.4, 160 + Math.sin(a) * r, 6, sol[0]); } res = dir < 0 ? 'Water moved <b>out</b> by osmosis into the more concentrated solution. The cell shrank and crinkled.' : 'No net movement of water: the cell keeps its shape. Saline drips use this concentration.'; } }
+    else { rect(S, 200, 70, 240, 180, '#DFF1D0', 6, GREEN, 8); var w = dir > 0 ? 226 : dir < 0 ? 130 : 200, h = dir > 0 ? 166 : dir < 0 ? 90 : 150; rect(S, 320 - w / 2, 160 - h / 2, w, h, '#E9D3F0', 20, INK, 2); rect(S, 320 - w / 2 + 14, 160 - h / 2 + 12, w - 28, h - 24, '#C99BDB', 16); res = dir > 0 ? 'Water moved <b>in</b>. The cell is <b>turgid</b>: the wall stops it bursting.' : dir < 0 ? 'Water moved <b>out</b>. The membrane pulled away from the wall: the cell is <b>plasmolysed</b>.' : 'No net movement of water.'; }
+    if (dir !== 0) for (var k = 0; k < 4; k++) { var y = 100 + k * 40, x1 = dir > 0 ? 110 : 190, x2 = dir > 0 ? 180 : 120; line(S, x1, y, x2, y, SKY, 3); path(S, 'M' + x2 + ' ' + y + ' l' + (dir > 0 ? -10 : 10) + ' -6 l0 12 Z', SKY, SKY, 1); }
+    text(S, 20, 305, 'Blue arrows: water moving. Simplified drawing.', { s: 11, c: GREY }); setMsg('os-msg', res, null); }
+  seg($('os-cell'), [['r', 'Red blood cell'], ['p', 'Plant cell']], function (v) { osCell = v; osDraw(); }, 0);
+  seg($('os-sol'), [['w', 'Pure water'], ['s', 'Same concentration'], ['c', 'Strong salt']], function (v) { osSol = v; osDraw(); }, 0); osDraw();
+  var OPD = [[0, 11], [1, 4], [2, -12], [3, -6], [4, -9], [6, -14]];
+  $('os-potato').onclick = function () { var p = $('os-pot'); p.hidden = !p.hidden; if (!p.hidden) opDraw(); };
+  function opDraw() { var S = $('op-svg'); S.innerHTML = ''; var X = function (v) { return 70 + v * 85; }, Y = function (v) { return 150 - v * 8; }; line(S, 70, 20, 70, 280, INK, 2); line(S, 70, 150, 600, 150, INK, 2);
+    for (var v = -15; v <= 15; v += 5) { line(S, 64, Y(v), 70, Y(v), INK, 1); text(S, 58, Y(v) + 4, String(v), { a: 'end', s: 11 }); } for (var s = 0; s <= 6; s++) text(S, X(s), 168, String(s), { a: 'middle', s: 11 });
+    text(S, 590, 185, 'Salt (%)', { a: 'end', s: 12, b: 1 }); text(S, 76, 18, 'Change in mass (%)', { s: 12, b: 1 }); path(S, 'M' + X(0) + ' ' + Y(11) + ' Q' + X(2) + ' ' + Y(-3) + ' ' + X(6) + ' ' + Y(-14), 'none', GREY, 2);
+    OPD.forEach(function (d, i) { var c = circ(S, X(d[0]), Y(d[1]), 8, CORAL, INK); c.style.cursor = 'pointer'; c.onclick = function () { setMsg('op-msg', i === 2 ? '&#10004; Yes: -12% at 2% salt does not fit the curve. Perhaps that chip was dried more or cut thinner. Leave it out.' : '&#10008; That point fits the trend. Look for the one far from the line.', i === 2); }; });
+    $('op-t').innerHTML = '<tr><th>Salt (%)</th>' + OPD.map(function (d) { return '<td>' + d[0] + '</td>'; }).join('') + '</tr><tr><th>Change (%)</th>' + OPD.map(function (d) { return '<td>' + (d[1] > 0 ? '+' : '') + d[1] + '</td>'; }).join('') + '</tr>'; }
+  quiz('ch-os', 'A carrot stick is left in very salty water. What happens to its mass?', [['a', 'It goes up'], ['b', 'It goes down'], ['c', 'It stays the same']], 'b', 'Water leaves the cells by osmosis into the more concentrated salt water, so the mass goes down.', 'Which side has more water?');
+
+  // 8 yeast
+  var yeRows = [];
+  function yeRate(T, s) { if (s === 0) return 0.2; var f = T <= 40 ? Math.max(0, (T - 2) / 38) : Math.max(0, 1 - (T - 40) / 18); return 1.3 * f * Math.min(1, 0.45 + s * 0.18); }
+  function yeDraw(g) { var S = $('ye-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 320, '#F7FAFC', 12); rect(S, 250, 170, 140, 130, '#F6EBCB', 16, INK, 2.5); rect(S, 252, 210, 136, 88, '#E9C979', 14); rect(S, 300, 140, 40, 34, '#F6EBCB', 4, INK, 2.5);
+    var r = 14 + Math.sqrt(g) * 9; ell(S, 320, 140 - r, r * 0.9, r, '#E4572E', INK, 2); for (var i = 0; i < Math.min(30, g); i++) circ(S, 265 + (i * 37) % 110, 220 + (i * 23) % 70, 3, '#fff');
+    text(S, 320, 312, 'yeast + sugar + water', { a: 'middle', s: 12, c: GREY }); }
+  $('ye-t').oninput = function () { $('ye-tv').textContent = this.value; }; $('ye-s').oninput = function () { $('ye-sv').textContent = this.value; };
+  $('ye-go').onclick = function () { var T = +$('ye-t').value, s = +$('ye-s').value, m = 0, g = 0, rt = yeRate(T, s); $('ye-go').disabled = true; var iv = setInterval(function () { m++; g = Math.round(rt * m * 10) / 10; $('ye-g').textContent = g + ' cm³'; $('ye-m').textContent = m + ' min'; yeDraw(g); if (m >= 20) { clearInterval(iv); $('ye-go').disabled = false; yeRows.push([T, s, g]); $('ye-t2').innerHTML = '<tr><th>&deg;C</th><th>Sugar (g)</th><th>Gas (cm&sup3;)</th></tr>' + yeRows.slice(-6).map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join(''); setMsg('ye-msg', s === 0 ? 'Almost no gas: there was no sugar to respire.' : T > 50 ? 'Very little gas: the heat damaged and killed the yeast.' : T < 15 ? 'Slow: cold yeast respires slowly.' : 'Gas from fermentation: glucose &rarr; ethanol + carbon dioxide.', null); } }, 120); };
+  yeDraw(0);
+  quiz('ch-ye', 'At about which temperature is the yeast most active in this lab?', [['a', '20 &deg;C'], ['b', '40 &deg;C'], ['c', '65 &deg;C']], 'b', 'About 40 &deg;C. Hotter than this the yeast is damaged; by 60 &deg;C it is dead.', 'Try several temperatures with the same sugar and compare.');
+
+  // 9 specialised cells and stem cells
+  var SP = [['Red blood cell', 'carries oxygen', 'no nucleus, so more room for haemoglobin', 'rbc'], ['Nerve cell', 'carries electrical messages', 'very long with branched ends', 'nerve'], ['Sperm cell', 'swims to the egg', 'tail and many mitochondria', 'sperm'], ['Root hair cell', 'absorbs water and minerals', 'long thin hair: large surface area', 'root'], ['Palisade cell', 'photosynthesis', 'packed with chloroplasts', 'pal'], ['Ciliated cell', 'sweeps mucus out of the airways', 'tiny hairs that beat together', 'cil']], spK = 0, spJ = null, spA = null;
+  function spDraw(k) { var S = $('sp-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 260, '#F2F7FB', 12);
+    if (k === 'rbc') { ell(S, 320, 130, 110, 80, '#E57373', '#B03A2E', 3); ell(S, 320, 130, 50, 34, '#EF9A9A'); }
+    else if (k === 'nerve') { circ(S, 140, 130, 40, '#C5CAE9', VIO, 3); circ(S, 140, 130, 14, '#7E57C2'); line(S, 180, 130, 560, 130, VIO, 6); for (var i = 0; i < 6; i++) rect(S, 210 + i * 55, 122, 40, 16, '#FFE0B2', 8, TANG, 1.5); [[100, 80], [95, 175], [130, 70], [565, 110], [570, 150]].forEach(function (p) { line(S, p[0] < 300 ? 140 : 560, 130, p[0], p[1], VIO, 3); }); }
+    else if (k === 'sperm') { ell(S, 200, 130, 40, 26, '#B3E5FC', SKY, 3); rect(S, 238, 122, 50, 16, '#FFCC80', 6, TANG, 1.5); path(S, 'M288 130 C340 100 380 160 430 130 S520 100 580 130', 'none', SKY, 4); }
+    else if (k === 'root') { rect(S, 120, 100, 160, 90, '#F1F8E9', 6, GREEN, 4); path(S, 'M280 120 L560 110 L560 130 L280 150', '#F1F8E9', GREEN, 4); circ(S, 170, 145, 14, '#C9B8E8', INK); }
+    else if (k === 'pal') { rect(S, 250, 40, 140, 190, '#E8F5E9', 10, GREEN, 5); for (var j = 0; j < 22; j++) ell(S, 270 + (j % 4) * 32, 60 + Math.floor(j / 4) * 30, 12, 7, '#2E7D32'); }
+    else { rect(S, 220, 90, 200, 140, '#E3F2FD', 8, SKY, 3); for (var q = 0; q < 14; q++) path(S, 'M' + (230 + q * 13) + ' 90 q-6 -20 4 -40', 'none', SKY, 2.5); circ(S, 320, 180, 18, '#C9B8E8', INK); }
+    text(S, 620, 250, 'Simplified drawing, not to scale', { a: 'end', s: 11, c: GREY }); }
+  function spShow() { var x = SP[spK]; spJ = spA = null; spDraw(x[3]); $('sp-name').textContent = x[0]; var jobs = shuffle(SP.map(function (s, i) { return i; })).slice(0, 3); if (jobs.indexOf(spK) < 0) jobs[0] = spK; var ads = shuffle(SP.map(function (s, i) { return i; })).slice(0, 3); if (ads.indexOf(spK) < 0) ads[1] = spK;
+    function check() { if (spJ == null || spA == null) return; var ok = spJ === spK && spA === spK; setMsg('sp-msg', ok ? '&#10004; It has ' + x[2] + ', so it can ' + x[1] + '.' : '&#10008; Look at the drawing again: what is special about its shape?', ok); }
+    seg($('sp-job'), shuffle(jobs).map(function (i) { return [String(i), SP[i][1]]; }), function (v) { spJ = +v; check(); }); seg($('sp-ad'), shuffle(ads).map(function (i) { return [String(i), SP[i][2]]; }), function (v) { spA = +v; check(); }); setMsg('sp-msg', 'Choose a job and an adaptation.'); }
+  $('sp-next').onclick = function () { spK = (spK + 1) % SP.length; spShow(); }; spShow();
+  function stDraw(k) { var S = $('st-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 200, '#FBF7EE', 12); circ(S, 110, 100, 46, '#E1D5F5', VIO, 3); circ(S, 110, 100, 16, '#9C7FD6'); text(S, 110, 175, 'stem cell', { a: 'middle', s: 13, b: 1 }); line(S, 170, 100, 250, 100, INK, 2.5); path(S, 'M250 100 l-12 -7 l0 14 Z', INK, INK, 1);
+    if (k) { var o = SP.filter(function (s) { return s[3] === k; })[0]; var g = el(S, 'g', { transform: 'translate(170,-30) scale(0.75)' }); var tmp = $('sp-svg'); spDraw(k); [].slice.call(tmp.childNodes, 1).forEach(function (n) { g.appendChild(n.cloneNode(true)); }); spDraw(SP[spK][3]); text(S, 470, 190, o[0], { a: 'middle', s: 13, b: 1 }); } }
+  seg($('st-pick'), [['rbc', 'Red blood cell'], ['nerve', 'Nerve cell'], ['sperm', 'Sperm cell']], function (v) { stDraw(v); setMsg('st-msg', 'The stem cell <b>differentiated</b> into a specialised cell. Embryonic stem cells can become almost any cell; adult stem cells (for example in bone marrow) make only a few kinds, such as blood cells.'); }); stDraw('');
+  quiz('ch-sp', 'Which statement about stem cells is correct?', [['a', 'They are already specialised'], ['b', 'They can become many types of cell'], ['c', 'They are only found in embryos']], 'b', 'Stem cells are unspecialised and can differentiate. Adults have stem cells too, for example in bone marrow.', 'Think about bone marrow.');
+
+  // 10 quiz
+  var QZ = [['Total magnification with x10 and x40 lenses is...', ['x400', 'x50', 'x40'], 0], ['Who named cells after looking at cork?', ['Robert Hooke', 'van Leeuwenhoek', 'Ruska'], 0], ['Which cells have no nucleus?', ['prokaryotes', 'eukaryotes', 'plant cells'], 0], ['Where does respiration release energy?', ['mitochondria', 'ribosomes', 'vacuole'], 0], ['Which part is only in plant cells?', ['cell wall', 'cell membrane', 'nucleus'], 0], ['Diffusion is net movement from...', ['high to low concentration', 'low to high concentration', 'cold to hot'], 0], ['Osmosis is the movement of...', ['water', 'salt', 'sugar'], 0], ['A plant cell in salt water becomes...', ['plasmolysed', 'turgid', 'burst'], 0], ['Yeast fermentation makes ethanol and...', ['carbon dioxide', 'oxygen', 'glucose'], 0], ['A red blood cell has no nucleus so it...', ['holds more haemoglobin', 'swims faster', 'makes glucose'], 0], ['A stem cell is...', ['unspecialised', 'a nerve cell', 'a prokaryote'], 0], ['1 mm is equal to...', ['1000 &micro;m', '100 &micro;m', '10 &micro;m'], 0]];
+  function qBuild() { var order = shuffle(QZ.map(function (q, i) { return i; })); $('q-box').innerHTML = order.map(function (i, n) { var q = QZ[i], o = shuffle(q[1].map(function (x, j) { return [j, x]; })); return '<div class="msg" style="margin:8px 0" data-q="' + i + '"><b>' + (n + 1) + '. ' + q[0] + '</b><div class="seg">' + o.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('');
+    [].forEach.call($('q-box').querySelectorAll('.seg'), function (s) { [].forEach.call(s.children, function (b) { b.onclick = function () { [].forEach.call(s.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; }); }); $('q-msg').textContent = 'Answer every question, then check.'; }
+  $('q-chk').onclick = function () { var sc = 0; [].forEach.call($('q-box').children, function (d) { var q = QZ[+d.dataset.q], c = cur(d.querySelector('.seg')); var ok = c != null && +c === q[2]; if (ok) sc++; d.className = 'msg ' + (ok ? 'good' : 'bad'); }); $('q-msg').innerHTML = 'Score: <b>' + sc + ' / ' + QZ.length + '</b>. ' + (sc === QZ.length ? 'Excellent!' : 'Revise the red ones with the unit notes.'); };
+  $('q-new').onclick = qBuild; qBuild();
+
+  window.ccDebug = { show: show, osDraw: osDraw, yeRate: yeRate };
+  var h0 = location.hash.replace('#', ''); if (NAMES.indexOf(h0) >= 0) show(h0);
+})();
+</script>
+</body>
+</html>

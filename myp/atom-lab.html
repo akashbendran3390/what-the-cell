@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- seo -->
+<meta name="description" content="Atom Lab. Meet the early ideas about elements, write chemical symbols, build atoms from protons, neutrons and electrons, test atomic models, sort the periodic table, compare metals and non-metals and read chemical formulas. MYP Science resources from What the Cell.">
+<link rel="canonical" href="https://whatthecell.org/myp/atom-lab.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#2A1D5E">
+<meta property="og:site_name" content="What the Cell">
+<meta property="og:title" content="Atom Lab | What the Cell">
+<meta property="og:description" content="Atom Lab. Meet the early ideas about elements, write chemical symbols, build atoms from protons, neutrons and electrons, test atomic models, sort the periodic table, compare metals and non-metals and read chemical formulas. MYP Science resources from What the Cell.">
+<meta property="og:url" content="https://whatthecell.org/myp/atom-lab.html">
+<meta property="og:image" content="https://whatthecell.org/logo-512.png">
+<!-- /seo -->
+<title>Atom Lab | What the Cell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="../assets/myp.css?v=9f6d3011">
+<script src="../assets/theme.js?v=056d126c"></script>
+<style>
+/* MYP 2 lab (2026-11-30): shared lab styles copied from molecules-lab.html by build-myp1-labs.ps1. */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{font:800 .95rem var(--ui);border:0;border-radius:14px;padding:10px 14px;cursor:pointer;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+.tabs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;margin-right:6px;background:var(--c);color:#fff;font-size:.85rem}
+.tabs button[aria-selected="true"] span{background:#fff;color:var(--c)}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:#fff;color:#1E0E4A;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px;min-width:0}
+.stagebox svg,.stagebox canvas{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel[hidden]{display:none}
+.intro{margin:0 0 14px;max-width:75ch}
+.msg{border-radius:18px;padding:12px 14px;background:var(--soft);border-left:7px solid var(--c,var(--sky));font-size:.98rem}
+.msg.good{--c:var(--mint)}.msg.bad{--c:var(--coral)}.msg.warn{--c:var(--tang)}
+.ctl{display:grid;gap:10px}
+.ctl label,.lbl{font:800 .85rem var(--ui);color:var(--muted);display:block}
+.ctl input[type=range]{width:100%;accent-color:var(--sky)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{font:800 .86rem var(--ui);border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn2{font:800 .95rem var(--ui);border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:var(--sky);color:#fff}
+.btn2.alt{background:var(--mint)}.btn2.warm{background:var(--tang)}.btn2.ghost{background:var(--soft);color:var(--ink)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:#1E0E4A;color:#8ADFDA;border-radius:14px;padding:8px 12px;font:800 1.15rem/1.15 ui-monospace,monospace;min-width:0}
+.stats small{display:block;font:700 .7rem var(--ui);color:#C9B8F5;text-transform:uppercase;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+table.t th{font:800 .78rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:6px;align-items:center}
+.ans input{font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.ans input.ok{border-color:var(--mint)}.ans input.no{border-color:var(--coral)}
+.eq{font:700 1.02rem/1.6 ui-monospace,monospace;background:var(--soft);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.hessrow{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--surface)}
+.hessrow select{font:800 .9rem var(--ui);border-radius:10px;padding:6px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.hessrow .eq{background:transparent;padding:0;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.rx{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:9px 11px;cursor:pointer}
+.rx b{display:block;font:800 .92rem var(--ui)}.rx small{color:var(--muted);font-size:.8rem}
+.rx[aria-pressed="true"]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--surface))}
+.why{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+sub,sup{font-size:.72em}
+.flame{transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) scaleX(.92)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.challenge{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.challenge .seg{display:inline-flex}
+.challenge .why{margin:0;flex-basis:100%}
+.ans1{display:inline-flex;gap:6px}.ans1 input{width:6rem;font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line)}
+.plist{display:grid;gap:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 5.2rem;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 2px;font-size:.92rem}
+.prow small{color:#6B6390}.prow input[type=range]{width:100%;accent-color:#5F3DB8}
+@media (max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 5rem}.prow input[type=range]{grid-column:1/-1;grid-row:2}}
+.stagebox .seg button{font-size:.8rem}
+.eqbig{font:700 1.15rem/2.2 ui-monospace,monospace;text-align:center;padding:8px 0 4px;overflow-x:auto}
+.co{display:inline-flex;align-items:center;gap:2px;margin-right:2px;vertical-align:middle}
+.co button{font:800 .8rem var(--ui);border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;background:var(--soft);color:var(--ink)}
+.co b{min-width:14px;text-align:center;color:#B0356F}
+#d-list .prow{grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr)}
+table.t{margin:0}
+.rbox{display:block;width:100%;height:190px;border:0;border-radius:16px;font:800 1.3rem var(--ui);background:#2E7DB8;color:#fff;cursor:pointer;margin-bottom:10px}.rbox.wait{background:#B5532A}.rbox.go{background:#4CA64C}
+.chip input{margin-right:5px;vertical-align:middle}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="m-band has-pic" style="--band1:#5F3DB8;--band2:#B5532A;--band3:#2A1D5E;--band-pic:url('art/myp/myp2-elements-neonsign-b.jpg')">
+  <div class="m-wrap">
+    <header class="m-head">
+      <a class="m-mark" href="../index.html">What the Cell</a>
+      <nav class="m-nav site-nav" aria-label="MYP"><a href="../index.html">Home</a><a href="../myp.html">Overview</a><a href="../myp-science.html">MYP Science</a><a href="myp2-elements-compounds.html">Elements and Compounds</a><a href="../teachers.html">Teacher resources</a></nav>
+    </header>
+    <div class="m-crumbs"><a href="../myp-science.html">MYP Science</a> / <a href="../myp-science.html#myp2">MYP 2, Unit 2</a> / <a href="myp2-elements-compounds.html">Elements and Compounds</a></div>
+    <h1>Atom Lab</h1>
+    <p class="lede">Meet the early ideas about elements, write chemical symbols, build atoms from protons, neutrons and electrons, test atomic models, sort the periodic table, compare metals and non-metals and read chemical formulas.</p>
+  </div>
+</div>
+
+<main><div class="m-wrap">
+  <div class="tabs" role="tablist" aria-label="Lab parts">
+    <button role="tab" aria-selected="true" data-t="ideas" style="--c:var(--coral)"><span>1</span>Ideas</button>
+    <button role="tab" aria-selected="false" data-t="symbols" style="--c:var(--tang)"><span>2</span>Symbols</button>
+    <button role="tab" aria-selected="false" data-t="build" style="--c:var(--sky)"><span>3</span>Build an atom</button>
+    <button role="tab" aria-selected="false" data-t="models" style="--c:var(--mint)"><span>4</span>Atomic models</button>
+    <button role="tab" aria-selected="false" data-t="ptable" style="--c:var(--pink)"><span>5</span>Periodic table</button>
+    <button role="tab" aria-selected="false" data-t="metals" style="--c:var(--violet)"><span>6</span>Metals</button>
+    <button role="tab" aria-selected="false" data-t="formula" style="--c:var(--coral)"><span>7</span>Formulas</button>
+    <button role="tab" aria-selected="false" data-t="mixtures" style="--c:var(--tang)"><span>8</span>Mixtures</button>
+    <button role="tab" aria-selected="false" data-t="quiz" style="--c:var(--violet)"><span>9</span>Unit quiz</button>
+  </div>
+
+  <section class="panel" id="p-ideas">
+    <p class="intro">Put the ideas about matter in time order. Click the ideas from <b>oldest</b> to <b>newest</b>. Each one explains why the next was needed.</p>
+    <div class="lab"><div class="stagebox"><div class="cards" id="id-cards"></div><ol id="id-done" style="margin-top:12px"></ol></div>
+    <div class="side"><div class="msg" id="id-msg">Click the oldest idea.</div><button class="btn2 ghost" id="id-new">Start again</button></div></div>
+    <div class="challenge" id="ch-id"></div>
+  </section>
+
+  <section class="panel" id="p-symbols" hidden>
+    <p class="intro">Match each element to its symbol as fast as you can. Watch out for the Latin ones.</p>
+    <div class="lab"><div class="stagebox"><div id="sy-name" style="font:800 34px 'Bricolage Grotesque',sans-serif;margin:14px 0"></div><div class="seg" id="sy-opts"></div></div>
+    <div class="side"><div class="stats"><div><small>Right</small><span id="sy-r">0</span></div><div><small>Of</small><span id="sy-n">0</span></div><div><small>Time</small><span id="sy-t">0 s</span></div></div><div class="msg" id="sy-msg">Pick the symbol.</div><button class="btn2 ghost" id="sy-new">Restart</button></div></div>
+    <div class="challenge" id="ch-sy"></div>
+  </section>
+
+  <section class="panel" id="p-build" hidden>
+    <p class="intro">Add <b>protons</b>, <b>neutrons</b> and <b>electrons</b>. The number of protons decides the element. Make every atom from 1 to 10 neutral.</p>
+    <div class="lab"><div class="stagebox"><svg id="bu-svg" viewBox="0 0 640 360" role="img" aria-label="An atom being built"></svg></div>
+    <div class="side"><div class="row"><button class="btn2" id="bu-p">+ proton</button><button class="btn2 ghost" id="bu-pm">-</button></div><div class="row"><button class="btn2" id="bu-n">+ neutron</button><button class="btn2 ghost" id="bu-nm">-</button></div><div class="row"><button class="btn2" id="bu-e">+ electron</button><button class="btn2 ghost" id="bu-em">-</button></div>
+    <div class="stats"><div><small>Element</small><span id="bu-el">-</span></div><div><small>Mass number</small><span id="bu-mn">0</span></div><div><small>Charge</small><span id="bu-ch">0</span></div></div><div class="msg" id="bu-msg">Start with one proton.</div><div id="bu-made" class="why"></div></div></div>
+    <div class="challenge" id="ch-bu"></div>
+  </section>
+
+  <section class="panel" id="p-models" hidden>
+    <p class="intro">Choose a model of the atom and fire 200 alpha particles at it. Which model gives Rutherford's results: most straight through, a few bounced back?</p>
+    <div class="lab"><div class="stagebox"><canvas id="mo-cv" width="640" height="320" style="width:100%;background:#0E1730;border-radius:12px"></canvas></div>
+    <div class="side"><div class="seg" id="mo-kind"></div><button class="btn2" id="mo-fire">Fire 200 particles</button><div class="stats"><div><small>Straight</small><span id="mo-s">0</span></div><div><small>Deflected</small><span id="mo-d">0</span></div><div><small>Back</small><span id="mo-b">0</span></div></div><div class="msg" id="mo-msg">Choose a model.</div></div></div>
+    <div class="challenge" id="ch-mo"></div>
+  </section>
+
+  <section class="panel" id="p-ptable" hidden>
+    <p class="intro">Click an element in the first four periods to see its group, period and electron shells. Then try the prediction: use a trend to predict the next element.</p>
+    <div class="lab"><div class="stagebox"><svg id="pt-svg" viewBox="0 0 640 260" role="img" aria-label="The first four periods of the periodic table"></svg></div>
+    <div class="side"><div class="msg" id="pt-msg">Click an element.</div><div class="seg" id="pt-trend"></div><div class="msg" id="pt-tmsg"></div></div></div>
+    <div class="challenge" id="ch-pt"></div>
+  </section>
+
+  <section class="panel" id="p-metals" hidden>
+    <p class="intro">Test each mystery element: look at it, put it in the circuit and tap it. Then decide: metal, non-metal or metalloid?</p>
+    <div class="lab"><div class="stagebox"><svg id="me-svg" viewBox="0 0 640 300" role="img" aria-label="An element being tested"></svg></div>
+    <div class="side"><div class="row"><button class="btn2" id="me-look">Look</button><button class="btn2" id="me-circ">Circuit</button><button class="btn2" id="me-tap">Tap</button></div><div class="seg" id="me-ans"></div><div class="msg" id="me-msg">Run the three tests.</div><button class="btn2 ghost" id="me-next">Next element</button></div></div>
+    <div class="challenge" id="ch-me"></div>
+  </section>
+
+  <section class="panel" id="p-formula" hidden>
+    <p class="intro">Read each formula. Count the atoms of each element, then say whether it is an element or a compound.</p>
+    <div class="lab"><div class="stagebox"><svg id="fo-svg" viewBox="0 0 640 260" role="img" aria-label="A molecule model"></svg><div id="fo-f" style="font:800 34px 'Bricolage Grotesque',sans-serif;text-align:center"></div></div>
+    <div class="side"><div class="ctl"><label for="fo-n">Total atoms</label><input type="number" id="fo-n" style="width:90px"></div><div class="seg" id="fo-k"></div><button class="btn2" id="fo-chk">Check</button><div class="msg" id="fo-msg">Count the atoms.</div><button class="btn2 ghost" id="fo-next">Next formula</button></div></div>
+    <div class="challenge" id="ch-fo"></div>
+  </section>
+
+  <section class="panel" id="p-mixtures" hidden>
+    <p class="intro">Sort each particle box. Then heat the iron and sulfur mixture and test it with a magnet before and after.</p>
+    <div class="lab"><div class="stagebox"><svg id="mx-svg" viewBox="0 0 640 220" role="img" aria-label="A particle diagram"></svg></div>
+    <div class="side"><div class="seg" id="mx-ans"></div><div class="msg" id="mx-msg">Element, compound or mixture?</div><button class="btn2 ghost" id="mx-next">Next box</button></div></div>
+    <div class="lab" style="margin-top:14px"><div class="stagebox"><svg id="fs-svg" viewBox="0 0 640 200" role="img" aria-label="Iron and sulfur"></svg></div>
+    <div class="side"><div class="row"><button class="btn2" id="fs-mag">Magnet</button><button class="btn2" id="fs-heat">Heat</button><button class="btn2 ghost" id="fs-reset">Reset</button></div><div class="msg" id="fs-msg">A mixture of iron filings and sulfur powder.</div></div></div>
+    <div class="challenge" id="ch-mx"></div>
+  </section>
+
+  <section class="panel" id="p-quiz" hidden>
+    <p class="intro">Twelve mixed questions from the whole unit. Revise any topic you get wrong.</p>
+    <div id="q-box"></div><div class="row" style="margin-top:12px"><button class="btn2" id="q-chk">Check my answers</button><button class="btn2 ghost" id="q-new">New order</button></div><div class="msg" id="q-msg" style="margin-top:12px">Answer every question, then check.</div>
+  </section>
+  <p class="why" style="margin-top:24px">Atom Lab is made by What the Cell for MYP 2 Science, Unit 2: Making Sense of Elements and Compounds. Drawings are simplified models, not to scale.</p>
+</div></main>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg', INK = '#1E0E4A', SKY = '#2E7DB8', MINT = '#2E9E6B', CORAL = '#E4572E', TANG = '#E89B1E', PINK = '#B0356F', VIO = '#5F3DB8', GREY = '#9AA3B5', GOLD = '#E9B949';
+  function el(S, t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; S.appendChild(e); return e; }
+  function line(S, x1, y1, x2, y2, c, w) { return el(S, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: c || INK, 'stroke-width': w || 2, 'stroke-linecap': 'round' }); }
+  function text(S, x, y, t, o) { o = o || {}; return el(S, 'text', { x: x, y: y, 'font-size': o.s || 14, 'font-weight': o.b ? 800 : 500, fill: o.c || INK, 'text-anchor': o.a || 'start', 'font-family': 'Atkinson Hyperlegible, sans-serif' }, t); }
+  function rect(S, x, y, w, h, f, r, st, sw) { return el(S, 'rect', { x: x, y: y, width: Math.max(0, w), height: Math.max(0, h), rx: r || 0, fill: f, stroke: st || 'none', 'stroke-width': sw || 2 }); }
+  function circ(S, x, y, r, f, st, w) { return el(S, 'circle', { cx: x, cy: y, r: r, fill: f, stroke: st || 'none', 'stroke-width': w || 1.5 }); }
+  function seg(box, opts, cb, start) { box.innerHTML = ''; opts.forEach(function (o, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.v = o[0]; b.textContent = o[1]; b.setAttribute('aria-pressed', i === (start == null ? -1 : start)); b.onclick = function () { [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b); }); if (cb) cb(o[0]); }; box.appendChild(b); }); }
+  function cur(box) { var b = box.querySelector('[aria-pressed="true"]'); return b ? b.dataset.v : null; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function quiz(id, q, opts, right, good, hint) { var box = $(id); box.innerHTML = '<b>Challenge:</b> <span>' + q + '</span><span class="seg"></span><p class="why"></p>'; var sg = box.querySelector('.seg'), why = box.querySelector('.why');
+    opts.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = o[1]; b.onclick = function () { if (o[0] === right) { why.innerHTML = '&#10004; ' + good; why.style.color = MINT; } else { why.innerHTML = '&#10008; Not quite. ' + hint; why.style.color = CORAL; } }; sg.appendChild(b); }); }
+  function setMsg(id, h, ok) { var m = $(id); m.innerHTML = h; m.className = 'msg' + (ok === true ? ' good' : ok === false ? ' bad' : ''); }
+  function sub(f) { return f.replace(/(\d+)/g, '<sub>$1</sub>'); }
+  var NAMES = ['ideas', 'symbols', 'build', 'models', 'ptable', 'metals', 'formula', 'mixtures', 'quiz'];
+  function show(n) { NAMES.forEach(function (k) { $('p-' + k).hidden = k !== n; }); [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t === n); }); if (history.replaceState) history.replaceState(null, '', '#' + n); }
+  [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.dataset.t); }; });
+  var EL = ['', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca'], ELN = ['', 'hydrogen', 'helium', 'lithium', 'beryllium', 'boron', 'carbon', 'nitrogen', 'oxygen', 'fluorine', 'neon', 'sodium', 'magnesium', 'aluminium', 'silicon', 'phosphorus', 'sulfur', 'chlorine', 'argon', 'potassium', 'calcium'], MASS = [0, 1, 4, 7, 9, 11, 12, 14, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 40, 39, 40];
+  function shells(z) { var a = [], c = [2, 8, 8, 2], r = z; for (var i = 0; i < 4 && r > 0; i++) { var k = Math.min(c[i], r); a.push(k); r -= k; } return a; }
+
+  // 1 ideas
+  var ID = [['Four elements: earth, water, air, fire (Greece)', 'Based on reasoning; it explained burning wood.'], ['Five phases: wood, fire, earth, metal, water (China)', 'Matter changes from one phase to another.'], ['Alchemy: trying to make gold (Islamic world and Europe)', 'Failed, but gave us distillation and lab methods.'], ['Boyle: an element cannot be broken down (1661)', 'Earth, water, air and fire can be, so they are not elements.'], ['Lavoisier: mass is conserved (1789)', 'Careful weighing in sealed containers.'], ['Dalton: atoms of fixed mass (1808)', 'Explained fixed ratios by mass.'], ['Thomson: the electron (1897)', 'Atoms have parts: the plum pudding model.'], ['Rutherford: the nucleus (1911)', 'Some alpha particles bounced back from gold foil.']], idNext = 0;
+  function idBuild() { idNext = 0; $('id-done').innerHTML = ''; $('id-cards').innerHTML = shuffle(ID.map(function (x, i) { return i; })).map(function (i) { return '<button class="rx" data-i="' + i + '"><b>' + ID[i][0] + '</b></button>'; }).join('');
+    [].forEach.call($('id-cards').children, function (b) { b.onclick = function () { var i = +b.dataset.i; if (i === idNext) { idNext++; b.disabled = true; b.style.opacity = 0.35; $('id-done').innerHTML += '<li><b>' + ID[i][0] + '</b>: ' + ID[i][1] + '</li>'; setMsg('id-msg', idNext === ID.length ? '&#10004; All in order. Each model was replaced when new evidence appeared.' : '&#10004; Yes. Which came next?', true); } else setMsg('id-msg', '&#10008; Not yet. Which idea needed no experiments?', false); }; }); setMsg('id-msg', 'Click the oldest idea.'); }
+  $('id-new').onclick = idBuild; idBuild();
+  quiz('ch-id', 'What made ideas about matter start to change quickly in the 1600s and 1700s?', [['a', 'Careful measurements and experiments'], ['b', 'Older books'], ['c', 'Better guesses']], 'a', 'Measuring, especially weighing with accurate balances, gave evidence the old models could not explain.', 'Think about Lavoisier&rsquo;s balance.');
+
+  // 2 symbols
+  var SY = [['sodium', 'Na', ['S', 'So', 'Sd']], ['potassium', 'K', ['P', 'Po', 'Pt']], ['iron', 'Fe', ['I', 'Ir', 'In']], ['copper', 'Cu', ['C', 'Co', 'Cp']], ['silver', 'Ag', ['S', 'Si', 'Sv']], ['gold', 'Au', ['G', 'Go', 'Gd']], ['lead', 'Pb', ['L', 'Le', 'Ld']], ['chlorine', 'Cl', ['C', 'Ch', 'CL']], ['calcium', 'Ca', ['C', 'Cl', 'CA']], ['magnesium', 'Mg', ['M', 'Ma', 'Mn']], ['nitrogen', 'N', ['Ni', 'Na', 'Nt']], ['carbon', 'C', ['Ca', 'Cb', 'Co']], ['helium', 'He', ['H', 'Hl', 'HE']], ['sulfur', 'S', ['Su', 'Sf', 'Sl']], ['aluminium', 'Al', ['A', 'Am', 'AL']], ['oxygen', 'O', ['Ox', 'Og', 'OX']]], syOrd = [], syK = 0, syR = 0, syN = 0, syT0 = 0, syIv = 0;
+  function syShow() { if (syK >= syOrd.length) { clearInterval(syIv); setMsg('sy-msg', '&#10004; Finished: ' + syR + ' of ' + syN + ' in ' + Math.round((Date.now() - syT0) / 1000) + ' s.', true); return; } var x = SY[syOrd[syK]]; $('sy-name').textContent = x[0]; seg($('sy-opts'), shuffle([x[1]].concat(x[2])).map(function (o) { return [o, o]; }), function (v) { syN++; var ok = v === x[1]; if (ok) syR++; $('sy-r').textContent = syR; $('sy-n').textContent = syN; setMsg('sy-msg', ok ? '&#10004; ' + x[0] + ' is ' + x[1] + '.' : '&#10008; ' + x[0] + ' is ' + x[1] + (/^(Na|K|Fe|Cu|Ag|Au|Pb)$/.test(x[1]) ? ' (from its Latin name).' : '.'), ok); syK++; setTimeout(syShow, 700); }); }
+  function syStart() { syOrd = shuffle(SY.map(function (x, i) { return i; })); syK = syR = syN = 0; $('sy-r').textContent = 0; $('sy-n').textContent = 0; syT0 = Date.now(); clearInterval(syIv); syIv = setInterval(function () { $('sy-t').textContent = Math.round((Date.now() - syT0) / 1000) + ' s'; }, 500); syShow(); }
+  $('sy-new').onclick = syStart; syStart();
+  quiz('ch-sy', 'Which is written correctly for cobalt?', [['a', 'CO'], ['b', 'Co'], ['c', 'co']], 'b', 'Capital first letter, small second letter. CO is carbon monoxide, a compound.', 'Look at the capitals.');
+
+  // 3 build an atom
+  var bu = { p: 0, n: 0, e: 0 }, made = {};
+  function buDraw() { var S = $('bu-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 360, '#F7FAFC', 12); var cx = 320, cy = 180, sh = shells(bu.e), rr = [70, 110, 150, 175];
+    sh.forEach(function (k, i) { circ(S, cx, cy, rr[i], 'none', GREY, 1.5); for (var j = 0; j < k; j++) { var a = j / k * 6.283 - 1.57; circ(S, cx + Math.cos(a) * rr[i], cy + Math.sin(a) * rr[i], 7, SKY, INK, 1); } });
+    var tot = bu.p + bu.n; for (var i = 0; i < tot; i++) { var a = i * 2.4, r = 6 * Math.sqrt(i); circ(S, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 8, i % 2 === 0 && i / 2 < bu.p || (i >= 2 * Math.min(bu.p, bu.n) && bu.p > bu.n) ? CORAL : GREY, INK, 1); }
+    text(S, 20, 30, 'red: protons  grey: neutrons  blue: electrons', { s: 12, c: GREY });
+    var z = bu.p, nm = z >= 1 && z <= 20 ? ELN[z] + ' (' + EL[z] + ')' : (z === 0 ? '-' : 'beyond calcium'), ch = bu.p - bu.e; $('bu-el').textContent = z ? (z <= 20 ? EL[z] : '?') : '-'; $('bu-mn').textContent = bu.p + bu.n; $('bu-ch').textContent = (ch > 0 ? '+' : '') + ch;
+    var stable = z >= 1 && z <= 10 && bu.n === MASS[z] - z; if (z >= 1 && z <= 10 && ch === 0 && stable) { made[z] = 1; }
+    setMsg('bu-msg', z === 0 ? 'Add a proton to start.' : 'This is <b>' + nm + '</b>. ' + (ch === 0 ? 'Neutral: protons = electrons.' : ch > 0 ? 'Charge +' + ch + ': add electrons to make it neutral.' : 'Charge ' + ch + ': too many electrons.') + (z <= 10 && bu.n !== MASS[z] - z ? ' The common atom has ' + (MASS[z] - z) + ' neutrons.' : ''), ch === 0 && stable ? true : null);
+    $('bu-made').innerHTML = 'Made so far: ' + (Object.keys(made).length ? Object.keys(made).map(function (k) { return EL[k]; }).join(', ') : 'none') + (Object.keys(made).length === 10 ? ' &#10004; All ten!' : ''); }
+  function bump(k, d) { bu[k] = Math.max(0, Math.min(20, bu[k] + d)); buDraw(); }
+  $('bu-p').onclick = function () { bump('p', 1); }; $('bu-pm').onclick = function () { bump('p', -1); }; $('bu-n').onclick = function () { bump('n', 1); }; $('bu-nm').onclick = function () { bump('n', -1); }; $('bu-e').onclick = function () { bump('e', 1); }; $('bu-em').onclick = function () { bump('e', -1); };
+  buDraw();
+  quiz('ch-bu', 'An atom has 8 protons, 8 neutrons and 8 electrons. What is it?', [['a', 'Oxygen-16'], ['b', 'Oxygen-8'], ['c', 'Sulfur-16']], 'a', '8 protons makes it oxygen; mass number 8 + 8 = 16.', 'The number of protons decides the element.');
+
+  // 4 models
+  var moKind = 'p', moP = [], moRaf = 0;
+  function moFire() { moP = []; for (var i = 0; i < 200; i++) moP.push({ x: -10 - Math.random() * 300, y: 20 + Math.random() * 280, vx: 4, vy: 0, done: 0 }); var s = 0, d = 0, b = 0; $('mo-s').textContent = 0; $('mo-d').textContent = 0; $('mo-b').textContent = 0; cancelAnimationFrame(moRaf);
+    (function loop() { var cv = $('mo-cv'), x = cv.getContext('2d'); x.fillStyle = '#0E1730'; x.fillRect(0, 0, 640, 320); x.fillStyle = 'rgba(233,185,73,.25)'; x.fillRect(300, 0, 40, 320);
+      if (moKind === 'p') { for (var r = 0; r < 6; r++) { x.beginPath(); x.arc(320, 26 + r * 54, 26, 0, 6.29); x.fillStyle = 'rgba(244,160,120,.55)'; x.fill(); } } else { for (var r2 = 0; r2 < 6; r2++) { x.beginPath(); x.arc(320, 26 + r2 * 54, 3, 0, 6.29); x.fillStyle = '#F4A078'; x.fill(); } }
+      var moving = 0; moP.forEach(function (p) { if (p.x > 660 || p.x < -320 || p.y < -20 || p.y > 340) { if (!p.done) { p.done = 1; var ang = Math.abs(Math.atan2(p.vy, p.vx)) * 57.3; if (ang < 5) s++; else if (ang < 90) d++; else b++; $('mo-s').textContent = s; $('mo-d').textContent = d; $('mo-b').textContent = b; } return; } moving++;
+        if (moKind === 'n' && p.x > 280 && p.x < 360) { var ny = 26 + Math.round((p.y - 26) / 54) * 54, dy = p.y - ny, dx = p.x - 320, r = Math.sqrt(dx * dx + dy * dy); if (r < 30 && r > 0.5) { var f = 60 / (r * r); p.vx += dx / r * f; p.vy += dy / r * f; } }
+        if (moKind === 'p' && p.x > 300 && p.x < 340) { p.vy += (Math.random() - 0.5) * 0.03; }
+        p.x += p.vx; p.y += p.vy; x.beginPath(); x.arc(p.x, p.y, 2.5, 0, 6.29); x.fillStyle = '#9FE6FF'; x.fill(); });
+      if (moving) moRaf = requestAnimationFrame(loop); else setMsg('mo-msg', moKind === 'p' ? 'Plum pudding: every particle went almost straight through. This does <b>not</b> match Rutherford: some of his bounced back.' : 'Nuclear model: most went straight through (empty space), a few were deflected and a very few bounced back from the tiny nucleus. This <b>matches</b> Rutherford.', moKind === 'n'); })(); }
+  seg($('mo-kind'), [['p', 'Plum pudding'], ['n', 'Nuclear (Rutherford)']], function (v) { moKind = v; setMsg('mo-msg', 'Now fire the particles.'); }, 0);
+  $('mo-fire').onclick = moFire;
+  quiz('ch-mo', 'Why did most alpha particles go straight through the gold foil?', [['a', 'The atom is mostly empty space'], ['b', 'The foil had holes'], ['c', 'Electrons pulled them through']], 'a', 'The nucleus is tiny, so most particles never come near it.', 'Think about the size of the nucleus.');
+
+  // 5 periodic table
+  var POS = {}; [[1, 0, 0], [2, 0, 17], [3, 1, 0], [4, 1, 1], [5, 1, 12], [6, 1, 13], [7, 1, 14], [8, 1, 15], [9, 1, 16], [10, 1, 17], [11, 2, 0], [12, 2, 1], [13, 2, 12], [14, 2, 13], [15, 2, 14], [16, 2, 15], [17, 2, 16], [18, 2, 17], [19, 3, 0], [20, 3, 1]].forEach(function (a) { POS[a[0]] = [a[1], a[2]]; });
+  function grp(c) { return c < 2 ? c + 1 : c + 1; }
+  (function () { var S = $('pt-svg'); for (var r = 0; r < 4; r++) for (var c = 0; c < 18; c++) { if (r === 3 && c >= 2) { rect(S, 20 + c * 33, 20 + r * 52, 31, 48, '#EEF1F6', 4, '#D5DAE3', 1); } } for (var z = 1; z <= 20; z++) (function (z) { var p = POS[z], x = 20 + p[1] * 33, y = 20 + p[0] * 52, col = z === 1 ? '#F4D6E0' : [2, 10, 18].indexOf(z) >= 0 ? '#E0D6F4' : [3, 11, 19].indexOf(z) >= 0 ? '#FCE2D2' : [9, 17].indexOf(z) >= 0 ? '#D6F0E4' : [5, 14].indexOf(z) >= 0 ? '#FFF2C6' : z <= 4 || z >= 11 && z <= 13 || z === 20 ? '#FBE7D0' : '#DCEBF7'; var g = el(S, 'g', { style: 'cursor:pointer' }); rect(g, x, y, 31, 48, col, 4, INK, 1); text(g, x + 15.5, y + 15, String(z), { a: 'middle', s: 10 }); text(g, x + 15.5, y + 36, EL[z], { a: 'middle', s: 15, b: 1 });
+      g.onclick = function () { var sh = shells(z); setMsg('pt-msg', '<b>' + ELN[z] + ' (' + EL[z] + ')</b>: atomic number ' + z + ', mass number ' + MASS[z] + '. Shells ' + sh.join(', ') + ': period ' + sh.length + ', group ' + grp(p[1]) + ' (' + sh[sh.length - 1] + ' outer electron' + (sh[sh.length - 1] > 1 ? 's' : '') + ').' + ([3, 11, 19].indexOf(z) >= 0 ? ' An alkali metal.' : [9, 17].indexOf(z) >= 0 ? ' A halogen.' : [2, 10, 18].indexOf(z) >= 0 ? ' A noble gas.' : '')); }; })(z);
+    text(S, 20, 245, 'Groups 3 to 12 (transition metals) start in period 4. Red: alkali metals; green: halogens; purple: noble gases; yellow: metalloids.', { s: 11, c: GREY }); })();
+  var TR = { a: ['Group 1 melting points (&deg;C): Li 181, Na 98, K 63, Rb ?', ['39', '120', '150'], '39', 'Melting point falls down group 1: rubidium melts at 39 &deg;C.'], b: ['Group 17 boiling points (&deg;C): F -188, Cl -34, Br 59, I ?', ['184', '-50', '20'], '184', 'Boiling point rises down group 17: iodine boils at 184 &deg;C.'], c: ['Group 18 boiling points (&deg;C): He -269, Ne -246, Ar -186, Kr ?', ['-153', '-260', '-200'], '-153', 'Boiling point rises down group 18: krypton boils at -153 &deg;C.'] };
+  seg($('pt-trend'), [['a', 'Group 1 trend'], ['b', 'Group 17 trend'], ['c', 'Group 18 trend']], function (v) { var t = TR[v]; $('pt-tmsg').innerHTML = t[0] + '<div class="seg" id="pt-pick"></div>'; seg($('pt-pick'), t[1].map(function (o) { return [o, o]; }), function (w) { setMsg('pt-tmsg', (w === t[2] ? '&#10004; ' : '&#10008; ') + t[3], w === t[2]); }); });
+  quiz('ch-pt', 'Sulfur has shells 2, 8, 6. Which group and period?', [['a', 'Group 16, period 3'], ['b', 'Group 6, period 2'], ['c', 'Group 3, period 6']], 'a', 'Three shells: period 3. Six outer electrons: group 16 (in the 1 to 18 numbering).', 'Count the shells for the period.');
+
+  // 6 metals
+  var ME = [['A', '#C47A3A', 'shiny', 'lamp bright', 'bends', 'm', 'copper'], ['B', '#E3CF57', 'dull yellow', 'lamp off', 'shatters', 'n', 'sulfur'], ['C', '#6C7A89', 'shiny grey-blue', 'lamp dim', 'shatters', 'x', 'silicon'], ['D', '#2B2B2B', 'dull black', 'lamp bright', 'crumbles', 'n', 'graphite (carbon): a non-metal that conducts'], ['E', '#C9CED6', 'shiny', 'lamp bright', 'bends', 'm', 'aluminium'], ['F', '#5A5A5A', 'shiny grey', 'lamp bright', 'bends', 'm', 'iron']], meK = 0, meDone = {};
+  function meDraw(t) { var S = $('me-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 300, '#F7FAFC', 12); var m = ME[meK]; rect(S, 260, 120, 120, 60, m[1], 8, INK, 1.5); text(S, 320, 110, 'Element ' + m[0], { a: 'middle', s: 16, b: 1 });
+    if (t === 'c') { line(S, 120, 150, 260, 150, INK, 2); line(S, 380, 150, 520, 150, INK, 2); line(S, 120, 150, 120, 250, INK, 2); line(S, 520, 150, 520, 250, INK, 2); line(S, 120, 250, 280, 250, INK, 2); line(S, 360, 250, 520, 250, INK, 2); rect(S, 280, 240, 80, 20, '#ddd', 3, INK, 1.5); text(S, 320, 280, 'battery', { a: 'middle', s: 12 }); var lit = m[3].indexOf('off') < 0, br = m[3].indexOf('bright') >= 0; circ(S, 120, 200, 18, lit ? (br ? '#FFE066' : '#FFF5C8') : '#fff', INK, 2); }
+    if (t === 't') { if (m[4] === 'bends') { rect(S, 250, 190, 140, 14, m[1], 4, INK, 1); } else { [[250, 195], [290, 205], [330, 190], [370, 200]].forEach(function (p) { el(S, 'polygon', { points: p[0] + ',' + p[1] + ' ' + (p[0] + 24) + ',' + (p[1] + 6) + ' ' + (p[0] + 10) + ',' + (p[1] + 18), fill: m[1], stroke: INK }); }); } rect(S, 300, 40, 40, 18, '#888', 3); line(S, 320, 58, 320, 110, '#7A4A1A', 6); } }
+  function meNote(k, txt) { meDone[k] = 1; setMsg('me-msg', txt + (Object.keys(meDone).length === 3 ? ' Now classify it.' : '')); }
+  $('me-look').onclick = function () { meDraw(''); meNote('l', 'It looks <b>' + ME[meK][2] + '</b>.'); }; $('me-circ').onclick = function () { meDraw('c'); meNote('c', 'In the circuit: <b>' + ME[meK][3] + '</b>.'); }; $('me-tap').onclick = function () { meDraw('t'); meNote('t', 'When tapped it <b>' + ME[meK][4] + '</b>.'); };
+  seg($('me-ans'), [['m', 'Metal'], ['n', 'Non-metal'], ['x', 'Metalloid']], function (v) { var m = ME[meK], ok = v === m[5]; setMsg('me-msg', (ok ? '&#10004; ' : '&#10008; ') + 'It is ' + m[6] + '.', ok); });
+  $('me-next').onclick = function () { meK = (meK + 1) % ME.length; meDone = {}; meDraw(''); setMsg('me-msg', 'Run the three tests.'); [].forEach.call($('me-ans').children, function (b) { b.setAttribute('aria-pressed', false); }); }; meDraw('');
+  quiz('ch-me', 'Which property is the best single test for a metal?', [['a', 'Colour'], ['b', 'It bends when hammered and conducts'], ['c', 'It is a solid']], 'b', 'Malleable and conducting together point to a metal; colour and state can mislead (graphite conducts, mercury is liquid).', 'Look for properties that only metals share.');
+
+  // 7 formulas
+  var FO = [['H2O', [['O', 0, 0], ['H', -40, 28], ['H', 40, 28]], 3, 'c'], ['CO2', [['O', -56, 0], ['C', 0, 0], ['O', 56, 0]], 3, 'c'], ['CH4', [['C', 0, 0], ['H', 0, -46], ['H', 0, 46], ['H', -46, 0], ['H', 46, 0]], 5, 'c'], ['NH3', [['N', 0, 0], ['H', -42, 26], ['H', 42, 26], ['H', 0, -46]], 4, 'c'], ['O2', [['O', -24, 0], ['O', 24, 0]], 2, 'e'], ['N2', [['N', -24, 0], ['N', 24, 0]], 2, 'e'], ['HCl', [['H', -26, 0], ['Cl', 26, 0]], 2, 'c'], ['C2H6', [['C', -26, 0], ['C', 26, 0], ['H', -50, -38], ['H', -50, 38], ['H', -72, 0], ['H', 50, -38], ['H', 50, 38], ['H', 72, 0]], 8, 'c']], foK = 0, COL = { H: '#FFFFFF', C: '#333333', O: '#E4572E', N: '#2F6BD8', Cl: '#2E9E3B' };
+  function foShow() { var f = FO[foK], S = $('fo-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 260, '#F7FAFC', 12); f[1].forEach(function (a) { if (a !== f[1][0] && f[0] !== 'C2H6') line(S, 320 + f[1][0][1], 130 + f[1][0][2], 320 + a[1], 130 + a[2], INK, 5); }); if (f[0] === 'C2H6') { line(S, 294, 130, 346, 130, INK, 5); f[1].slice(2).forEach(function (a) { line(S, a[1] < 0 ? 294 : 346, 130, 320 + a[1], 130 + a[2], INK, 5); }); }
+    f[1].forEach(function (a) { circ(S, 320 + a[1], 130 + a[2], a[0] === 'H' ? 15 : 22, COL[a[0]], INK, 2); text(S, 320 + a[1], 135 + a[2], a[0], { a: 'middle', s: 13, b: 1, c: a[0] === 'C' || a[0] === 'N' ? '#fff' : INK }); });
+    $('fo-f').innerHTML = sub(f[0]); $('fo-n').value = ''; seg($('fo-k'), [['e', 'Element'], ['c', 'Compound']], null); setMsg('fo-msg', 'Count the atoms, then choose.'); }
+  $('fo-chk').onclick = function () { var f = FO[foK], n = +$('fo-n').value, k = cur($('fo-k')), ok = n === f[2] && k === f[3]; setMsg('fo-msg', ok ? '&#10004; ' + f[2] + ' atoms; ' + (f[3] === 'e' ? 'an element: one kind of atom.' : 'a compound: more than one kind of atom.') : '&#10008; ' + (n !== f[2] ? 'Count again: a small number counts only the atom just before it.' : 'How many kinds of atom are there?'), ok); };
+  $('fo-next').onclick = function () { foK = (foK + 1) % FO.length; foShow(); }; foShow();
+  quiz('ch-fo', 'How many oxygen atoms are in one formula unit of CaCO<sub>3</sub>?', [['a', '1'], ['b', '3'], ['c', '5']], 'b', 'The 3 belongs to O: 1 calcium, 1 carbon, 3 oxygen.', 'The small number counts only the atom just before it.');
+
+  // 8 mixtures
+  var MXK = [['e', 'single gold atoms'], ['e', 'pairs of blue atoms'], ['c', 'gold and red atoms bonded in pairs'], ['m', 'gold atoms and blue pairs, not bonded'], ['m', 'two different compounds mixed'], ['c', 'blue atom bonded to two red atoms, all the same']], mxK = 0;
+  function mxDraw() { var S = $('mx-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 220, '#fff', 12, INK, 1.5); var P = [[100, 60], [220, 50], [340, 70], [460, 55], [560, 80], [130, 160], [260, 150], [390, 170], [510, 155]];
+    P.forEach(function (p, i) { var k = mxK; if (k === 0) circ(S, p[0], p[1], 14, GOLD, INK); else if (k === 1) { circ(S, p[0] - 11, p[1], 12, SKY, INK); circ(S, p[0] + 11, p[1], 12, SKY, INK); } else if (k === 2) { circ(S, p[0] - 11, p[1], 12, GOLD, INK); circ(S, p[0] + 11, p[1], 12, CORAL, INK); } else if (k === 3) { if (i % 2) circ(S, p[0], p[1], 14, GOLD, INK); else { circ(S, p[0] - 11, p[1], 12, SKY, INK); circ(S, p[0] + 11, p[1], 12, SKY, INK); } } else if (k === 4) { if (i % 2) { circ(S, p[0] - 11, p[1], 12, GOLD, INK); circ(S, p[0] + 11, p[1], 12, CORAL, INK); } else { circ(S, p[0] - 11, p[1], 12, SKY, INK); circ(S, p[0] + 11, p[1], 12, CORAL, INK); } } else { circ(S, p[0], p[1], 13, SKY, INK); circ(S, p[0] - 20, p[1] + 8, 10, CORAL, INK); circ(S, p[0] + 20, p[1] + 8, 10, CORAL, INK); } }); }
+  seg($('mx-ans'), [['e', 'Element'], ['c', 'Compound'], ['m', 'Mixture']], function (v) { var ok = v === MXK[mxK][0]; setMsg('mx-msg', (ok ? '&#10004; ' : '&#10008; ') + 'It shows ' + MXK[mxK][1] + ': ' + { e: 'an element', c: 'a compound', m: 'a mixture' }[MXK[mxK][0]] + '.', ok); });
+  $('mx-next').onclick = function () { mxK = (mxK + 1) % MXK.length; mxDraw(); setMsg('mx-msg', 'Element, compound or mixture?'); [].forEach.call($('mx-ans').children, function (b) { b.setAttribute('aria-pressed', false); }); }; mxDraw();
+  var fsHeated = false, fsMag = false;
+  function fsDraw() { var S = $('fs-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 200, '#F7FAFC', 12); rect(S, 120, 60, 260, 110, '#fff', 10, INK, 1.5);
+    if (!fsHeated) { for (var i = 0; i < 70; i++) { var x = 135 + (i * 37) % 230, y = 75 + (i * 23) % 85; if (fsMag && i % 2 === 0) continue; circ(S, x, y, 4, i % 2 ? '#E3CF57' : '#666', 'none'); } } else { for (var j = 0; j < 40; j++) circ(S, 135 + (j * 37) % 230, 75 + (j * 23) % 85, 6, '#3A3A3A', 'none'); }
+    if (fsMag) { rect(S, 440, 70, 30, 90, CORAL, 4); rect(S, 470, 70, 30, 90, SKY, 4); if (!fsHeated) for (var k = 0; k < 18; k++) circ(S, 445 + (k % 3) * 22, 60 - Math.floor(k / 3) * 8, 3.5, '#666'); } }
+  $('fs-mag').onclick = function () { fsMag = true; fsDraw(); setMsg('fs-msg', fsHeated ? '&#10004; The product is <b>not</b> attracted: iron sulfide is a new compound.' : 'The magnet pulls the iron out of the mixture: the iron and sulfur are not joined.', fsHeated ? true : null); };
+  $('fs-heat').onclick = function () { fsHeated = true; fsMag = false; fsDraw(); setMsg('fs-msg', 'It glowed, and the glow spread even after heating stopped: a chemical reaction giving out heat. iron + sulfur &rarr; iron sulfide. Now try the magnet.'); };
+  $('fs-reset').onclick = function () { fsHeated = fsMag = false; fsDraw(); setMsg('fs-msg', 'A mixture of iron filings and sulfur powder.'); }; fsDraw();
+  quiz('ch-mx', 'Why can a magnet separate iron from an iron and sulfur mixture but not from iron sulfide?', [['a', 'In the mixture the iron is not chemically joined'], ['b', 'Iron sulfide is heavier'], ['c', 'Sulfur blocks magnets']], 'a', 'In the compound the iron atoms are bonded to sulfur atoms in a new substance with new properties.', 'Think about what bonding does.');
+
+  // 9 quiz
+  var QZ = [['Who showed that mass is conserved by weighing reactions?', ['Lavoisier', 'Aristotle', 'Mendeleev'], 0], ['The symbol for potassium is...', ['K', 'P', 'Po'], 0], ['Which particle has no charge?', ['neutron', 'proton', 'electron'], 0], ['Atomic number is the number of...', ['protons', 'neutrons', 'protons + neutrons'], 0], ['Chlorine-35 (atomic number 17) has how many neutrons?', ['18', '17', '35'], 0], ['The gold foil experiment showed the atom has...', ['a tiny dense nucleus', 'no electrons', 'a solid centre the size of the atom'], 0], ['O<sub>2</sub> is...', ['a molecule of an element', 'a compound', 'a mixture'], 0], ['A nanoparticle is about...', ['1 to 100 nm', '1 to 100 mm', '1 to 100 m'], 0], ['Mendeleev left gaps for...', ['undiscovered elements', 'compounds', 'mistakes'], 0], ['Reactivity down group 1...', ['increases', 'decreases', 'stays the same'], 0], ['Which is a metalloid?', ['silicon', 'sodium', 'sulfur'], 0], ['Iron sulfide is...', ['a compound', 'a mixture', 'an element'], 0]];
+  function qBuild() { var order = shuffle(QZ.map(function (q, i) { return i; })); $('q-box').innerHTML = order.map(function (i, n) { var q = QZ[i], o = shuffle(q[1].map(function (x, j) { return [j, x]; })); return '<div class="msg" style="margin:8px 0" data-q="' + i + '"><b>' + (n + 1) + '. ' + q[0] + '</b><div class="seg">' + o.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('');
+    [].forEach.call($('q-box').querySelectorAll('.seg'), function (s) { [].forEach.call(s.children, function (b) { b.onclick = function () { [].forEach.call(s.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; }); }); $('q-msg').textContent = 'Answer every question, then check.'; }
+  $('q-chk').onclick = function () { var sc = 0; [].forEach.call($('q-box').children, function (d) { var q = QZ[+d.dataset.q], c = cur(d.querySelector('.seg')); var ok = c != null && +c === q[2]; if (ok) sc++; d.className = 'msg ' + (ok ? 'good' : 'bad'); }); $('q-msg').innerHTML = 'Score: <b>' + sc + ' / ' + QZ.length + '</b>. ' + (sc === QZ.length ? 'Excellent!' : 'Revise the red ones with the unit notes.'); };
+  $('q-new').onclick = qBuild; qBuild();
+
+  window.emDebug = { show: show, moFire: moFire, shells: shells };
+  var h0 = location.hash.replace('#', ''); if (NAMES.indexOf(h0) >= 0) show(h0);
+})();
+</script>
+</body>
+</html>

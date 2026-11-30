@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- seo -->
+<meta name="description" content="Separation Lab. Sort pure substances and mixtures, dissolve solutes, read solubility curves, shine a torch through colloids, filter, settle, distil and design a water treatment plant. MYP Science resources from What the Cell.">
+<link rel="canonical" href="https://whatthecell.org/myp/separation-lab.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#2A1D5E">
+<meta property="og:site_name" content="What the Cell">
+<meta property="og:title" content="Separation Lab | What the Cell">
+<meta property="og:description" content="Separation Lab. Sort pure substances and mixtures, dissolve solutes, read solubility curves, shine a torch through colloids, filter, settle, distil and design a water treatment plant. MYP Science resources from What the Cell.">
+<meta property="og:url" content="https://whatthecell.org/myp/separation-lab.html">
+<meta property="og:image" content="https://whatthecell.org/logo-512.png">
+<!-- /seo -->
+<title>Separation Lab | What the Cell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="../assets/myp.css?v=9f6d3011">
+<script src="../assets/theme.js?v=056d126c"></script>
+<style>
+/* MYP 2 lab (2026-11-30): shared lab styles copied from molecules-lab.html by build-myp1-labs.ps1. */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{font:800 .95rem var(--ui);border:0;border-radius:14px;padding:10px 14px;cursor:pointer;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+.tabs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;margin-right:6px;background:var(--c);color:#fff;font-size:.85rem}
+.tabs button[aria-selected="true"] span{background:#fff;color:var(--c)}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:#fff;color:#1E0E4A;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px;min-width:0}
+.stagebox svg,.stagebox canvas{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel[hidden]{display:none}
+.intro{margin:0 0 14px;max-width:75ch}
+.msg{border-radius:18px;padding:12px 14px;background:var(--soft);border-left:7px solid var(--c,var(--sky));font-size:.98rem}
+.msg.good{--c:var(--mint)}.msg.bad{--c:var(--coral)}.msg.warn{--c:var(--tang)}
+.ctl{display:grid;gap:10px}
+.ctl label,.lbl{font:800 .85rem var(--ui);color:var(--muted);display:block}
+.ctl input[type=range]{width:100%;accent-color:var(--sky)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{font:800 .86rem var(--ui);border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn2{font:800 .95rem var(--ui);border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:var(--sky);color:#fff}
+.btn2.alt{background:var(--mint)}.btn2.warm{background:var(--tang)}.btn2.ghost{background:var(--soft);color:var(--ink)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:#1E0E4A;color:#8ADFDA;border-radius:14px;padding:8px 12px;font:800 1.15rem/1.15 ui-monospace,monospace;min-width:0}
+.stats small{display:block;font:700 .7rem var(--ui);color:#C9B8F5;text-transform:uppercase;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+table.t th{font:800 .78rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:6px;align-items:center}
+.ans input{font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.ans input.ok{border-color:var(--mint)}.ans input.no{border-color:var(--coral)}
+.eq{font:700 1.02rem/1.6 ui-monospace,monospace;background:var(--soft);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.hessrow{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--surface)}
+.hessrow select{font:800 .9rem var(--ui);border-radius:10px;padding:6px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.hessrow .eq{background:transparent;padding:0;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.rx{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:9px 11px;cursor:pointer}
+.rx b{display:block;font:800 .92rem var(--ui)}.rx small{color:var(--muted);font-size:.8rem}
+.rx[aria-pressed="true"]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--surface))}
+.why{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+sub,sup{font-size:.72em}
+.flame{transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) scaleX(.92)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.challenge{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.challenge .seg{display:inline-flex}
+.challenge .why{margin:0;flex-basis:100%}
+.ans1{display:inline-flex;gap:6px}.ans1 input{width:6rem;font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line)}
+.plist{display:grid;gap:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 5.2rem;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 2px;font-size:.92rem}
+.prow small{color:#6B6390}.prow input[type=range]{width:100%;accent-color:#5F3DB8}
+@media (max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 5rem}.prow input[type=range]{grid-column:1/-1;grid-row:2}}
+.stagebox .seg button{font-size:.8rem}
+.eqbig{font:700 1.15rem/2.2 ui-monospace,monospace;text-align:center;padding:8px 0 4px;overflow-x:auto}
+.co{display:inline-flex;align-items:center;gap:2px;margin-right:2px;vertical-align:middle}
+.co button{font:800 .8rem var(--ui);border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;background:var(--soft);color:var(--ink)}
+.co b{min-width:14px;text-align:center;color:#B0356F}
+#d-list .prow{grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr)}
+table.t{margin:0}
+.rbox{display:block;width:100%;height:190px;border:0;border-radius:16px;font:800 1.3rem var(--ui);background:#2E7DB8;color:#fff;cursor:pointer;margin-bottom:10px}.rbox.wait{background:#B5532A}.rbox.go{background:#4CA64C}
+.chip input{margin-right:5px;vertical-align:middle}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="m-band has-pic" style="--band1:#2E7DB8;--band2:#1F7A7A;--band3:#2A1D5E;--band-pic:url('art/myp/myp2-mixing-mekong-b.jpg')">
+  <div class="m-wrap">
+    <header class="m-head">
+      <a class="m-mark" href="../index.html">What the Cell</a>
+      <nav class="m-nav site-nav" aria-label="MYP"><a href="../index.html">Home</a><a href="../myp.html">Overview</a><a href="../myp-science.html">MYP Science</a><a href="myp2-mixing-separating.html">Mixing and Separating</a><a href="../teachers.html">Teacher resources</a></nav>
+    </header>
+    <div class="m-crumbs"><a href="../myp-science.html">MYP Science</a> / <a href="../myp-science.html#myp2">MYP 2, Unit 3</a> / <a href="myp2-mixing-separating.html">Mixing and Separating</a></div>
+    <h1>Separation Lab</h1>
+    <p class="lede">Sort pure substances and mixtures, dissolve solutes, read solubility curves, shine a torch through colloids, filter, settle, distil and design a water treatment plant.</p>
+  </div>
+</div>
+
+<main><div class="m-wrap">
+  <div class="tabs" role="tablist" aria-label="Lab parts">
+    <button role="tab" aria-selected="true" data-t="classify" style="--c:var(--coral)"><span>1</span>Classify</button>
+    <button role="tab" aria-selected="false" data-t="dissolve" style="--c:var(--tang)"><span>2</span>Dissolving</button>
+    <button role="tab" aria-selected="false" data-t="solubility" style="--c:var(--sky)"><span>3</span>Solubility</button>
+    <button role="tab" aria-selected="false" data-t="colloids" style="--c:var(--mint)"><span>4</span>Colloids</button>
+    <button role="tab" aria-selected="false" data-t="filter" style="--c:var(--pink)"><span>5</span>Filtering</button>
+    <button role="tab" aria-selected="false" data-t="settle" style="--c:var(--violet)"><span>6</span>Settle and spin</button>
+    <button role="tab" aria-selected="false" data-t="distil" style="--c:var(--coral)"><span>7</span>Distillation</button>
+    <button role="tab" aria-selected="false" data-t="treat" style="--c:var(--tang)"><span>8</span>Water treatment</button>
+    <button role="tab" aria-selected="false" data-t="quiz" style="--c:var(--violet)"><span>9</span>Unit quiz</button>
+  </div>
+
+  <section class="panel" id="p-classify">
+    <p class="intro">Look at the particles in each box. Is it an <b>element</b>, a <b>compound</b>, a <b>homogeneous mixture</b> or a <b>heterogeneous mixture</b>?</p>
+    <div class="lab"><div class="stagebox"><svg id="cl-svg" viewBox="0 0 640 260" role="img" aria-label="A particle box"></svg><p id="cl-name" style="font:700 20px 'Bricolage Grotesque',sans-serif"></p></div>
+    <div class="side"><div class="seg" id="cl-ans"></div><div class="stats"><div><small>Right</small><span id="cl-r">0</span></div><div><small>Of</small><span id="cl-n">0</span></div></div><div class="msg" id="cl-msg">Choose a group.</div><button class="btn2 ghost" id="cl-next">Next</button></div></div>
+    <div class="challenge" id="ch-cl"></div>
+  </section>
+
+  <section class="panel" id="p-dissolve" hidden>
+    <p class="intro">Drop a solute into water and watch the particles. Then switch to <b>Rate</b>: change the temperature, stirring and particle size and time how long it takes to dissolve.</p>
+    <div class="lab"><div class="stagebox"><canvas id="dv-cv" width="640" height="300" style="width:100%;background:#fff;border-radius:12px"></canvas></div>
+    <div class="side"><div class="ctl"><label for="dv-t">Temperature: <span id="dv-tv">20</span> &deg;C</label><input type="range" id="dv-t" min="10" max="80" value="20"></div><div class="seg" id="dv-stir"></div><div class="seg" id="dv-size"></div><div class="row"><button class="btn2" id="dv-go">Add 1 g of sugar</button></div>
+    <div class="stats"><div><small>Dissolved</small><span id="dv-p">0%</span></div><div><small>Time</small><span id="dv-s">0 s</span></div><div><small>Mass</small><span id="dv-m">100.0 g</span></div></div><div class="msg" id="dv-msg">The beaker holds 100.0 g of water.</div><div class="tablewrap"><table class="t" id="dv-tab"></table></div></div></div>
+    <div class="challenge" id="ch-dv"></div>
+  </section>
+
+  <section class="panel" id="p-solubility" hidden>
+    <p class="intro">Add spoons of potassium nitrate to 100 g of water. When solid stays at the bottom, the solution is <b>saturated</b>. Then heat or cool it and watch the curve.</p>
+    <div class="lab"><div class="stagebox"><svg id="so-svg" viewBox="0 0 640 300" role="img" aria-label="A solubility curve and a beaker"></svg></div>
+    <div class="side"><div class="ctl"><label for="so-t">Temperature: <span id="so-tv">20</span> &deg;C</label><input type="range" id="so-t" min="0" max="80" step="5" value="20"></div><div class="row"><button class="btn2" id="so-add">Add 10 g</button><button class="btn2 ghost" id="so-reset">Empty</button></div>
+    <div class="stats"><div><small>Added</small><span id="so-a">0 g</span></div><div><small>Dissolved</small><span id="so-d">0 g</span></div><div><small>Crystals</small><span id="so-c">0 g</span></div></div><div class="msg" id="so-msg">Add solute.</div></div></div>
+    <div class="challenge" id="ch-so"></div>
+  </section>
+
+  <section class="panel" id="p-colloids" hidden>
+    <p class="intro">Shine the torch through each jar, then leave it to stand. Use what you see to sort it: <b>solution</b>, <b>colloid</b> or <b>suspension</b>.</p>
+    <div class="lab"><div class="stagebox"><svg id="co-svg" viewBox="0 0 640 280" role="img" aria-label="A jar and a torch"></svg></div>
+    <div class="side"><div class="seg" id="co-jar"></div><div class="row"><button class="btn2" id="co-torch">Torch</button><button class="btn2" id="co-wait">Leave 1 hour</button></div><div class="seg" id="co-ans"></div><div class="msg" id="co-msg">Choose a jar.</div></div></div>
+    <div class="challenge" id="ch-co"></div>
+  </section>
+
+  <section class="panel" id="p-filter" hidden>
+    <p class="intro">Pour each mixture through filter paper. What is the <b>filtrate</b> and what is the <b>residue</b>? Then build a <b>sand filter</b> in the best order.</p>
+    <div class="lab"><div class="stagebox"><svg id="fi-svg" viewBox="0 0 640 300" role="img" aria-label="Filtration"></svg></div>
+    <div class="side"><div class="seg" id="fi-mix"></div><button class="btn2" id="fi-pour">Pour</button><div class="msg" id="fi-msg">Choose a mixture.</div></div></div>
+    <div class="lab" style="margin-top:14px"><div class="stagebox"><svg id="sf-svg" viewBox="0 0 640 260" role="img" aria-label="A sand filter"></svg></div>
+    <div class="side"><div class="msg">Add layers from the bottom up:</div><div class="seg" id="sf-add"></div><div class="row"><button class="btn2" id="sf-test">Pour muddy water</button><button class="btn2 ghost" id="sf-reset">Empty</button></div><div class="msg" id="sf-msg">Build your filter.</div></div></div>
+    <div class="challenge" id="ch-fi"></div>
+  </section>
+
+  <section class="panel" id="p-settle" hidden>
+    <p class="intro">Cloudy clay water. Add a <b>flocculant</b> and time the settling, or spin it in a <b>centrifuge</b>. Then use the <b>separating funnel</b> to separate oil from water.</p>
+    <div class="lab"><div class="stagebox"><svg id="se-svg" viewBox="0 0 640 280" role="img" aria-label="Settling cylinders"></svg></div>
+    <div class="side"><div class="ctl"><label for="se-m">Alum: <span id="se-mv">0.2</span> g</label><input type="range" id="se-m" min="0" max="0.8" step="0.1" value="0.2"></div><div class="row"><button class="btn2" id="se-go">Wait 10 minutes</button><button class="btn2" id="se-spin">Centrifuge</button></div><div class="msg" id="se-msg">Choose an amount of alum.</div></div></div>
+    <div class="lab" style="margin-top:14px"><div class="stagebox"><svg id="sp-svg" viewBox="0 0 640 260" role="img" aria-label="A separating funnel"></svg></div>
+    <div class="side"><div class="row"><button class="btn2" id="sp-tap">Open the tap</button><button class="btn2 ghost" id="sp-close">Close the tap</button><button class="btn2 ghost" id="sp-reset">Reset</button></div><div class="msg" id="sp-msg">Oil on top, water below. Open the tap and close it at the boundary.</div></div></div>
+    <div class="challenge" id="ch-se"></div>
+  </section>
+
+  <section class="panel" id="p-distil" hidden>
+    <p class="intro">Heat the flask and watch the thermometer. Choose <b>salt water</b> (simple distillation) or <b>ethanol and water</b> (fractional distillation).</p>
+    <div class="lab"><div class="stagebox"><svg id="di-svg" viewBox="0 0 640 300" role="img" aria-label="Distillation apparatus"></svg></div>
+    <div class="side"><div class="seg" id="di-mix"></div><div class="row"><button class="btn2" id="di-go">Heat</button><button class="btn2 ghost" id="di-cool">Turn off the cooling water</button><button class="btn2 ghost" id="di-reset">Reset</button></div>
+    <div class="stats"><div><small>Thermometer</small><span id="di-T">20 &deg;C</span></div><div><small>Distillate</small><span id="di-V">0 mL</span></div></div><div class="msg" id="di-msg">Choose a mixture and heat it.</div></div></div>
+    <div class="challenge" id="ch-di"></div>
+  </section>
+
+  <section class="panel" id="p-treat" hidden>
+    <p class="intro">Put the five stages of a water treatment plant in order, then run the plant. Remove a stage to see what goes wrong.</p>
+    <div class="lab"><div class="stagebox"><div class="cards" id="tr-cards"></div><ol id="tr-order" style="margin-top:12px"></ol></div>
+    <div class="side"><div class="row"><button class="btn2" id="tr-run">Run the plant</button><button class="btn2 ghost" id="tr-reset">Start again</button></div><div class="msg" id="tr-msg">Click the stages in the order the water meets them.</div></div></div>
+    <div class="challenge" id="ch-tr"></div>
+  </section>
+
+  <section class="panel" id="p-quiz" hidden>
+    <p class="intro">Twelve mixed questions from the whole unit. Revise any topic you get wrong.</p>
+    <div id="q-box"></div><div class="row" style="margin-top:12px"><button class="btn2" id="q-chk">Check my answers</button><button class="btn2 ghost" id="q-new">New order</button></div><div class="msg" id="q-msg" style="margin-top:12px">Answer every question, then check.</div>
+  </section>
+  <p class="why" style="margin-top:24px">Separation Lab is made by What the Cell for MYP 2 Science, Unit 3: Mixing and Separating. Drawings are simplified models and values are simplified for learning.</p>
+</div></main>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg', INK = '#1E0E4A', SKY = '#2E7DB8', MINT = '#2E9E6B', CORAL = '#E4572E', TANG = '#E89B1E', PINK = '#B0356F', VIO = '#5F3DB8', GREY = '#9AA3B5', GOLD = '#E9B949', WATER = '#CFE8F7', MUD = '#9C7A4A';
+  function el(S, t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; S.appendChild(e); return e; }
+  function line(S, x1, y1, x2, y2, c, w) { return el(S, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: c || INK, 'stroke-width': w || 2, 'stroke-linecap': 'round' }); }
+  function text(S, x, y, t, o) { o = o || {}; return el(S, 'text', { x: x, y: y, 'font-size': o.s || 14, 'font-weight': o.b ? 800 : 500, fill: o.c || INK, 'text-anchor': o.a || 'start', 'font-family': 'Atkinson Hyperlegible, sans-serif' }, t); }
+  function rect(S, x, y, w, h, f, r, st, sw) { return el(S, 'rect', { x: x, y: y, width: Math.max(0, w), height: Math.max(0, h), rx: r || 0, fill: f, stroke: st || 'none', 'stroke-width': sw || 2 }); }
+  function circ(S, x, y, r, f, st, w) { return el(S, 'circle', { cx: x, cy: y, r: r, fill: f, stroke: st || 'none', 'stroke-width': w || 1.5 }); }
+  function path(S, d, f, st, w) { return el(S, 'path', { d: d, fill: f || 'none', stroke: st || INK, 'stroke-width': w || 2, 'stroke-linejoin': 'round' }); }
+  function seg(box, opts, cb, start) { box.innerHTML = ''; opts.forEach(function (o, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.v = o[0]; b.textContent = o[1]; b.setAttribute('aria-pressed', i === (start == null ? -1 : start)); b.onclick = function () { [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b); }); if (cb) cb(o[0]); }; box.appendChild(b); }); }
+  function cur(box) { var b = box.querySelector('[aria-pressed="true"]'); return b ? b.dataset.v : null; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function quiz(id, q, opts, right, good, hint) { var box = $(id); box.innerHTML = '<b>Challenge:</b> <span>' + q + '</span><span class="seg"></span><p class="why"></p>'; var sg = box.querySelector('.seg'), why = box.querySelector('.why');
+    opts.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = o[1]; b.onclick = function () { if (o[0] === right) { why.innerHTML = '&#10004; ' + good; why.style.color = MINT; } else { why.innerHTML = '&#10008; Not quite. ' + hint; why.style.color = CORAL; } }; sg.appendChild(b); }); }
+  function setMsg(id, h, ok) { var m = $(id); m.innerHTML = h; m.className = 'msg' + (ok === true ? ' good' : ok === false ? ' bad' : ''); }
+  var NAMES = ['classify', 'dissolve', 'solubility', 'colloids', 'filter', 'settle', 'distil', 'treat', 'quiz'];
+  function show(n) { NAMES.forEach(function (k) { $('p-' + k).hidden = k !== n; }); [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t === n); }); if (history.replaceState) history.replaceState(null, '', '#' + n); }
+  [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.dataset.t); }; });
+
+  // 1 classify
+  var CL = [['Gold', 'e', 'atoms'], ['Oxygen gas', 'e', 'pairs'], ['Pure water', 'c', 'h2o'], ['Salt water', 'o', 'saltw'], ['Air', 'o', 'air'], ['Muddy water', 'x', 'mud'], ['Carbon dioxide', 'c', 'co2'], ['Sand and iron filings', 'x', 'sandiron']], clOrd = shuffle(CL.map(function (x, i) { return i; })), clK = 0, clR = 0, clN = 0, clDone = false;
+  var CN = { e: 'an element', c: 'a compound', o: 'a homogeneous mixture', x: 'a heterogeneous mixture' };
+  function clDraw(k) { var S = $('cl-svg'); S.innerHTML = ''; rect(S, 120, 10, 400, 240, '#fff', 12, INK, 1.5); var P = []; for (var i = 0; i < 24; i++) P.push([150 + (i * 67) % 340, 35 + (i * 41) % 195]);
+    P.forEach(function (p, i) { if (k === 'atoms') circ(S, p[0], p[1], 10, GOLD, INK); else if (k === 'pairs') { if (i % 2) return; circ(S, p[0] - 8, p[1], 8, CORAL, INK); circ(S, p[0] + 8, p[1], 8, CORAL, INK); } else if (k === 'h2o') { if (i % 2) return; circ(S, p[0], p[1], 9, CORAL, INK); circ(S, p[0] - 11, p[1] + 7, 6, '#fff', INK); circ(S, p[0] + 11, p[1] + 7, 6, '#fff', INK); } else if (k === 'saltw') { if (i % 4 === 0) { circ(S, p[0], p[1], 7, '#7FB3D5', INK); circ(S, p[0] + 13, p[1], 7, '#8E74CF', INK); } else if (i % 2) { circ(S, p[0], p[1], 8, CORAL, INK); circ(S, p[0] - 10, p[1] + 6, 5, '#fff', INK); circ(S, p[0] + 10, p[1] + 6, 5, '#fff', INK); } } else if (k === 'air') { if (i % 3 === 0) { circ(S, p[0] - 7, p[1], 7, CORAL, INK); circ(S, p[0] + 7, p[1], 7, CORAL, INK); } else if (i % 3 === 1) { circ(S, p[0] - 7, p[1], 7, SKY, INK); circ(S, p[0] + 7, p[1], 7, SKY, INK); } } else if (k === 'mud') { if (i < 18) { circ(S, p[0], p[1], 6, WATER, SKY); } } else if (k === 'co2') { if (i % 2) return; circ(S, p[0] - 14, p[1], 7, CORAL, INK); circ(S, p[0], p[1], 8, '#333', INK); circ(S, p[0] + 14, p[1], 7, CORAL, INK); } });
+    if (k === 'mud') { [[200, 215], [260, 220], [330, 212], [410, 222], [470, 214]].forEach(function (q) { el(S, 'ellipse', { cx: q[0], cy: q[1], rx: 22, ry: 12, fill: MUD }); }); }
+    if (k === 'sandiron') { for (var j = 0; j < 14; j++) { var x = 160 + (j * 61) % 320, y = 40 + (j * 47) % 190; if (j % 2) el(S, 'polygon', { points: x + ',' + y + ' ' + (x + 18) + ',' + (y + 4) + ' ' + (x + 8) + ',' + (y + 16), fill: '#E8D6A8', stroke: INK }); else rect(S, x, y, 22, 5, '#555', 2); } } }
+  function clShow() { var x = CL[clOrd[clK]]; clDone = false; clDraw(x[2]); $('cl-name').textContent = x[0];
+    seg($('cl-ans'), [['e', 'Element'], ['c', 'Compound'], ['o', 'Homogeneous mixture'], ['x', 'Heterogeneous mixture']], function (v) { if (clDone) return; clDone = true; clN++; var ok = v === x[1]; if (ok) clR++; $('cl-r').textContent = clR; $('cl-n').textContent = clN; setMsg('cl-msg', (ok ? '&#10004; ' : '&#10008; ') + x[0] + ' is ' + CN[x[1]] + '.', ok); }); setMsg('cl-msg', 'Choose a group.'); }
+  $('cl-next').onclick = function () { clK = (clK + 1) % CL.length; clShow(); }; clShow();
+  quiz('ch-cl', 'Which of these is a pure substance?', [['a', 'Sea water'], ['b', 'Distilled water'], ['c', 'Air']], 'b', 'Distilled water is only H<sub>2</sub>O: one compound.', 'A pure substance has only one kind of particle.');
+
+  // 2 dissolve
+  var dvStir = 'n', dvSize = 'g', dvRows = [], dvP = [], dvT0 = 0, dvOn = false, dvF = 0;
+  function dvRate() { var T = +$('dv-t').value; var r = 0.004 * Math.pow(1.045, T - 20) * ({ n: 1, s: 2.2, f: 4 }[dvStir]) * ({ c: 0.25, g: 1, i: 3.5 }[dvSize]); return r; }
+  function dvDraw() { var cv = $('dv-cv'), x = cv.getContext('2d'); x.clearRect(0, 0, 640, 300); x.fillStyle = '#F7FAFC'; x.fillRect(0, 0, 640, 300); x.fillStyle = WATER; x.fillRect(200, 60, 240, 220); x.strokeStyle = INK; x.lineWidth = 3; x.beginPath(); x.moveTo(200, 40); x.lineTo(200, 280); x.lineTo(440, 280); x.lineTo(440, 40); x.stroke();
+    var solidN = Math.round((1 - dvF) * 40); x.fillStyle = '#fff'; x.strokeStyle = '#999'; x.lineWidth = 1; var sz = { c: 30, g: 9, i: 4 }[dvSize];
+    if (dvOn || dvF > 0) { if (dvSize === 'c') { if (dvF < 1) { var w = 34 * Math.cbrt(1 - dvF); x.fillRect(320 - w / 2, 278 - w, w, w); x.strokeRect(320 - w / 2, 278 - w, w, w); } } else { for (var i = 0; i < solidN; i++) { x.fillRect(250 + (i * 37) % 140, 272 - (i % 4) * sz, sz, sz); } } }
+    dvP.forEach(function (p) { x.beginPath(); x.arc(p.x, p.y, 3, 0, 6.29); x.fillStyle = TANG; x.fill(); }); }
+  function dvLoop() { if (!$('p-dissolve').hidden && dvOn) { var r = dvRate(); dvF = Math.min(1, dvF + r); var want = Math.round(dvF * 60); while (dvP.length < want) dvP.push({ x: 300 + Math.random() * 40, y: 260, vx: 0, vy: 0 }); var sp = 0.6 + (+$('dv-t').value) / 40 + (dvStir === 'f' ? 2 : dvStir === 's' ? 1 : 0); dvP.forEach(function (p) { p.x += (Math.random() - 0.5) * 2 * sp; p.y += (Math.random() - 0.5) * 2 * sp - 0.2; p.x = Math.max(206, Math.min(434, p.x)); p.y = Math.max(66, Math.min(274, p.y)); }); var t = (Date.now() - dvT0) / 1000 * 5; $('dv-p').textContent = Math.round(dvF * 100) + '%'; $('dv-s').textContent = Math.round(t) + ' s';
+      if (dvF >= 1) { dvOn = false; dvRows.push([$('dv-t').value, { n: 'none', s: 'slow', f: 'fast' }[dvStir], { c: 'cube', g: 'granulated', i: 'icing' }[dvSize], Math.round(t)]); $('dv-tab').innerHTML = '<tr><th>&deg;C</th><th>Stirring</th><th>Sugar</th><th>Time (s)</th></tr>' + dvRows.slice(-6).map(function (r) { return '<tr><td>' + r.join('</td><td>') + '</td></tr>'; }).join(''); setMsg('dv-msg', 'Dissolved in about ' + Math.round(t) + ' s (simulated time). The mass is still 101.0 g: the sugar particles are spread through the water, not gone.', true); } dvDraw(); } requestAnimationFrame(dvLoop); }
+  seg($('dv-stir'), [['n', 'No stirring'], ['s', 'Slow stir'], ['f', 'Fast stir']], function (v) { dvStir = v; }, 0);
+  seg($('dv-size'), [['c', 'Sugar cube'], ['g', 'Granulated'], ['i', 'Icing sugar']], function (v) { dvSize = v; }, 1);
+  $('dv-t').oninput = function () { $('dv-tv').textContent = this.value; };
+  $('dv-go').onclick = function () { dvP = []; dvF = 0; dvOn = true; dvT0 = Date.now(); $('dv-m').textContent = '101.0 g'; setMsg('dv-msg', 'Water particles pull the sugar particles away from the solid. Watch them spread out.'); };
+  dvDraw(); dvLoop();
+  quiz('ch-dv', 'Which change makes sugar dissolve faster but does NOT change how much can dissolve?', [['a', 'Stirring'], ['b', 'Heating'], ['c', 'Adding more water']], 'a', 'Stirring changes only the rate. Heating and more water also let more dissolve.', 'Think about rate versus solubility.');
+
+  // 3 solubility
+  var KN = [[0, 13], [10, 21], [20, 32], [30, 46], [40, 64], [50, 86], [60, 110], [70, 138], [80, 169]], soAdd = 0;
+  function sol(T) { for (var i = 1; i < KN.length; i++) if (T <= KN[i][0]) { var a = KN[i - 1], b = KN[i]; return a[1] + (b[1] - a[1]) * (T - a[0]) / (b[0] - a[0]); } return 169; }
+  function soDraw() { var S = $('so-svg'); S.innerHTML = ''; var X = function (t) { return 50 + t * 4.2; }, Y = function (g) { return 270 - g * 1.4; }; line(S, 50, 270, 400, 270); line(S, 50, 270, 50, 20);
+    for (var t = 0; t <= 80; t += 20) { text(S, X(t), 288, String(t), { a: 'middle', s: 11 }); } for (var g = 0; g <= 160; g += 40) { text(S, 44, Y(g) + 4, String(g), { a: 'end', s: 11 }); line(S, 50, Y(g), 400, Y(g), '#EEF1F6', 1); }
+    path(S, 'M' + KN.map(function (p) { return X(p[0]) + ' ' + Y(p[1]); }).join(' L'), 'none', CORAL, 3); text(S, 60, 30, 'g per 100 g water', { s: 11 }); text(S, 400, 262, 'Temperature (°C)', { a: 'end', s: 11 });
+    var T = +$('so-t').value, s = sol(T), d = Math.min(soAdd, s), c = soAdd - d; circ(S, X(T), Y(Math.min(soAdd, 169)), 7, c > 0 ? VIO : MINT, INK);
+    rect(S, 470, 80, 120, 170, WATER, 4, INK, 2); for (var i = 0; i < Math.round(c / 4); i++) rect(S, 478 + (i * 13) % 104, 238 - Math.floor(i / 8) * 7, 10, 7, '#fff', 1, '#999', 1); text(S, 530, 270, T + ' °C', { a: 'middle', s: 12, b: 1 });
+    $('so-a').textContent = soAdd + ' g'; $('so-d').textContent = Math.round(d) + ' g'; $('so-c').textContent = Math.round(c) + ' g';
+    setMsg('so-msg', soAdd === 0 ? 'Add solute.' : c > 0 ? 'Saturated at ' + T + ' &deg;C: only ' + Math.round(s) + ' g can dissolve, so ' + Math.round(c) + ' g stays as crystals. The point is above the curve.' : 'Unsaturated: ' + soAdd + ' g dissolved, but up to ' + Math.round(s) + ' g could dissolve at ' + T + ' &deg;C. The point is below the curve.', c > 0 ? null : true); }
+  $('so-t').oninput = function () { $('so-tv').textContent = this.value; soDraw(); }; $('so-add').onclick = function () { soAdd = Math.min(170, soAdd + 10); soDraw(); }; $('so-reset').onclick = function () { soAdd = 0; soDraw(); }; soDraw();
+  quiz('ch-so', '100 g of water saturated with potassium nitrate at 60 &deg;C cools to 20 &deg;C. About how much forms as crystals?', [['a', '32 g'], ['b', '78 g'], ['c', '110 g']], 'b', '110 g dissolves at 60 &deg;C but only 32 g at 20 &deg;C: 110 - 32 = 78 g of crystals.', 'Read both temperatures off the curve and subtract.');
+
+  // 4 colloids
+  var JARS = { salt: ['Salt water', 'clear', 's', '#E8F4FC'], milk: ['Milk in water', 'cloudy white', 'c', '#F4F4F0'], mud: ['Muddy water', 'cloudy brown', 'x', '#C9A97A'], starch: ['Starch in water', 'slightly cloudy', 'c', '#F2F2EC'], corn: ['Cornflour in water', 'cloudy white', 'x', '#F0EEE6'] }, coJ = null, coTorch = false, coWait = false;
+  function coDraw() { var S = $('co-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 280, '#1B2238', 12); if (!coJ) return; var j = JARS[coJ], settled = coWait && j[2] === 'x';
+    rect(S, 260, 40, 160, 210, settled ? '#E8F4FC' : j[3], 10, '#ccc', 3); if (settled) rect(S, 263, 215, 154, 32, j[3] === '#C9A97A' ? MUD : '#E8E4D8', 6);
+    rect(S, 40, 135, 90, 40, '#666', 6); el(S, 'polygon', { points: '130,135 150,125 150,185 130,175', fill: '#888' });
+    if (coTorch) { el(S, 'polygon', { points: '150,140 640,120 640,190 150,170', fill: 'rgba(255,240,150,0.18)' }); if (j[2] === 'c' || (j[2] === 'x' && !settled)) el(S, 'polygon', { points: '262,143 418,140 418,170 262,167', fill: 'rgba(255,245,170,0.85)' }); }
+    text(S, 340, 270, j[0], { a: 'middle', s: 13, c: '#fff', b: 1 }); }
+  seg($('co-jar'), Object.keys(JARS).map(function (k) { return [k, JARS[k][0]]; }), function (v) { coJ = v; coTorch = coWait = false; coDraw(); setMsg('co-msg', 'It looks ' + JARS[v][1] + '. Test it.'); });
+  $('co-torch').onclick = function () { if (!coJ) return; coTorch = true; coDraw(); var j = JARS[coJ]; setMsg('co-msg', j[2] === 's' ? 'The beam cannot be seen inside the liquid.' : coWait && j[2] === 'x' ? 'After settling, the beam is hardly seen.' : 'The beam can be seen inside the liquid: the particles scatter the light.'); };
+  $('co-wait').onclick = function () { if (!coJ) return; coWait = true; coDraw(); setMsg('co-msg', JARS[coJ][2] === 'x' ? 'A layer of sediment has formed at the bottom.' : 'Nothing has settled.'); };
+  seg($('co-ans'), [['s', 'Solution'], ['c', 'Colloid'], ['x', 'Suspension']], function (v) { if (!coJ) return; var ok = v === JARS[coJ][2]; setMsg('co-msg', (ok ? '&#10004; ' : '&#10008; ') + JARS[coJ][0] + ' is a ' + { s: 'solution', c: 'colloid', x: 'suspension' }[JARS[coJ][2]] + '.', ok); });
+  coDraw();
+  quiz('ch-co', 'A mixture is cloudy, shows a torch beam and never settles. What is it?', [['a', 'A solution'], ['b', 'A colloid'], ['c', 'A suspension']], 'b', 'Cloudy + Tyndall effect + no settling = colloid.', 'Which kind never settles but scatters light?');
+
+  // 5 filter
+  var FM = { chalk: ['Chalk in water', '#F0EEE6', 'chalk (white powder)', 'clear water'], salt: ['Salt water', '#E8F4FC', 'nothing', 'salt water (the salt is dissolved and passes through)'], mud: ['Muddy water', '#C9A97A', 'mud and sand', 'clearer water, may still hold dissolved substances and microbes'], ink: ['Blue ink in water', '#7FA7E0', 'nothing', 'blue water (the dye is dissolved)'] }, fiM = null;
+  function fiDraw(poured) { var S = $('fi-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 300, '#F7FAFC', 12); path(S, 'M240 40 L400 40 L330 140 L330 190 L310 190 L310 140 Z', '#fff', INK, 2); path(S, 'M250 46 L390 46 L320 136 Z', '#FBF8EF', '#BBB', 1.5);
+    path(S, 'M270 200 L270 230 Q250 280 320 285 Q390 280 370 230 L370 200', 'none', INK, 2.5);
+    if (poured && fiM) { var m = FM[fiM]; if (m[2] !== 'nothing') path(S, 'M275 56 L365 56 L320 116 Z', fiM === 'mud' ? '#9C7A4A' : '#E6E2D6', 'none'); path(S, 'M276 240 Q262 278 320 280 Q378 278 364 240 Z', fiM === 'chalk' || fiM === 'mud' ? '#E2F0FA' : m[1], 'none'); text(S, 470, 90, 'Residue: ' + m[2], { s: 13, b: 1 }); text(S, 470, 250, 'Filtrate:', { s: 13, b: 1 }); }
+    else if (fiM) { rect(S, 90, 60, 90, 110, FM[fiM][1], 6, INK, 1.5); text(S, 135, 190, FM[fiM][0], { a: 'middle', s: 12 }); } }
+  seg($('fi-mix'), Object.keys(FM).map(function (k) { return [k, FM[k][0]]; }), function (v) { fiM = v; fiDraw(false); setMsg('fi-msg', 'Now pour it through the filter.'); });
+  $('fi-pour').onclick = function () { if (!fiM) return; fiDraw(true); var m = FM[fiM]; setMsg('fi-msg', '<b>Residue:</b> ' + m[2] + '. <b>Filtrate:</b> ' + m[3] + '.' + (m[2] === 'nothing' ? ' Filtration cannot remove a dissolved substance.' : ''), m[2] !== 'nothing'); }; fiDraw(false);
+  var LAY = { gravel: ['Gravel', '#9A8F80', 'traps big bits and supports the sand'], csand: ['Coarse sand', '#D9C49A', 'traps medium particles'], fsand: ['Fine sand', '#EFE1B8', 'traps small particles'], char: ['Charcoal', '#333', 'traps colours and smells'] }, sfL = [];
+  function sfDraw(res) { var S = $('sf-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 260, '#F7FAFC', 12); rect(S, 220, 20, 200, 210, 'none', 6, INK, 2.5); sfL.forEach(function (k, i) { rect(S, 223, 227 - (i + 1) * 40, 194, 40, LAY[k][1]); text(S, 430, 212 - i * 40, LAY[k][0], { s: 12 }); }); if (res != null) { var c = res < 30 ? '#E2F0FA' : res < 80 ? '#D8C9A6' : '#B8996A'; rect(S, 280, 236, 80, 20, c, 4, INK, 1); text(S, 370, 252, 'turbidity ' + res, { s: 12 }); } }
+  seg($('sf-add'), Object.keys(LAY).map(function (k) { return [k, LAY[k][0]]; }), function (v) { if (sfL.length >= 4 || sfL.indexOf(v) >= 0) return; sfL.push(v); sfDraw(); setMsg('sf-msg', LAY[v][0] + ': ' + LAY[v][2] + '.'); });
+  $('sf-test').onclick = function () { var r = 180; if (sfL.indexOf('gravel') >= 0) r -= 50; if (sfL.indexOf('csand') >= 0) r -= 35; if (sfL.indexOf('fsand') >= 0) r -= 70; if (sfL.indexOf('char') >= 0) r -= 10; var top = sfL[sfL.length - 1], good = sfL.length === 4 && top === 'gravel' && sfL[0] === 'fsand'; if (sfL.length && sfL[0] !== 'fsand') r += 10; if (top === 'fsand') { r += 25; } r = Math.max(10, r); sfDraw(r); setMsg('sf-msg', 'Turbidity ' + r + ' (180 with no filter). ' + (good ? '&#10004; Good order: gravel on top protects the fine sand. Still: never drink it without disinfection.' : 'Try fine sand at the bottom and gravel on top.'), good); };
+  $('sf-reset').onclick = function () { sfL = []; sfDraw(); setMsg('sf-msg', 'Build your filter.'); }; sfDraw();
+  quiz('ch-fi', 'Why does filtering salt water not remove the salt?', [['a', 'Salt is dissolved, so its particles pass through'], ['b', 'Salt is heavier than water'], ['c', 'The paper absorbs it']], 'a', 'Dissolved particles are much smaller than the holes in the paper.', 'Is the salt dissolved or insoluble?');
+
+  // 6 settle and spin
+  function seH(m) { return Math.min(10.5, 1 + 9.6 * (1 - Math.exp(-m / 0.15))); }
+  function seDraw(h, spun) { var S = $('se-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 280, '#F7FAFC', 12); rect(S, 280, 20, 80, 240, '#D8C9A6', 4, INK, 2); if (h > 0) rect(S, 283, 23, 74, h * 20, '#E8F4FC'); if (spun) rect(S, 283, 230, 74, 27, MUD); else if (h > 2) rect(S, 283, 235, 74, 22, MUD);
+    for (var t = 0; t <= 12; t += 2) { line(S, 360, 23 + t * 20, 370, 23 + t * 20, INK, 1); text(S, 375, 27 + t * 20, t + ' cm', { s: 11 }); } }
+  $('se-m').oninput = function () { $('se-mv').textContent = (+this.value).toFixed(1); };
+  $('se-go').onclick = function () { var m = +$('se-m').value, h = seH(m); seDraw(h, false); setMsg('se-msg', 'After 10 minutes with ' + m.toFixed(1) + ' g of alum the clear layer is ' + h.toFixed(1) + ' cm. ' + (m === 0 ? 'Without a flocculant, the clay barely settles.' : m >= 0.5 ? 'More alum hardly helps now: it is wasted.' : 'The flocs are settling.')); };
+  $('se-spin').onclick = function () { seDraw(10.5, true); setMsg('se-msg', 'The centrifuge forced the dense clay to the bottom in a minute, without any chemical. But it is hard to spin a whole town&rsquo;s water.'); }; seDraw(0, false);
+  var spLvl = 0, spIv = 0;
+  function spDraw() { var S = $('sp-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 260, '#F7FAFC', 12); path(S, 'M260 20 L380 20 L380 60 Q380 140 330 180 L330 220 L310 220 L310 180 Q260 140 260 60 Z', '#fff', INK, 2.5); var w = Math.max(0, 1 - spLvl), o = 1; var wy = 180 - 100 * w, oy = wy - 50;
+    if (w > 0) path(S, 'M' + (330 - 40 * w) + ' ' + wy + ' L' + (330 + 40 * w) + ' ' + wy + ' Q350 160 330 178 L310 178 Q290 160 ' + (330 - 40 * w) + ' ' + wy + ' Z', '#9CCBEA', 'none');
+    rect(S, 268, Math.max(25, oy), 104, Math.min(50, wy - Math.max(25, oy)), '#F5D76E', 4); rect(S, 300, 195, 40, 10, spIv ? MINT : '#888', 2); path(S, 'M295 240 L345 240 L340 255 L300 255 Z', spLvl > 0 ? '#9CCBEA' : '#fff', INK, 2); text(S, 400, 60, 'oil', { s: 13 }); text(S, 400, 150, 'water', { s: 13 }); }
+  $('sp-tap').onclick = function () { if (spIv) return; spIv = setInterval(function () { spLvl += 0.05; spDraw(); if (spLvl >= 1.25) { clearInterval(spIv); spIv = 0; setMsg('sp-msg', '&#10008; Too late: oil went through the tap into the water. Reset and close sooner.', false); } }, 200); spDraw(); };
+  $('sp-close').onclick = function () { if (!spIv) return; clearInterval(spIv); spIv = 0; spDraw(); setMsg('sp-msg', spLvl >= 0.95 && spLvl < 1.1 ? '&#10004; Closed at the boundary: water in the beaker, oil left in the funnel.' : spLvl < 0.95 ? 'Some water is still in the funnel. Open it again.' : '&#10008; A little oil got through.', spLvl >= 0.95 && spLvl < 1.1 ? true : null); };
+  $('sp-reset').onclick = function () { clearInterval(spIv); spIv = 0; spLvl = 0; spDraw(); setMsg('sp-msg', 'Oil on top, water below. Open the tap and close it at the boundary.'); }; spDraw();
+  quiz('ch-se', 'What does a flocculant do?', [['a', 'Dissolves the dirt'], ['b', 'Makes tiny particles clump so they settle'], ['c', 'Kills microbes']], 'b', 'Flocs are big enough to sink or be filtered.', 'Think about the word floc.');
+
+  // 7 distil
+  var diMix = 's', diT = 20, diV = 0, diIv = 0, diCool = true;
+  function diDraw() { var S = $('di-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 300, '#F7FAFC', 12); circ(S, 140, 200, 55, diMix === 's' ? '#E8F4FC' : '#F3EEDD', INK, 2.5); rect(S, 128, 80, 24, 70, '#fff', 0, INK, 2); if (diMix === 'f') { for (var i = 0; i < 6; i++) circ(S, 140, 96 + i * 9, 4, '#ccc'); }
+    line(S, 140, 40, 140, 82, INK, 2); circ(S, 140, 82, 5, CORAL); text(S, 150, 44, Math.round(diT) + ' °C', { s: 13, b: 1 }); line(S, 152, 90, 420, 170, INK, 10); line(S, 152, 90, 420, 170, diCool ? '#BFE3F5' : '#eee', 6);
+    line(S, 200, 104, 200, 80, SKY, 2); line(S, 380, 158, 380, 190, SKY, 2); text(S, 196, 74, diCool ? 'water out' : 'off', { s: 10, c: SKY }); text(S, 360, 205, diCool ? 'cold water in' : '', { s: 10, c: SKY });
+    rect(S, 420, 200, 90, 80, 'none', 4, INK, 2); rect(S, 422, 278 - Math.min(76, diV * 1.5), 86, Math.min(76, diV * 1.5), '#DDEFFB'); el(S, 'polygon', { points: '115,262 165,262 150,285 130,285', fill: diIv ? '#7EC8F2' : '#ddd' }); }
+  function diStep() { var tgt = diMix === 's' ? 100 : (diV < 30 ? 78 : (diV < 36 ? 90 : 100)); if (diT < tgt) diT = Math.min(tgt, diT + 3); else if (diMix === 'f' && diV >= 30 && diV < 36) diT = Math.min(100, diT + 1.5);
+    if (diT >= (diMix === 's' ? 99 : 77)) { if (diCool) diV += 0.6; } $('di-T').textContent = Math.round(diT) + ' °C'; $('di-V').textContent = Math.round(diV) + ' mL'; diDraw();
+    if (!diCool && diT > 70) setMsg('di-msg', '&#10008; With no cooling water the vapour does not condense: it escapes from the end of the tube.', false);
+    else if (diMix === 's' && diV > 0) setMsg('di-msg', 'The thermometer stays at 100 &deg;C: pure water is boiling off and condensing. The salt stays in the flask.');
+    else if (diMix === 'f' && diV > 0) setMsg('di-msg', diV < 30 ? 'Steady at 78 &deg;C: ethanol (lower boiling point) is distilling first.' : diV < 36 ? 'The ethanol has run out; the temperature rises.' : 'Steady at 100 &deg;C: now water is distilling. Collect it in a different beaker.');
+    if (diV >= 50) { clearInterval(diIv); diIv = 0; } }
+  seg($('di-mix'), [['s', 'Salt water'], ['f', 'Ethanol and water']], function (v) { diMix = v; diT = 20; diV = 0; clearInterval(diIv); diIv = 0; diDraw(); setMsg('di-msg', 'Heat it.'); }, 0);
+  $('di-go').onclick = function () { if (!diIv) diIv = setInterval(diStep, 150); }; $('di-cool').onclick = function () { diCool = !diCool; this.textContent = diCool ? 'Turn off the cooling water' : 'Turn on the cooling water'; diDraw(); };
+  $('di-reset').onclick = function () { clearInterval(diIv); diIv = 0; diT = 20; diV = 0; diCool = true; $('di-cool').textContent = 'Turn off the cooling water'; diDraw(); setMsg('di-msg', 'Choose a mixture and heat it.'); }; diDraw();
+  quiz('ch-di', 'In fractional distillation of ethanol (78 &deg;C) and water (100 &deg;C), which is collected first?', [['a', 'Water'], ['b', 'Ethanol'], ['c', 'Both together']], 'b', 'The liquid with the lower boiling point reaches the top of the column first.', 'Compare the boiling points.');
+
+  // 8 treatment
+  var TR = [['Screening', 'removes sticks, leaves and rubbish'], ['Flocculation', 'clumps fine particles into flocs'], ['Sedimentation', 'flocs settle to the bottom'], ['Filtration', 'sand traps small particles'], ['Disinfection', 'chlorine or UV kills pathogens']], trSel = [];
+  function trBuild() { trSel = []; $('tr-order').innerHTML = ''; $('tr-cards').innerHTML = shuffle(TR.map(function (x, i) { return i; })).map(function (i) { return '<button class="rx" data-i="' + i + '"><b>' + TR[i][0] + '</b></button>'; }).join('');
+    [].forEach.call($('tr-cards').children, function (b) { b.onclick = function () { var i = +b.dataset.i; trSel.push(i); b.disabled = true; b.style.opacity = 0.35; $('tr-order').innerHTML += '<li><b>' + TR[i][0] + '</b>: ' + TR[i][1] + '</li>'; }; }); setMsg('tr-msg', 'Click the stages in the order the water meets them. Leave one out to test what goes wrong.'); }
+  $('tr-run').onclick = function () { if (!trSel.length) return; var ok = trSel.join() === '0,1,2,3,4', miss = TR.filter(function (x, i) { return trSel.indexOf(i) < 0; }).map(function (x) { return x[0]; }), msg;
+    if (ok) msg = '&#10004; Safe, clear water reaches the taps.'; else if (miss.indexOf('Disinfection') >= 0) msg = '&#10008; The water looks clear but still has pathogens: people get sick. Disinfection must come last.'; else if (miss.indexOf('Screening') >= 0) msg = '&#10008; Sticks and rubbish block the pipes and filters.'; else if (miss.indexOf('Flocculation') >= 0) msg = '&#10008; Fine clay passes through: the water stays cloudy.'; else if (miss.indexOf('Filtration') >= 0) msg = '&#10008; Small particles remain and protect microbes from the chlorine.'; else if (miss.indexOf('Sedimentation') >= 0) msg = '&#10008; The filters clog with flocs very quickly.'; else msg = '&#10008; All stages are there, but the order is wrong: each stage prepares the water for the next.';
+    setMsg('tr-msg', msg, ok); };
+  $('tr-reset').onclick = trBuild; trBuild();
+  quiz('ch-tr', 'Why is disinfection the last stage?', [['a', 'It is the cheapest'], ['b', 'It kills pathogens that the other stages cannot be sure to remove'], ['c', 'It makes the water clear']], 'b', 'Clear water can still carry microbes, so chlorine or UV is used at the end.', 'Which stage deals with living things?');
+
+  // 9 quiz
+  var QZ = [['A pure substance contains...', ['one substance only', 'two substances', 'no water'], 0], ['In salt water, the solvent is...', ['water', 'salt', 'the solution'], 0], ['A saturated solution...', ['can dissolve no more solute', 'has no solute', 'is boiling'], 0], ['Which speeds up dissolving?', ['stirring', 'cooling', 'bigger lumps'], 0], ['Milk is a...', ['colloid', 'solution', 'suspension'], 0], ['The solid left in the filter paper is the...', ['residue', 'filtrate', 'distillate'], 0], ['Oil and water are separated with a...', ['separating funnel', 'magnet', 'filter paper'], 0], ['A flocculant makes particles...', ['clump together', 'dissolve', 'evaporate'], 0], ['Pure water from salt water is made by...', ['distillation', 'filtration', 'decanting'], 0], ['In distillation the condenser...', ['cools vapour into liquid', 'heats the flask', 'filters the liquid'], 0], ['Ethanol and water are separated by...', ['fractional distillation', 'a magnet', 'a sieve'], 0], ['The last stage of water treatment is...', ['disinfection', 'screening', 'sedimentation'], 0]];
+  function qBuild() { var order = shuffle(QZ.map(function (q, i) { return i; })); $('q-box').innerHTML = order.map(function (i, n) { var q = QZ[i], o = shuffle(q[1].map(function (x, j) { return [j, x]; })); return '<div class="msg" style="margin:8px 0" data-q="' + i + '"><b>' + (n + 1) + '. ' + q[0] + '</b><div class="seg">' + o.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('');
+    [].forEach.call($('q-box').querySelectorAll('.seg'), function (s) { [].forEach.call(s.children, function (b) { b.onclick = function () { [].forEach.call(s.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; }); }); $('q-msg').textContent = 'Answer every question, then check.'; }
+  $('q-chk').onclick = function () { var sc = 0; [].forEach.call($('q-box').children, function (d) { var q = QZ[+d.dataset.q], c = cur(d.querySelector('.seg')); var ok = c != null && +c === q[2]; if (ok) sc++; d.className = 'msg ' + (ok ? 'good' : 'bad'); }); $('q-msg').innerHTML = 'Score: <b>' + sc + ' / ' + QZ.length + '</b>. ' + (sc === QZ.length ? 'Excellent!' : 'Revise the red ones with the unit notes.'); };
+  $('q-new').onclick = qBuild; qBuild();
+
+  window.mxDebug = { show: show, sol: sol, seH: seH };
+  var h0 = location.hash.replace('#', ''); if (NAMES.indexOf(h0) >= 0) show(h0);
+})();
+</script>
+</body>
+</html>

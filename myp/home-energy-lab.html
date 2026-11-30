@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- seo -->
+<meta name="description" content="Home Energy Lab. Follow energy transfers, draw Sankey diagrams, race heat along rods, watch convection, compare energy resources, convert units, calculate power and cost, count food energy and insulate a house. MYP Science resources from What the Cell.">
+<link rel="canonical" href="https://whatthecell.org/myp/home-energy-lab.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#2A1D5E">
+<meta property="og:site_name" content="What the Cell">
+<meta property="og:title" content="Home Energy Lab | What the Cell">
+<meta property="og:description" content="Home Energy Lab. Follow energy transfers, draw Sankey diagrams, race heat along rods, watch convection, compare energy resources, convert units, calculate power and cost, count food energy and insulate a house. MYP Science resources from What the Cell.">
+<meta property="og:url" content="https://whatthecell.org/myp/home-energy-lab.html">
+<meta property="og:image" content="https://whatthecell.org/logo-512.png">
+<!-- /seo -->
+<title>Home Energy Lab | What the Cell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="../assets/myp.css?v=9f6d3011">
+<script src="../assets/theme.js?v=056d126c"></script>
+<style>
+/* MYP 2 lab (2026-11-30): shared lab styles copied from molecules-lab.html by build-myp1-labs.ps1. */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{font:800 .95rem var(--ui);border:0;border-radius:14px;padding:10px 14px;cursor:pointer;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button[aria-selected="true"]{background:var(--c);color:#fff}
+.tabs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;margin-right:6px;background:var(--c);color:#fff;font-size:.85rem}
+.tabs button[aria-selected="true"] span{background:#fff;color:var(--c)}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:#fff;color:#1E0E4A;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);padding:12px;min-width:0}
+.stagebox svg,.stagebox canvas{display:block;width:100%;height:auto}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel[hidden]{display:none}
+.intro{margin:0 0 14px;max-width:75ch}
+.msg{border-radius:18px;padding:12px 14px;background:var(--soft);border-left:7px solid var(--c,var(--sky));font-size:.98rem}
+.msg.good{--c:var(--mint)}.msg.bad{--c:var(--coral)}.msg.warn{--c:var(--tang)}
+.ctl{display:grid;gap:10px}
+.ctl label,.lbl{font:800 .85rem var(--ui);color:var(--muted);display:block}
+.ctl input[type=range]{width:100%;accent-color:var(--sky)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.chip{font:800 .86rem var(--ui);border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn2{font:800 .95rem var(--ui);border:0;border-radius:12px;padding:9px 16px;cursor:pointer;background:var(--sky);color:#fff}
+.btn2.alt{background:var(--mint)}.btn2.warm{background:var(--tang)}.btn2.ghost{background:var(--soft);color:var(--ink)}
+.btn2:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:#1E0E4A;color:#8ADFDA;border-radius:14px;padding:8px 12px;font:800 1.15rem/1.15 ui-monospace,monospace;min-width:0}
+.stats small{display:block;font:700 .7rem var(--ui);color:#C9B8F5;text-transform:uppercase;letter-spacing:.06em}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+table.t th{font:800 .78rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:6px;align-items:center}
+.ans input{font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+.ans input.ok{border-color:var(--mint)}.ans input.no{border-color:var(--coral)}
+.eq{font:700 1.02rem/1.6 ui-monospace,monospace;background:var(--soft);border-radius:12px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.hessrow{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--surface)}
+.hessrow select{font:800 .9rem var(--ui);border-radius:10px;padding:6px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.hessrow .eq{background:transparent;padding:0;font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.rx{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:9px 11px;cursor:pointer}
+.rx b{display:block;font:800 .92rem var(--ui)}.rx small{color:var(--muted);font-size:.8rem}
+.rx[aria-pressed="true"]{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--surface))}
+.why{font-size:.92rem;color:var(--muted);margin:6px 0 0}
+sub,sup{font-size:.72em}
+.flame{transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) scaleX(.92)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.challenge{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:var(--soft);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.challenge .seg{display:inline-flex}
+.challenge .why{margin:0;flex-basis:100%}
+.ans1{display:inline-flex;gap:6px}.ans1 input{width:6rem;font:700 1rem ui-monospace,monospace;padding:6px 8px;border-radius:10px;border:2px solid var(--line)}
+.plist{display:grid;gap:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 5.2rem;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 2px;font-size:.92rem}
+.prow small{color:#6B6390}.prow input[type=range]{width:100%;accent-color:#5F3DB8}
+@media (max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 5rem}.prow input[type=range]{grid-column:1/-1;grid-row:2}}
+.stagebox .seg button{font-size:.8rem}
+.eqbig{font:700 1.15rem/2.2 ui-monospace,monospace;text-align:center;padding:8px 0 4px;overflow-x:auto}
+.co{display:inline-flex;align-items:center;gap:2px;margin-right:2px;vertical-align:middle}
+.co button{font:800 .8rem var(--ui);border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;background:var(--soft);color:var(--ink)}
+.co b{min-width:14px;text-align:center;color:#B0356F}
+#d-list .prow{grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr)}
+table.t{margin:0}
+.rbox{display:block;width:100%;height:190px;border:0;border-radius:16px;font:800 1.3rem var(--ui);background:#2E7DB8;color:#fff;cursor:pointer;margin-bottom:10px}.rbox.wait{background:#B5532A}.rbox.go{background:#4CA64C}
+.chip input{margin-right:5px;vertical-align:middle}
+[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="m-band has-pic" style="--band1:#B5532A;--band2:#1F7A7A;--band3:#2A1D5E;--band-pic:url('art/myp/myp2-energy-windfarm-b.jpg')">
+  <div class="m-wrap">
+    <header class="m-head">
+      <a class="m-mark" href="../index.html">What the Cell</a>
+      <nav class="m-nav site-nav" aria-label="MYP"><a href="../index.html">Home</a><a href="../myp.html">Overview</a><a href="../myp-science.html">MYP Science</a><a href="myp2-useful-energy.html">Useful Energy</a><a href="../teachers.html">Teacher resources</a></nav>
+    </header>
+    <div class="m-crumbs"><a href="../myp-science.html">MYP Science</a> / <a href="../myp-science.html#myp2">MYP 2, Unit 4</a> / <a href="myp2-useful-energy.html">Useful Energy</a></div>
+    <h1>Home Energy Lab</h1>
+    <p class="lede">Follow energy transfers, draw Sankey diagrams, race heat along rods, watch convection, compare energy resources, convert units, calculate power and cost, count food energy and insulate a house.</p>
+  </div>
+</div>
+
+<main><div class="m-wrap">
+  <div class="tabs" role="tablist" aria-label="Lab parts">
+    <button role="tab" aria-selected="true" data-t="forms" style="--c:var(--coral)"><span>1</span>Forms</button>
+    <button role="tab" aria-selected="false" data-t="sankey" style="--c:var(--tang)"><span>2</span>Sankey diagrams</button>
+    <button role="tab" aria-selected="false" data-t="conduction" style="--c:var(--sky)"><span>3</span>Conduction</button>
+    <button role="tab" aria-selected="false" data-t="convection" style="--c:var(--mint)"><span>4</span>Convection and radiation</button>
+    <button role="tab" aria-selected="false" data-t="resources" style="--c:var(--pink)"><span>5</span>Resources</button>
+    <button role="tab" aria-selected="false" data-t="units" style="--c:var(--violet)"><span>6</span>Units</button>
+    <button role="tab" aria-selected="false" data-t="power" style="--c:var(--coral)"><span>7</span>Power and cost</button>
+    <button role="tab" aria-selected="false" data-t="food" style="--c:var(--tang)"><span>8</span>Food energy</button>
+    <button role="tab" aria-selected="false" data-t="house" style="--c:var(--sky)"><span>9</span>Insulate a house</button>
+    <button role="tab" aria-selected="false" data-t="quiz" style="--c:var(--violet)"><span>10</span>Unit quiz</button>
+  </div>
+
+  <section class="panel" id="p-forms">
+    <p class="intro">Choose a device. Build its <b>energy chain</b> by clicking the forms in order, then add the <b>wasted</b> energy.</p>
+    <div class="lab"><div class="stagebox"><div id="fo-dev" style="font:800 28px 'Bricolage Grotesque',sans-serif;margin:8px 0"></div><div id="fo-chain" style="font-size:18px;min-height:40px"></div><div class="seg" id="fo-forms" style="margin-top:12px"></div></div>
+    <div class="side"><div class="seg" id="fo-pick"></div><div class="row"><button class="btn2" id="fo-chk">Check</button><button class="btn2 ghost" id="fo-clr">Clear</button></div><div class="msg" id="fo-msg">Choose a device.</div></div></div>
+    <div class="challenge" id="ch-fo"></div>
+  </section>
+
+  <section class="panel" id="p-sankey" hidden>
+    <p class="intro">Drag the slider to set the <b>useful</b> energy for each device. The diagram redraws to scale. Find each device's real efficiency from the clue.</p>
+    <div class="lab"><div class="stagebox"><svg id="sk-svg" viewBox="0 0 640 300" role="img" aria-label="A Sankey diagram"></svg></div>
+    <div class="side"><div class="seg" id="sk-dev"></div><div class="msg" id="sk-clue"></div><div class="ctl"><label for="sk-u">Useful: <span id="sk-uv">50</span> J of 100 J</label><input type="range" id="sk-u" min="0" max="100" value="50"></div><button class="btn2" id="sk-chk">Check</button><div class="msg" id="sk-msg">Choose a device.</div></div></div>
+    <div class="challenge" id="ch-sk"></div>
+  </section>
+
+  <section class="panel" id="p-conduction" hidden>
+    <p class="intro">Heat one end of each rod. Watch the particles vibrate and the heat spread. Which pin drops first?</p>
+    <div class="lab"><div class="stagebox"><canvas id="cd-cv" width="640" height="300" style="width:100%;background:#fff;border-radius:12px"></canvas></div>
+    <div class="side"><div class="row"><button class="btn2" id="cd-go">Heat the rods</button><button class="btn2 ghost" id="cd-reset">Reset</button></div><div class="stats"><div><small>Time</small><span id="cd-t">0 s</span></div></div><div class="msg" id="cd-msg">Pins are stuck with wax 10 cm from the hot end.</div><div class="tablewrap"><table class="t" id="cd-tab"></table></div></div></div>
+    <div class="challenge" id="ch-cd"></div>
+  </section>
+
+  <section class="panel" id="p-convection" hidden>
+    <p class="intro">Place the heater and watch the air move. Then switch to <b>radiation</b> and test cans with different surfaces under a lamp.</p>
+    <div class="lab"><div class="stagebox"><canvas id="cv-cv" width="640" height="300" style="width:100%;background:#fff;border-radius:12px"></canvas></div>
+    <div class="side"><div class="seg" id="cv-pos"></div><div class="msg" id="cv-msg">Choose where to put the heater.</div></div></div>
+    <div class="lab" style="margin-top:14px"><div class="stagebox"><svg id="ra-svg" viewBox="0 0 640 240" role="img" aria-label="Cans under a lamp"></svg></div>
+    <div class="side"><button class="btn2" id="ra-go">Lamp on for 12 minutes</button><div class="msg" id="ra-msg">Three cans of cold water, the same distance from the lamp.</div></div></div>
+    <div class="challenge" id="ch-cv"></div>
+  </section>
+
+  <section class="panel" id="p-resources" hidden>
+    <p class="intro">Choose a mix of energy resources for a town of 100 000 people. Keep the lights on day and night, all year, with the least carbon dioxide and a fair price.</p>
+    <div class="lab"><div class="stagebox"><svg id="rs-svg" viewBox="0 0 640 300" role="img" aria-label="Energy mix"></svg></div>
+    <div class="side"><div id="rs-ctl"></div><div class="stats"><div><small>Night supply</small><span id="rs-n">-</span></div><div><small>CO2</small><span id="rs-c">-</span></div><div><small>Cost</small><span id="rs-k">-</span></div></div><div class="msg" id="rs-msg">Each slider is a share of the town's electricity.</div></div></div>
+    <div class="challenge" id="ch-rs"></div>
+  </section>
+
+  <section class="panel" id="p-units" hidden>
+    <p class="intro">Slide the thermometer to compare Celsius and kelvin. Then play the converter: get five right in a row.</p>
+    <div class="lab"><div class="stagebox"><svg id="un-svg" viewBox="0 0 640 260" role="img" aria-label="A thermometer with two scales"></svg></div>
+    <div class="side"><div class="ctl"><label for="un-t">Temperature</label><input type="range" id="un-t" min="-273" max="200" value="20"></div><div class="msg" id="un-q"></div><div class="ctl"><label for="un-a">Your answer</label><input type="number" id="un-a" step="any" style="width:140px"></div><button class="btn2" id="un-chk">Check</button><div class="stats"><div><small>Streak</small><span id="un-s">0</span></div></div><div class="msg" id="un-msg"></div></div></div>
+    <div class="challenge" id="ch-un"></div>
+  </section>
+
+  <section class="panel" id="p-power" hidden>
+    <p class="intro">Switch on appliances and set how many hours a day each runs. Keep the monthly bill under the family's target of <b>600 000 dong</b> (example price 3000 dong per kWh).</p>
+    <div class="lab"><div class="stagebox"><div id="pw-list"></div></div>
+    <div class="side"><div class="stats"><div><small>kWh per day</small><span id="pw-d">0</span></div><div><small>kWh per month</small><span id="pw-m">0</span></div><div><small>Bill</small><span id="pw-b">0</span></div></div><div class="msg" id="pw-msg">Set each appliance.</div></div></div>
+    <div class="challenge" id="ch-pw"></div>
+  </section>
+
+  <section class="panel" id="p-food" hidden>
+    <p class="intro">Choose food for a day and the activities you do. Try to balance <b>energy in</b> and <b>energy out</b>.</p>
+    <div class="lab"><div class="stagebox"><div id="fd-food"></div><div id="fd-act" style="margin-top:10px"></div></div>
+    <div class="side"><div class="stats"><div><small>Energy in</small><span id="fd-in">0 kJ</span></div><div><small>Energy out</small><span id="fd-out">0 kJ</span></div></div><svg id="fd-svg" viewBox="0 0 300 160" role="img" aria-label="Energy balance"></svg><div class="msg" id="fd-msg">Add foods and activities.</div></div></div>
+    <div class="challenge" id="ch-fd"></div>
+  </section>
+
+  <section class="panel" id="p-house" hidden>
+    <p class="intro">You have a budget of <b>40 000 000 dong</b>. Choose improvements for the house. See how much energy and money you save each year and the payback time.</p>
+    <div class="lab"><div class="stagebox"><svg id="ho-svg" viewBox="0 0 640 300" role="img" aria-label="A house losing heat"></svg></div>
+    <div class="side"><div id="ho-ctl"></div><div class="stats"><div><small>Spent</small><span id="ho-s">0</span></div><div><small>Saved per year</small><span id="ho-y">0</span></div><div><small>Payback</small><span id="ho-p">-</span></div></div><div class="msg" id="ho-msg">Tick improvements.</div></div></div>
+    <div class="challenge" id="ch-ho"></div>
+  </section>
+
+  <section class="panel" id="p-quiz" hidden>
+    <p class="intro">Twelve mixed questions from the whole unit. Revise any topic you get wrong.</p>
+    <div id="q-box"></div><div class="row" style="margin-top:12px"><button class="btn2" id="q-chk">Check my answers</button><button class="btn2 ghost" id="q-new">New order</button></div><div class="msg" id="q-msg" style="margin-top:12px">Answer every question, then check.</div>
+  </section>
+  <p class="why" style="margin-top:24px">Home Energy Lab is made by What the Cell for MYP 2 Science, Unit 4: Useful Energy. Values are simplified and prices are examples, not real tariffs.</p>
+</div></main>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var NS = 'http://www.w3.org/2000/svg', INK = '#1E0E4A', SKY = '#2E7DB8', MINT = '#2E9E6B', CORAL = '#E4572E', TANG = '#E89B1E', PINK = '#B0356F', VIO = '#5F3DB8', GREY = '#9AA3B5', GOLD = '#E9B949';
+  function el(S, t, a, txt) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; S.appendChild(e); return e; }
+  function line(S, x1, y1, x2, y2, c, w) { return el(S, 'line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: c || INK, 'stroke-width': w || 2, 'stroke-linecap': 'round' }); }
+  function text(S, x, y, t, o) { o = o || {}; return el(S, 'text', { x: x, y: y, 'font-size': o.s || 14, 'font-weight': o.b ? 800 : 500, fill: o.c || INK, 'text-anchor': o.a || 'start', 'font-family': 'Atkinson Hyperlegible, sans-serif' }, t); }
+  function rect(S, x, y, w, h, f, r, st, sw) { return el(S, 'rect', { x: x, y: y, width: Math.max(0, w), height: Math.max(0, h), rx: r || 0, fill: f, stroke: st || 'none', 'stroke-width': sw || 2 }); }
+  function circ(S, x, y, r, f, st, w) { return el(S, 'circle', { cx: x, cy: y, r: r, fill: f, stroke: st || 'none', 'stroke-width': w || 1.5 }); }
+  function seg(box, opts, cb, start) { box.innerHTML = ''; opts.forEach(function (o, i) { var b = document.createElement('button'); b.type = 'button'; b.dataset.v = o[0]; b.textContent = o[1]; b.setAttribute('aria-pressed', i === (start == null ? -1 : start)); b.onclick = function () { [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b); }); if (cb) cb(o[0]); }; box.appendChild(b); }); }
+  function cur(box) { var b = box.querySelector('[aria-pressed="true"]'); return b ? b.dataset.v : null; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function quiz(id, q, opts, right, good, hint) { var box = $(id); box.innerHTML = '<b>Challenge:</b> <span>' + q + '</span><span class="seg"></span><p class="why"></p>'; var sg = box.querySelector('.seg'), why = box.querySelector('.why');
+    opts.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = o[1]; b.onclick = function () { if (o[0] === right) { why.innerHTML = '&#10004; ' + good; why.style.color = MINT; } else { why.innerHTML = '&#10008; Not quite. ' + hint; why.style.color = CORAL; } }; sg.appendChild(b); }); }
+  function setMsg(id, h, ok) { var m = $(id); m.innerHTML = h; m.className = 'msg' + (ok === true ? ' good' : ok === false ? ' bad' : ''); }
+  function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  var NAMES = ['forms', 'sankey', 'conduction', 'convection', 'resources', 'units', 'power', 'food', 'house', 'quiz'];
+  function show(n) { NAMES.forEach(function (k) { $('p-' + k).hidden = k !== n; }); [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t === n); }); if (history.replaceState) history.replaceState(null, '', '#' + n); }
+  [].forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { show(b.dataset.t); }; });
+
+  // 1 forms
+  var FORMS = ['kinetic', 'gravitational', 'elastic', 'chemical', 'thermal', 'electrical', 'light', 'sound'];
+  var DEV = { torch: ['Torch', ['chemical', 'electrical', 'light'], 'thermal'], kettle: ['Kettle', ['electrical', 'thermal'], 'sound'], fan: ['Electric fan', ['electrical', 'kinetic'], 'thermal'], car: ['Petrol car', ['chemical', 'kinetic'], 'thermal'], dam: ['Hydroelectric dam', ['gravitational', 'kinetic', 'electrical'], 'thermal'], bow: ['Bow and arrow', ['elastic', 'kinetic'], 'sound'], solar: ['Solar-powered radio', ['light', 'electrical', 'sound'], 'thermal'] }, foD = null, foC = [], foW = null;
+  function foShow() { $('fo-chain').innerHTML = foC.map(function (f) { return '<b>' + f + '</b>'; }).join(' &rarr; ') + (foW ? ' &nbsp;+ wasted <b>' + foW + '</b>' : ''); }
+  seg($('fo-pick'), Object.keys(DEV).map(function (k) { return [k, DEV[k][0]]; }), function (v) { foD = v; foC = []; foW = null; $('fo-dev').textContent = DEV[v][0]; foShow(); setMsg('fo-msg', 'Click the forms in order. Click a form twice to mark it as wasted.'); });
+  seg($('fo-forms'), FORMS.map(function (f) { return [f, f]; }), function (v) { if (!foD) return; if (foC[foC.length - 1] === v) { foC.pop(); foW = v; } else if (foC.length < 4) foC.push(v); foShow(); [].forEach.call($('fo-forms').children, function (b) { b.setAttribute('aria-pressed', false); }); });
+  $('fo-chk').onclick = function () { if (!foD) return; var d = DEV[foD], ok = foC.join() === d[1].join(); setMsg('fo-msg', ok ? '&#10004; ' + d[1].join(' &rarr; ') + '. Wasted energy is mainly ' + d[2] + (foW === d[2] ? ': well spotted.' : '.') + ' The total energy stays the same.' : '&#10008; Not quite. Start with where the energy is stored. The chain for this device has ' + d[1].length + ' forms.', ok); };
+  $('fo-clr').onclick = function () { foC = []; foW = null; foShow(); };
+  quiz('ch-fo', 'Which statement is true for every energy chain?', [['a', 'The energy at the end is less than at the start'], ['b', 'The total energy stays the same'], ['c', 'Energy is used up']], 'b', 'Energy is conserved: some just ends up as wasted thermal energy.', 'Remember the law of conservation of energy.');
+
+  // 2 sankey
+  var SK = { fil: ['Filament bulb', 'Only about 1 joule in 20 becomes light.', 5, 'light', 'thermal'], led: ['LED bulb', 'About 2 joules in every 5 become light.', 40, 'light', 'thermal'], ket: ['Kettle', 'Nine-tenths of the energy heats the water.', 90, 'thermal (water)', 'thermal (air), sound'], mot: ['Electric motor', 'Four-fifths becomes kinetic energy.', 80, 'kinetic', 'thermal, sound'], car: ['Car engine', 'About a quarter moves the car.', 25, 'kinetic', 'thermal, sound'] }, skD = null;
+  function skDraw() { var S = $('sk-svg'); S.innerHTML = ''; var u = +$('sk-u').value; $('sk-uv').textContent = u; var k = skD ? SK[skD] : null; rect(S, 20, 60, 220, 120, '#0F766E'); text(S, 30, 125, 'electrical 100 J', { c: '#fff', s: 14, b: 1 }); var uh = u * 1.2, wh = 120 - uh;
+    if (uh > 0) { rect(S, 240, 60, 330, uh, GOLD); text(S, 576, 66 + uh / 2, (k ? k[3] : 'useful') + ' ' + u + ' J', { s: 12, b: 1 }); }
+    if (wh > 0) { rect(S, 240, 60 + uh, wh, wh, CORAL); rect(S, 240, 60 + uh + wh, wh, 280 - (60 + uh + wh), CORAL); text(S, 250 + wh, 290, (k ? k[4] : 'wasted') + ' ' + (100 - u) + ' J', { s: 12, b: 1, c: CORAL }); } }
+  seg($('sk-dev'), Object.keys(SK).map(function (k) { return [k, SK[k][0]]; }), function (v) { skD = v; $('sk-clue').innerHTML = '<b>Clue:</b> ' + SK[v][1]; skDraw(); setMsg('sk-msg', 'Set the useful energy.'); });
+  $('sk-u').oninput = skDraw; $('sk-chk').onclick = function () { if (!skD) return; var k = SK[skD], u = +$('sk-u').value, ok = Math.abs(u - k[2]) <= 2; setMsg('sk-msg', ok ? '&#10004; Efficiency = ' + k[2] + ' / 100 x 100% = ' + k[2] + '%.' : '&#10008; Read the clue again: what fraction is useful?', ok); }; skDraw();
+  quiz('ch-sk', 'In a Sankey diagram, what does the width of an arrow show?', [['a', 'How fast energy moves'], ['b', 'The amount of energy'], ['c', 'The type of energy']], 'b', 'Wider arrows carry more energy; widths add up to the input.', 'Look at the input arrow.');
+
+  // 3 conduction
+  var RODS = [['Copper', 400, CORAL], ['Aluminium', 237, '#9AA3B5'], ['Brass', 110, GOLD], ['Steel', 50, '#5A6B7B'], ['Glass', 1, '#9FD4E6']], cdT = 0, cdOn = false, cdDrop = {}, cdH = [0, 0, 0, 0, 0];
+  function cdDraw() { var cv = $('cd-cv'), x = cv.getContext('2d'); x.clearRect(0, 0, 640, 300); x.fillStyle = '#F7FAFC'; x.fillRect(0, 0, 640, 300);
+    RODS.forEach(function (r, i) { var y = 40 + i * 52; x.fillStyle = r[2]; x.fillRect(60, y, 520, 18); var h = cdH[i]; var g = x.createLinearGradient(60, 0, 580, 0); g.addColorStop(0, 'rgba(228,87,46,0.9)'); g.addColorStop(Math.min(1, h), 'rgba(228,87,46,0)'); g.addColorStop(1, 'rgba(228,87,46,0)'); x.fillStyle = g; x.fillRect(60, y, 520, 18);
+      for (var p = 0; p < 12; p++) { var px = 70 + p * 42, heat = Math.max(0, h - p / 12), j = cdOn ? (Math.random() - 0.5) * 6 * heat : 0; x.beginPath(); x.arc(px + j, y + 9 + j / 2, 4, 0, 6.29); x.fillStyle = 'rgba(30,14,74,0.5)'; x.fill(); }
+      x.fillStyle = INK; x.font = '14px sans-serif'; x.fillText(r[0], 60, y - 4); if (!cdDrop[i]) { x.fillStyle = '#555'; x.fillRect(374, y + 18, 4, 14); } else { x.fillStyle = '#555'; x.fillRect(374, 290, 4, 8); } });
+    x.fillStyle = cdOn ? '#F5A623' : '#ccc'; x.beginPath(); x.moveTo(30, 150); x.lineTo(50, 110); x.lineTo(70, 150); x.fill(); }
+  function cdStep() { if ($('p-conduction').hidden || !cdOn) return; cdT += 1; RODS.forEach(function (r, i) { cdH[i] = Math.min(1, cdH[i] + r[1] / 40000 * 6); if (!cdDrop[i] && cdH[i] > 0.6) { cdDrop[i] = cdT; } }); $('cd-t').textContent = cdT + ' s';
+    $('cd-tab').innerHTML = '<tr><th>Rod</th><th>Pin dropped</th></tr>' + RODS.map(function (r, i) { return '<tr><td>' + r[0] + '</td><td>' + (cdDrop[i] ? cdDrop[i] + ' s' : '-') + '</td></tr>'; }).join('');
+    if (cdT > 260) { cdOn = false; setMsg('cd-msg', 'Copper conducts best: metals have free electrons that carry energy quickly. Glass hardly conducts at all, so its pin never drops.', true); } cdDraw(); }
+  setInterval(cdStep, 40);
+  $('cd-go').onclick = function () { cdOn = true; setMsg('cd-msg', 'Particles near the flame vibrate faster and pass energy along the rod.'); };
+  $('cd-reset').onclick = function () { cdOn = false; cdT = 0; cdDrop = {}; cdH = [0, 0, 0, 0, 0]; $('cd-t').textContent = '0 s'; $('cd-tab').innerHTML = ''; cdDraw(); }; cdDraw();
+  quiz('ch-cd', 'Why does a metal spoon feel colder than a wooden spoon at the same temperature?', [['a', 'The metal is colder'], ['b', 'Metal conducts heat away from your hand faster'], ['c', 'Wood makes heat']], 'b', 'Both are at room temperature; metal takes heat from your hand faster.', 'Are they really at different temperatures?');
+
+  // 4 convection and radiation
+  var cvPos = 'l', cvP = [];
+  for (var i0 = 0; i0 < 90; i0++) cvP.push({ x: 40 + Math.random() * 560, y: 30 + Math.random() * 240, h: 0 });
+  function cvDraw() { var cv = $('cv-cv'), x = cv.getContext('2d'); x.clearRect(0, 0, 640, 300); x.fillStyle = '#F7FAFC'; x.fillRect(0, 0, 640, 300); x.strokeStyle = INK; x.lineWidth = 3; x.strokeRect(20, 20, 600, 260);
+    var hx = cvPos === 'l' ? 60 : cvPos === 'm' ? 320 : 580, hy = cvPos === 'c' ? 40 : 262; if (cvPos === 'c') hx = 320; x.fillStyle = CORAL; x.fillRect(hx - 30, hy - 10, 60, 16);
+    cvP.forEach(function (p) { var dx = p.x - hx, dy = p.y - hy; if (Math.abs(dx) < 60 && Math.abs(dy) < 40) p.h = Math.min(1, p.h + 0.08); p.h *= 0.995; var up = (p.h - 0.35) * 2.2; p.y -= up + (Math.random() - 0.5); p.x += (Math.random() - 0.5) * 1.5 + (p.y < 60 ? (hx < 320 ? 1.2 : -1.2) : 0) * (cvPos === 'c' ? 0 : 1) + (p.y > 240 ? (hx < 320 ? -1.2 : 1.2) * (cvPos === 'c' ? 0 : 1) : 0); if (p.y < 28) p.y = 28; if (p.y > 272) p.y = 272; if (p.x < 28) p.x = 28; if (p.x > 612) p.x = 612;
+      x.beginPath(); x.arc(p.x, p.y, 4, 0, 6.29); x.fillStyle = 'rgb(' + Math.round(80 + 170 * p.h) + ',' + Math.round(140 - 60 * p.h) + ',' + Math.round(220 - 170 * p.h) + ')'; x.fill(); }); }
+  function cvLoop() { if (!$('p-convection').hidden) cvDraw(); requestAnimationFrame(cvLoop); }
+  seg($('cv-pos'), [['l', 'Heater low on the left'], ['m', 'Heater low in the middle'], ['c', 'Heater on the ceiling']], function (v) { cvPos = v; setMsg('cv-msg', v === 'c' ? 'Warm air stays at the ceiling: it is less dense and does not sink, so the room below stays cold. Heaters go low; air conditioners go high.' : 'Warm air rises above the heater, spreads across the ceiling, cools, sinks and returns: a convection current.', v !== 'c'); }, 0); cvLoop();
+  function raDraw(t) { var S = $('ra-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 240, '#F7FAFC', 12); circ(S, 320, 30, 18, '#FFE58A', INK); var C = [['matt black', '#222', 13.5], ['white', '#F2F2F2', 6], ['shiny silver', '#C9CED6', 4]];
+    C.forEach(function (c, i) { var x = 120 + i * 200; rect(S, x - 35, 110, 70, 90, c[1], 6, INK, 1.5); text(S, x, 222, c[0], { a: 'middle', s: 12, b: 1 }); text(S, x, 100, (21 + c[2] * t / 12).toFixed(1) + ' °C', { a: 'middle', s: 14, b: 1, c: CORAL }); line(S, 320, 48, x, 108, 'rgba(232,155,30,0.5)', 3); }); }
+  $('ra-go').onclick = function () { var t = 0, iv = setInterval(function () { t++; raDraw(t); if (t >= 12) { clearInterval(iv); setMsg('ra-msg', 'Matt black absorbs most infrared radiation (+13.5 &deg;C); shiny silver reflects most (+4 &deg;C). In hot countries, light or shiny roofs keep buildings cooler.', true); } }, 150); }; raDraw(0);
+  quiz('ch-cv', 'Why do air conditioners work best mounted high on a wall?', [['a', 'Cold air is less dense and sinks, so it spreads down through the room'], ['b', 'Cold air rises'], ['c', 'They are safer high up']], 'a', 'Cool air is denser and sinks, setting up a convection current.', 'Which way does cold air move?');
+
+  // 5 resources
+  var RS = [['coal', 'Coal', 0.9, 1, 1.0, 1], ['gas', 'Gas', 0.45, 1, 1.2, 1], ['hydro', 'Hydro', 0, 1, 0.8, 0.8], ['solar', 'Solar', 0, 0, 0.7, 1], ['wind', 'Wind', 0, 0.5, 0.8, 1], ['batt', 'Batteries (store solar)', 0, 1, 1.6, 1]], rsV = { coal: 60, gas: 20, hydro: 10, solar: 10, wind: 0, batt: 0 };
+  $('rs-ctl').innerHTML = RS.map(function (r) { return '<div class="ctl"><label>' + r[1] + ': <span id="rv-' + r[0] + '">' + rsV[r[0]] + '</span>%</label><input type="range" min="0" max="100" step="5" value="' + rsV[r[0]] + '" data-k="' + r[0] + '"></div>'; }).join('');
+  function rsCalc() { var tot = 0, co2 = 0, cost = 0, night = 0, hyd = 0; RS.forEach(function (r) { var v = rsV[r[0]]; tot += v; co2 += v * r[2]; cost += v * r[4]; if (r[0] !== 'solar') night += v * r[3]; }); if (rsV.batt > rsV.solar) night -= (rsV.batt - rsV.solar);
+    var S = $('rs-svg'); S.innerHTML = ''; var x = 40; RS.forEach(function (r, i) { var w = rsV[r[0]] * 5.6; if (w > 0) { rect(S, x, 60, w, 60, [CORAL, TANG, SKY, GOLD, MINT, VIO][i]); if (w > 40) text(S, x + w / 2, 95, r[1].split(' ')[0], { a: 'middle', s: 12, c: '#fff', b: 1 }); } x += w; }); line(S, 40, 140, 600, 140, GREY, 1); text(S, 40, 160, 'Total: ' + tot + '% of demand', { s: 13, b: 1, c: tot === 100 ? MINT : CORAL });
+    $('rs-n').textContent = Math.round(night) + '%'; $('rs-c').textContent = Math.round(co2) + ' units'; $('rs-k').textContent = Math.round(cost) + ' units';
+    var ok = tot === 100 && night >= 90 && co2 <= 25; setMsg('rs-msg', tot !== 100 ? 'Make the shares add up to 100%.' : night < 90 ? 'At night solar gives nothing: the town has only ' + Math.round(night) + '% of what it needs. Add hydro, wind, gas or batteries.' : ok ? '&#10004; Lights on all night with low carbon dioxide (' + Math.round(co2) + ' units). Cost: ' + Math.round(cost) + ' units.' : 'Lights stay on, but carbon dioxide is high (' + Math.round(co2) + ' units; target 25 or less). Swap some coal or gas for renewables.', ok); }
+  [].forEach.call($('rs-ctl').querySelectorAll('input'), function (s) { s.oninput = function () { rsV[s.dataset.k] = +s.value; $('rv-' + s.dataset.k).textContent = s.value; rsCalc(); }; }); rsCalc();
+  quiz('ch-rs', 'Why does a town that uses only solar power need storage or another source?', [['a', 'Solar cells make no electricity at night'], ['b', 'Solar power is non-renewable'], ['c', 'Solar panels release carbon dioxide']], 'a', 'Batteries, hydro, wind or other sources fill the gap at night and on cloudy days.', 'Think about day and night.');
+
+  // 6 units
+  var unStreak = 0, unQ = null;
+  function unDraw() { var S = $('un-svg'); S.innerHTML = ''; var t = +$('un-t').value, Y = function (c) { return 230 - (c + 273) * 0.43; }; rect(S, 300, 15, 30, 220, '#fff', 14, INK, 2); rect(S, 308, Y(t), 14, 230 - Y(t), CORAL, 6);
+    [[-273, 'absolute zero'], [-196, 'liquid nitrogen boils'], [0, 'water freezes'], [37, 'body temperature'], [100, 'water boils'], [200, '']].forEach(function (m) { line(S, 290, Y(m[0]), 340, Y(m[0]), INK, 1); text(S, 284, Y(m[0]) + 4, m[0] + ' °C', { a: 'end', s: 11 }); text(S, 346, Y(m[0]) + 4, (m[0] + 273) + ' K', { s: 11 }); if (m[1]) text(S, 420, Y(m[0]) + 4, m[1], { s: 11, c: GREY }); });
+    text(S, 40, 40, t + ' °C = ' + (t + 273) + ' K', { s: 18, b: 1 }); }
+  var UQ = [function () { var c = 5 * Math.round(Math.random() * 30 - 5); return ['Convert ' + c + ' °C into kelvin.', c + 273]; }, function () { var k = 10 * Math.round(Math.random() * 30 + 10); return ['Convert ' + k + ' K into °C.', k - 273]; }, function () { var k = Math.round(Math.random() * 90 + 10) / 10; return ['Convert ' + k + ' kJ into J.', k * 1000]; }, function () { var c = 10 * Math.round(Math.random() * 40 + 5); return ['Convert ' + c + ' kcal into kJ (1 kcal = 4.2 kJ).', Math.round(c * 4.2 * 10) / 10]; }, function () { var w = Math.round(Math.random() * 4 + 1); return ['How many MJ in ' + w + ' kWh? (1 kWh = 3.6 MJ)', Math.round(w * 3.6 * 10) / 10]; }];
+  function unNew() { unQ = UQ[Math.floor(Math.random() * UQ.length)](); $('un-q').innerHTML = '<b>' + unQ[0] + '</b>'; $('un-a').value = ''; }
+  $('un-chk').onclick = function () { var a = +$('un-a').value, ok = Math.abs(a - unQ[1]) < 0.06 + Math.abs(unQ[1]) * 0.002; if (ok) unStreak++; else unStreak = 0; $('un-s').textContent = unStreak; setMsg('un-msg', ok ? (unStreak >= 5 ? '&#10004; Five in a row!' : '&#10004; Correct.') : '&#10008; The answer is ' + unQ[1] + '.', ok); unNew(); };
+  $('un-t').oninput = unDraw; unDraw(); unNew();
+  quiz('ch-un', 'What is 0 K in degrees Celsius?', [['a', '0 &deg;C'], ['b', '-273 &deg;C'], ['c', '273 &deg;C']], 'b', 'Absolute zero, the lowest possible temperature: -273 &deg;C.', 'K = &deg;C + 273, so &deg;C = K - 273.');
+
+  // 7 power and cost
+  var AP = [['Air conditioner', 1.2, 8], ['Fridge (average)', 0.1, 24], ['Rice cooker', 0.6, 1], ['Kettle', 2.0, 0.25], ['LED lights (all)', 0.1, 5], ['TV', 0.1, 4], ['Washing machine', 0.5, 1], ['Water heater', 2.5, 1], ['Fans', 0.15, 10], ['Laptop', 0.05, 5]], apH = AP.map(function (a) { return a[2]; });
+  $('pw-list').innerHTML = AP.map(function (a, i) { return '<div class="ctl"><label>' + a[0] + ' (' + (a[1] * 1000) + ' W): <span id="ph-' + i + '">' + a[2] + '</span> h per day</label><input type="range" min="0" max="24" step="0.25" value="' + a[2] + '" data-i="' + i + '"></div>'; }).join('');
+  function pwCalc() { var d = 0; AP.forEach(function (a, i) { d += a[1] * apH[i]; }); var m = d * 30, b = m * 3000; $('pw-d').textContent = d.toFixed(1); $('pw-m').textContent = Math.round(m); $('pw-b').textContent = fmt(b) + ' dong'; var top = AP.map(function (a, i) { return [a[0], a[1] * apH[i]]; }).sort(function (p, q) { return q[1] - p[1]; })[0];
+    setMsg('pw-msg', (b <= 600000 ? '&#10004; Under the target. ' : 'Over the target by ' + fmt(b - 600000) + ' dong. ') + 'The biggest user is the ' + top[0].toLowerCase() + ' (' + top[1].toFixed(1) + ' kWh a day). kWh = kW x hours.', b <= 600000); }
+  [].forEach.call($('pw-list').querySelectorAll('input'), function (s) { s.oninput = function () { apH[+s.dataset.i] = +s.value; $('ph-' + s.dataset.i).textContent = s.value; pwCalc(); }; }); pwCalc();
+  quiz('ch-pw', 'A 2 kW heater runs for 3 hours. How many kWh?', [['a', '6 kWh'], ['b', '0.67 kWh'], ['c', '6000 kWh']], 'a', 'kWh = kW x hours = 2 x 3 = 6 kWh.', 'Multiply power in kW by time in hours.');
+
+  // 8 food
+  var FD = [['Bowl of pho', 1900], ['Rice, fish and vegetables', 3200], ['Banana', 420], ['Bread roll', 700], ['Soft drink can', 590], ['Bag of crisps', 670], ['Fried rice', 2700], ['Glass of milk', 540]], AC = [['Sleeping (8 h)', 1900], ['Sitting in class (6 h)', 2200], ['Walking (1 h)', 900], ['Cycling (30 min)', 750], ['Football (1 h)', 2400], ['Other daily life (8 h)', 2900]], fdF = {}, fdA = {};
+  function fdBtns(box, list, store) { $(box).innerHTML = list.map(function (f, i) { return '<button class="rx" data-i="' + i + '"><b>' + f[0] + '</b> ' + f[1] + ' kJ</button>'; }).join(''); [].forEach.call($(box).children, function (b) { b.onclick = function () { var i = +b.dataset.i; store[i] = !store[i]; b.setAttribute('aria-pressed', !!store[i]); fdCalc(); }; }); }
+  function fdCalc() { var inn = 0, out = 0; FD.forEach(function (f, i) { if (fdF[i]) inn += f[1]; }); AC.forEach(function (a, i) { if (fdA[i]) out += a[1]; }); $('fd-in').textContent = fmt(inn) + ' kJ'; $('fd-out').textContent = fmt(out) + ' kJ';
+    var S = $('fd-svg'); S.innerHTML = ''; var tilt = Math.max(-20, Math.min(20, (inn - out) / 300)); el(S, 'polygon', { points: '150,140 135,155 165,155', fill: INK }); var g = el(S, 'g', { transform: 'rotate(' + (-tilt) + ' 150 140)' }); line(g, 40, 140, 260, 140, INK, 4); rect(g, 40, 112, 60, 26, GOLD, 4); text(g, 70, 130, 'in', { a: 'middle', s: 12, b: 1 }); rect(g, 200, 112, 60, 26, MINT, 4); text(g, 230, 130, 'out', { a: 'middle', s: 12, b: 1, c: '#fff' });
+    var d = inn - out; setMsg('fd-msg', !inn && !out ? 'Add foods and activities.' : Math.abs(d) <= 600 ? '&#10004; Close to balanced (difference ' + fmt(d) + ' kJ).' : d > 0 ? 'Energy in is ' + fmt(d) + ' kJ more than energy out: extra energy is stored, mostly as fat. Walking uses about 15 kJ per minute: about ' + Math.round(d / 15) + ' minutes would balance it.' : 'Energy out is ' + fmt(-d) + ' kJ more than energy in: the body uses its stores.', Math.abs(d) <= 600 && inn > 0); }
+  fdBtns('fd-food', FD, fdF); fdBtns('fd-act', AC, fdA); fdCalc();
+  quiz('ch-fd', 'A snack has 250 kcal. How many kJ is that?', [['a', '60 kJ'], ['b', '1050 kJ'], ['c', '250 kJ']], 'b', '250 x 4.2 = 1050 kJ.', '1 kcal = 4.2 kJ.');
+
+  // 9 house
+  var HO = [['loft', 'Roof insulation', 8000000, 2200000, 'roof'], ['wall', 'Wall insulation', 15000000, 2400000, 'walls'], ['glaze', 'Double glazing', 20000000, 1100000, 'windows'], ['draught', 'Draught excluders and seals', 600000, 900000, 'gaps'], ['curtain', 'Thick curtains and blinds', 2000000, 500000, 'windows'], ['led', 'LED bulbs everywhere', 1200000, 800000, 'lights'], ['shade', 'Light-coloured roof and shade trees', 5000000, 1500000, 'sun']], hoOn = {};
+  $('ho-ctl').innerHTML = HO.map(function (h) { return '<label style="display:block;margin:4px 0"><input type="checkbox" data-k="' + h[0] + '"> ' + h[1] + ' <small>(' + fmt(h[2]) + ' dong; saves ' + fmt(h[3]) + ' a year)</small></label>'; }).join('');
+  function hoDraw() { var S = $('ho-svg'); S.innerHTML = ''; rect(S, 0, 0, 640, 300, '#F2F7FB', 12); el(S, 'polygon', { points: '160,120 320,40 480,120', fill: hoOn.shade ? '#E8E8E8' : '#B5532A', stroke: INK, 'stroke-width': 2 }); rect(S, 170, 120, 300, 150, hoOn.wall ? '#F4E7D0' : '#F7F0E2', 0, INK, hoOn.wall ? 6 : 2); rect(S, 200, 150, 60, 50, '#BFE3F5', 0, INK, hoOn.glaze ? 5 : 2); rect(S, 380, 150, 60, 50, '#BFE3F5', 0, INK, hoOn.glaze ? 5 : 2); rect(S, 295, 200, 50, 70, '#8B5A2B', 0, INK, 2);
+    if (hoOn.loft) rect(S, 175, 105, 290, 14, '#F5D76E'); if (hoOn.curtain) { rect(S, 200, 150, 14, 50, PINK); rect(S, 426, 150, 14, 50, PINK); } if (hoOn.shade) circ(S, 560, 180, 50, '#6BB36B');
+    var leaks = [['roof', 320, 30, !hoOn.loft && !hoOn.shade], ['walls', 150, 190, !hoOn.wall], ['windows', 230, 140, !hoOn.glaze && !hoOn.curtain], ['gaps', 345, 275, !hoOn.draught]]; leaks.forEach(function (l) { if (l[3]) { line(S, l[1], l[2], l[1] + (l[0] === 'walls' ? -40 : 0), l[2] - (l[0] === 'walls' ? 0 : 25), CORAL, 5); } }); text(S, 20, 290, 'Red arrows: heat flowing in or out (hot climate: heat gets in).', { s: 11, c: GREY }); }
+  function hoCalc() { var sp = 0, sv = 0; HO.forEach(function (h) { if (hoOn[h[0]]) { sp += h[2]; sv += h[3]; } }); $('ho-s').textContent = fmt(sp); $('ho-y').textContent = fmt(sv); $('ho-p').textContent = sv ? (sp / sv).toFixed(1) + ' years' : '-'; hoDraw();
+    setMsg('ho-msg', sp > 40000000 ? '&#10008; Over budget by ' + fmt(sp - 40000000) + ' dong.' : sv ? 'Payback time = ' + fmt(sp) + ' / ' + fmt(sv) + ' = ' + (sp / sv).toFixed(1) + ' years. Cheap changes with big savings (draught seals, LEDs) pay back fastest.' : 'Tick improvements.', sp <= 40000000 && sv > 0 ? true : null); }
+  [].forEach.call($('ho-ctl').querySelectorAll('input'), function (c) { c.onchange = function () { hoOn[c.dataset.k] = c.checked; hoCalc(); }; }); hoCalc();
+  quiz('ch-ho', 'Insulation costs 6 000 000 dong and saves 1 500 000 dong a year. What is the payback time?', [['a', '4 years'], ['b', '9 years'], ['c', '0.25 years']], 'a', '6 000 000 / 1 500 000 = 4 years.', 'Payback = cost / saving per year.');
+
+  // 10 quiz
+  var QZ = [['The unit of energy is the...', ['joule', 'watt', 'kelvin'], 0], ['Energy stored in a stretched spring is...', ['elastic potential', 'kinetic', 'chemical'], 0], ['Energy cannot be...', ['created or destroyed', 'transformed', 'transferred'], 0], ['A bulb: 100 J in, 20 J light. Efficiency?', ['20%', '80%', '120%'], 0], ['Heat moves through solids mainly by...', ['conduction', 'convection', 'evaporation'], 0], ['Warm air rises because it is...', ['less dense', 'heavier', 'colder'], 0], ['Which surface absorbs infrared best?', ['matt black', 'shiny silver', 'white'], 0], ['Which is renewable?', ['wind', 'coal', 'natural gas'], 0], ['25 &deg;C in kelvin is...', ['298 K', '248 K', '25 K'], 0], ['Power is...', ['energy per second', 'energy times time', 'force per area'], 0], ['1 kW for 2 hours uses...', ['2 kWh', '2000 kWh', '0.5 kWh'], 0], ['Loft insulation works mainly by...', ['trapping air', 'adding heat', 'reflecting sound'], 0]];
+  function qBuild() { var order = shuffle(QZ.map(function (q, i) { return i; })); $('q-box').innerHTML = order.map(function (i, n) { var q = QZ[i], o = shuffle(q[1].map(function (x, j) { return [j, x]; })); return '<div class="msg" style="margin:8px 0" data-q="' + i + '"><b>' + (n + 1) + '. ' + q[0] + '</b><div class="seg">' + o.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('');
+    [].forEach.call($('q-box').querySelectorAll('.seg'), function (s) { [].forEach.call(s.children, function (b) { b.onclick = function () { [].forEach.call(s.children, function (x) { x.setAttribute('aria-pressed', x === b); }); }; }); }); $('q-msg').textContent = 'Answer every question, then check.'; }
+  $('q-chk').onclick = function () { var sc = 0; [].forEach.call($('q-box').children, function (d) { var q = QZ[+d.dataset.q], c = cur(d.querySelector('.seg')); var ok = c != null && +c === q[2]; if (ok) sc++; d.className = 'msg ' + (ok ? 'good' : 'bad'); }); $('q-msg').innerHTML = 'Score: <b>' + sc + ' / ' + QZ.length + '</b>. ' + (sc === QZ.length ? 'Excellent!' : 'Revise the red ones with the unit notes.'); };
+  $('q-new').onclick = qBuild; qBuild();
+
+  window.ueDebug = { show: show, rsCalc: rsCalc, pwCalc: pwCalc };
+  var h0 = location.hash.replace('#', ''); if (NAMES.indexOf(h0) >= 0) show(h0);
+})();
+</script>
+</body>
+</html>

@@ -293,3 +293,6 @@ a.lesson:hover .l-pic{filter:saturate(1.15) brightness(1.05)}
 .viewer:fullscreen .ma-text,.viewer.fill .ma-text{font-size:19px}
 .viewer.fill:has(.m-answers:not([hidden])) .stage,.viewer:fullscreen:has(.m-answers:not([hidden])) .stage{max-height:calc(100vh - 190px)}
 .viewer:fullscreen .m-answers,.viewer.fill .m-answers{max-height:30vh}
+
+/* MYP 2 planned units (2026-11-30) */
+.upane-plan{padding:24px 26px}.upane-plan h3{margin:.2em 0 .5em}.upane-plan .up-tag{margin:0;font:700 .85rem var(--ui);opacity:.8}.upane-plan .up-soi{font-size:1.05rem;line-height:1.5;border-left:4px solid var(--c,#5F3DB8);padding-left:12px}.upane-plan .up-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 22px}.upane-plan h4{margin:.6em 0 .3em}.upane-plan ul{margin:0;padding-left:1.1em}.upane-plan li{margin:.2em 0}

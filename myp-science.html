@@ -125,7 +125,7 @@
   var year = 5, unit = 2;
   YEARS[5].forEach(function (u, i) { if (u.now) unit = i; });
   var ut = document.getElementById('utabs'), up = document.getElementById('upanel');
-  function units(y) { var a = YEARS[y] || []; var out = []; for (var i = 0; i < 6; i++) out.push(a[i] || { t: 'Coming soon', s: '' }); return out; }
+  function units(y) { var a = YEARS[y] || []; var out = []; var n = (y == 1 || y == 2) ? a.length : 6; for (var i = 0; i < n; i++) out.push(a[i] || { t: 'Coming soon', s: '' }); return out; }
   function draw() {
     [].forEach.call(document.querySelectorAll('.year'), function (b) { b.setAttribute('aria-selected', +b.dataset.y === year ? 'true' : 'false'); });
     document.getElementById('units-title').textContent = 'MYP ' + year + ' units';

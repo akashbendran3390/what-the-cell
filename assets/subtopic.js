@@ -7,9 +7,20 @@ function initViewer() {
   const v = document.getElementById('viewer');
   if (!v) return;
   let count = +v.dataset.count; const img = document.getElementById('viewer-img'), range = document.getElementById('viewer-range'), num = document.getElementById('viewer-num');
+  // Optional deck order (2026-12-03): image slides by file name ("s05") and live HTML slides ("h:name") in one list.
+  const orderData = document.getElementById('slide-order');
+  const order = orderData ? JSON.parse(orderData.textContent) : null;
+  const stage = v.querySelector('.hs-stage');
+  if (order) count = order.length;
+  if (order && stage) order.forEach((key, i) => {
+    const live = key.startsWith('h:') && stage.querySelector('.hs[data-slide="' + key.slice(2) + '"]');
+    if (live) live.querySelectorAll('.hs-num').forEach(el => { el.textContent = i + 1; });
+  });
   if (range) range.max = count; if (num && num.parentNode && num.nextSibling && num.nextSibling.nodeType === 3) num.nextSibling.textContent = ' of ' + count;
   const prev = document.getElementById('viewer-prev'), next = document.getElementById('viewer-next');
-  const src = n => v.dataset.base + 's' + String(n).padStart(2, '0') + '.' + (v.dataset.ext || 'png');
+  const keyOf = n => order ? order[n - 1] : 's' + String(n).padStart(2, '0');
+  const src = n => v.dataset.base + keyOf(n) + '.' + (v.dataset.ext || 'png');
+  const liveOf = n => { const k = keyOf(n); return stage && k.startsWith('h:') ? stage.querySelector('.hs[data-slide="' + k.slice(2) + '"]') : null; };
   const videoBox = document.getElementById('viewer-videos'), videoData = document.getElementById('slide-videos');
   const videos = videoData ? JSON.parse(videoData.textContent) : {};
   // Simulations and animations for each slide (build-sims.ps1, 2026-11-16)
@@ -79,11 +90,14 @@ function initViewer() {
   let at = 1;
   function show(n) {
     at = Math.min(count, Math.max(1, n));
-    img.src = src(at); img.alt = 'Slide ' + at + ' of ' + count;
+    const live = liveOf(at);
+    if (stage) { stage.hidden = !live; stage.querySelectorAll('.hs').forEach(s => { s.hidden = s !== live; }); }
+    img.hidden = !!live;
+    if (!live) { img.src = src(at); img.alt = 'Slide ' + at + ' of ' + count; }
     range.value = at; num.textContent = at;
     prev.disabled = at === 1; next.disabled = at === count;
     showVideos(at); showAnswers(at);
-    if (at < count) new Image().src = src(at + 1);
+    if (at < count && !liveOf(at + 1)) new Image().src = src(at + 1);
     if (presenting()) { if (videos[at]) wake(); else if (!v.contains(document.activeElement) || document.activeElement === v) sleep(); }
   }
   // Full screen presenting. If the browser refuses full screen, as an embedded preview can, the slide still fills the window.
@@ -312,4 +326,36 @@ function initChecklist() {
   update();
 }
 
-initViewer(); initNotes(); initDownloads(); initYouTube(); initQuiz(); initChecklist();
+// Click-to-reveal answers: "Show answer" under each question on live slides, and a "Show all answers" button
+// on each slide and each data question card. 2026-12-03
+function initAnswers() {
+  const setBtn = (b, open) => { b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide answer' : 'Show answer'; };
+  document.querySelectorAll('.hs').forEach(slide => {
+    const btns = [...slide.querySelectorAll('.hs-show')];
+    btns.forEach(b => {
+      const ans = b.parentElement.querySelector('.hs-ans');
+      if (!ans) return;
+      ans.hidden = true; setBtn(b, false);
+      b.addEventListener('click', () => { ans.hidden = !ans.hidden; setBtn(b, !ans.hidden); syncAll(); });
+    });
+    const all = slide.querySelector('.hs-all');
+    function syncAll() { if (!all) return; const open = btns.length && btns.every(b => b.getAttribute('aria-expanded') === 'true'); all.setAttribute('aria-pressed', open); all.textContent = open ? 'Hide all answers' : 'Show all answers'; }
+    if (all) all.addEventListener('click', () => {
+      const open = all.getAttribute('aria-pressed') !== 'true';
+      btns.forEach(b => { b.parentElement.querySelector('.hs-ans').hidden = !open; setBtn(b, open); });
+      syncAll();
+    });
+    syncAll();
+  });
+  document.querySelectorAll('.dq-card').forEach(card => {
+    const items = [...card.querySelectorAll('details.dq-ans')];
+    if (!items.length) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dq-allans';
+    const sync = () => { b.textContent = items.every(d => d.open) ? 'Hide all answers' : 'Show all answers'; };
+    b.addEventListener('click', () => { const open = !items.every(d => d.open); items.forEach(d => { d.open = open; }); sync(); });
+    items.forEach(d => d.addEventListener('toggle', sync));
+    card.querySelector('header').append(b); sync();
+  });
+}
+
+initViewer(); initAnswers(); initNotes(); initDownloads(); initYouTube(); initQuiz(); initChecklist();

@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..700&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=440c6313">
+<link rel="stylesheet" href="../assets/live-slides.css?v=20261204">
 <script src="../assets/theme.js?v=33d6745c"></script>
 </head>
 <body>
@@ -63,6 +64,7 @@
   <a href="#notetaking">Note-taking sheet</a>
   <a href="#selfcheck">Self-check</a>
   <a href="#practice">Practice questions</a>
+  <a href="#dataq">Data questions</a>
   <a href="#practical">Practical</a>
   <a href="#nos-tok">NOS and TOK</a>
   <a href="#statements">Syllabus statements</a>
@@ -75,12 +77,433 @@
       <a class="dl" href="../resources/c2-1/c2-1-slides.pdf" data-filename="C2.1 Chemical signalling (HL) - slides.pdf">Slides PDF</a>
     </div>
   </div>
-  <div class="viewer" id="viewer" data-base="../resources/c2-1/slides/" data-count="27">
-    <img id="viewer-img" src="../resources/c2-1/slides/s01.png" alt="Slide 1 of 27" width="1280" height="720">
+  <div class="viewer" id="viewer" data-base="../resources/c2-1/slides/" data-count="40">
+    <img id="viewer-img" src="../resources/c2-1/slides/s01.png" alt="Slide 1 of 40" width="1280" height="720">
+    <div class="hs-stage" hidden>
+<!-- ===== New: quorum sensing step by step ===== -->
+<section class="hs" data-slide="qs-ahl" aria-label="Quorum sensing step by step"><div class="hs-in">
+  <div class="hs-head"><h3>Quorum sensing step by step: the AHL signal</h3><span class="hs-code">C2.1.2</span></div>
+  <div class="hs-flow">
+    <div>LuxI enzyme makes the signal <b>AHL</b></div>
+    <div>AHL diffuses out through the membrane</div>
+    <div>More cells &rarr; AHL builds up outside and inside</div>
+    <div class="on">Above a threshold, AHL binds <b>LuxR</b></div>
+    <div class="or">LuxR&ndash;AHL switches on the <i>lux</i> genes: light</div>
+  </div>
+  <div class="hs-cols">
+    <div>
+      <p><span class="k">AHL</span> (acyl-homoserine lactone) is the <span class="k">autoinducer</span>: a small, lipid-soluble molecule, so it crosses membranes freely. Its concentration inside each cell matches the concentration outside.</p>
+      <p><span class="k">LuxR</span> is an <span class="k">intracellular receptor</span>. With AHL bound it acts as a <span class="k">transcription factor</span> and switches on the <i>luxCDABE</i> genes, which code for luciferase, the light-making enzyme.</p>
+      <p>One of the genes switched on is <i>luxI</i>, so more AHL is made: <span class="k">positive feedback</span>. Every cell flips from dark to bright at about the same time.</p>
+    </div>
+    <div class="hs-box teal">
+      <h4>Why the squid benefits</h4>
+      <p>The bobtail squid hunts at night. Light from the bacteria in its light organ matches moonlight from above, so it casts no shadow for predators below (<b>counter-illumination</b>).</p>
+      <p>Each dawn the squid pushes out about 95% of the bacteria. The rest multiply during the day, pass the threshold and glow again by nightfall.</p>
+    </div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 452&ndash;453</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: quorum sensing beyond the squid ===== -->
+<section class="hs" data-slide="qs-beyond" aria-label="Quorum sensing beyond the squid"><div class="hs-in">
+  <div class="hs-head"><h3>Quorum sensing beyond the squid</h3><span class="hs-code">C2.1.2</span></div>
+  <p class="sub">Many bacteria only act once there are enough of them for the action to work.</p>
+  <table>
+    <tr><th style="width:22%">Bacterium</th><th>What quorum sensing controls</th><th style="width:34%">Why wait for a crowd?</th></tr>
+    <tr><td><i>Pseudomonas aeruginosa</i></td><td>Biofilms and toxins in the lungs of people with cystic fibrosis</td><td>A few cells making toxin would alert the immune system and be killed; many attack at once</td></tr>
+    <tr><td><i>Vibrio cholerae</i></td><td>At high density it switches <b>off</b> toxin and biofilm genes and leaves the gut lining</td><td>The crowded host is used up; spreading to new hosts is the next step</td></tr>
+    <tr><td><i>Staphylococcus aureus</i></td><td>Toxins and tissue-damaging enzymes; uses short <b>peptides</b> as its signal, detected by a membrane receptor</td><td>Gram-positive bacteria use peptides, Gram-negative bacteria often use AHLs</td></tr>
+  </table>
+  <div class="hs-cols">
+    <div class="hs-box orange"><h4>Quorum quenching: a new kind of medicine?</h4><p>Drugs that destroy AHL or block its receptor stop bacteria acting together without killing them. This may put less selection pressure on bacteria to become resistant than antibiotics do.</p></div>
+    <div class="hs-box"><h4>Key idea</h4><p>The signal is the same chemical everywhere; the <span class="k">response</span> depends on which genes the receptor switches on in that species.</p></div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 452&ndash;453</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: cytokines and calcium ions ===== -->
+<section class="hs" data-slide="cyto-ca" aria-label="Cytokines and calcium ions"><div class="hs-in">
+  <div class="hs-head"><h3>A closer look: cytokines and calcium ions</h3><span class="hs-code">C2.1.3</span></div>
+  <div class="hs-cols">
+    <div>
+      <h4>Cytokines</h4>
+      <ul>
+        <li>Small <span class="k">proteins</span> released by many cells, especially white blood cells</li>
+        <li>Act on <b>nearby</b> cells, or on the cell that released them, by binding transmembrane receptors</li>
+        <li>Coordinate the immune response: <b>interleukins</b> make lymphocytes divide, <b>interferons</b> warn neighbouring cells about a virus, <b>TNF</b> starts inflammation</li>
+        <li>Too much at once causes a <b>cytokine storm</b>, a dangerous overreaction seen in some severe flu and COVID-19 cases</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Calcium ions (Ca<sup>2+</sup>)</h4>
+      <ul>
+        <li>Pumps keep Ca<sup>2+</sup> in the cytoplasm about <span class="k">10&nbsp;000 times lower</span> than outside the cell or inside the ER</li>
+        <li>When Ca<sup>2+</sup> channels open, ions rush in: a few ions make a big relative change, so the signal is fast and clear</li>
+        <li><b>Muscle:</b> Ca<sup>2+</sup> from the sarcoplasmic reticulum binds troponin and starts contraction (B3.3)</li>
+        <li><b>Synapse:</b> Ca<sup>2+</sup> entering the axon terminal triggers exocytosis of neurotransmitter</li>
+        <li>Ca<sup>2+</sup> often acts as a <span class="k">second messenger</span> inside cells</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hs-box teal"><p><b>Why count calcium as a signal?</b> It is not made by a gland or a neuron. It is released <i>inside</i> the cell, and its rise in concentration is what carries the message.</p></div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook p. 453</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: local and distant ===== -->
+<section class="hs" data-slide="local" aria-label="How far does a signal travel"><div class="hs-in">
+  <div class="hs-head"><h3>How far does a signal travel?</h3><span class="hs-code">C2.1.5</span></div>
+  <table>
+    <tr><th style="width:17%">Kind</th><th style="width:36%">Range</th><th>Example</th></tr>
+    <tr><td>Endocrine</td><td>Carried in the blood to the whole body</td><td>insulin, adrenaline, oestradiol</td></tr>
+    <tr><td>Paracrine</td><td>Diffuses to nearby cells, a fraction of a millimetre</td><td>cytokines, histamine, growth factors, nitric oxide</td></tr>
+    <tr><td>Synaptic</td><td>Across a synaptic gap of about 20 nm to one cell</td><td>acetylcholine, dopamine</td></tr>
+    <tr><td>Autocrine</td><td>Acts on the same cell that released it</td><td>interleukin-2 makes the T cell that released it divide</td></tr>
+  </table>
+  <div class="hs-cols">
+    <div class="hs-box"><h4>What keeps a local signal local?</h4><p>It is broken down by enzymes or taken back up by nearby cells within seconds, so it never builds up far away.</p></div>
+    <div class="hs-box purple"><h4>Nitric oxide (NO)</h4><p>A gas that diffuses straight through membranes but lasts only seconds. Made by the lining of an artery, it relaxes the smooth muscle next to it: the vessel widens (vasodilation).</p></div>
+  </div>
+  <p>Hormones last minutes to hours in the blood and are diluted in about 5 dm<sup>3</sup> of it, so receptors must respond to tiny concentrations (nmol dm<sup>&minus;3</sup>).</p>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook p. 455</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== Question slide: working with data, quorum sensing (was slide 9) ===== -->
+<section class="hs" data-slide="data-qs" aria-label="Working with data: quorum sensing"><div class="hs-in">
+  <div class="hs-head"><h3>Working with data: quorum sensing</h3><button type="button" class="hs-all">Show all answers</button><span class="hs-code">C2.1.2</span></div>
+  <p class="sub">Cell density and light output of <i>Vibrio fischeri</i> in a flask. These data are invented for practice; the pattern is realistic.</p>
+  <div class="hs-cols wide-right">
+    <table class="num">
+      <tr><th>Time / h</th><th>Million cells per cm<sup>3</sup></th><th>Light</th></tr>
+      <tr><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>2</td><td>4</td><td>0</td></tr>
+      <tr><td>4</td><td>15</td><td>1</td></tr>
+      <tr><td>6</td><td>60</td><td>40</td></tr>
+      <tr><td>8</td><td>200</td><td>180</td></tr>
+      <tr><td>10</td><td>260</td><td>220</td></tr>
+    </table>
+    <ol class="hs-qs">
+      <li>Describe the relationship between density and light. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Light stays at almost zero while density is low (up to 15 million cells per cm<sup>3</sup>). Above that, light rises steeply with density, to 220 at 260 million. Light rises with density, but not in proportion: there is a <b>threshold</b>.</div></li>
+      <li>Explain why there is almost no light for 4 hours. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">There are few cells, so the AHL they release is diluted. Its concentration stays <b>below the threshold</b>, too little binds LuxR, and the light genes stay switched off.</div></li>
+      <li>Suggest the advantage of glowing only at high density. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Light from a few cells would be too dim to be useful, and making luciferase costs energy (ATP). The bacteria only spend energy when together they make enough light to be useful, e.g. to hide the squid&rsquo;s shadow.</div></li>
+      <li>Predict the effect of adding the signal at 0 h. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Light from the start, even at low density, because AHL is already above the threshold. Light then rises roughly in proportion to cell number, so early values are much higher than in the table.</div></li>
+    </ol>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== Question slide: check-in class 1 (was slide 10) ===== -->
+<section class="hs" data-slide="check1" aria-label="Check-in: class 1"><div class="hs-in">
+  <div class="hs-head"><h3>Check-in: class 1</h3><button type="button" class="hs-all">Show all answers</button><span class="hs-code">C2.1.1&ndash;5</span></div>
+  <ol class="hs-qs">
+    <li>Define ligand and receptor. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans"><b>Ligand:</b> a signalling chemical that binds to a receptor. <b>Receptor:</b> a protein with a binding site that fits only particular ligands; binding changes its shape and starts a response.</div></li>
+    <li>Explain how quorum sensing lets bacteria act together. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Each cell releases a signal (AHL). As cell density rises, so does the signal concentration. Above a threshold it binds receptors (LuxR) in <b>every</b> cell, switching on the same genes at the same time, e.g. the light genes.</div></li>
+    <li>Name the four kinds of signalling chemical, with an example of each. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Hormones (insulin), neurotransmitters (acetylcholine), cytokines (interleukins), calcium ions (released inside muscle cells to trigger contraction).</div></li>
+    <li>Explain why steroid hormones can enter cells but insulin cannot. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Steroids are <b>hydrophobic</b> (lipid-soluble), so they diffuse through the phospholipid bilayer. Insulin is a large <b>hydrophilic</b> protein that cannot cross the hydrophobic core, so it binds a receptor on the surface.</div></li>
+    <li>Compare neurotransmitters and hormones. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Both are ligands that bind specific receptors. Neurotransmitters cross a 20 nm synapse to one or a few cells, act in milliseconds and are removed quickly. Hormones travel in the blood to every cell with the receptor, act over seconds to hours and last longer.</div></li>
+  </ol>
+  <div class="hs-howto"><b>How to use this:</b> answer without your notes, then press <b>Show answer</b> or check against slides 3&ndash;12.</div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: chemistry decides receptor position ===== -->
+<section class="hs" data-slide="chem-receptor" aria-label="Chemistry decides where the receptor is"><div class="hs-in">
+  <div class="hs-head"><h3>Chemistry decides where the receptor is</h3><span class="hs-code">C2.1.6</span></div>
+  <div class="hs-cols">
+    <div class="hs-box teal">
+      <h4>Hydrophilic ligands &rarr; transmembrane receptor</h4>
+      <p>Peptides and proteins (insulin), amines (adrenaline) and most neurotransmitters are charged or polar.</p>
+      <p>They cannot pass the hydrophobic core of the membrane, so their receptor sits <b>in the membrane</b> with its binding site facing out.</p>
+      <p>The message is passed in by <span class="k">signal transduction</span>. Usually fast: milliseconds to minutes.</p>
+    </div>
+    <div class="hs-box purple">
+      <h4>Hydrophobic ligands &rarr; intracellular receptor</h4>
+      <p>Steroids (oestradiol, progesterone, testosterone, cortisol) are made from cholesterol and are lipid-soluble.</p>
+      <p>They diffuse through the bilayer, so their receptor is <b>in the cytoplasm or nucleus</b>.</p>
+      <p>Usually they change <span class="k">gene expression</span>. Slower (hours) but long-lasting. In blood they ride on carrier proteins because they do not dissolve well in water.</p>
+    </div>
+  </div>
+  <div class="hs-box"><h4>How a transmembrane receptor sits in the membrane</h4><p>Hydrophilic binding site <b>outside</b>; a middle section of hydrophobic amino acids (often &alpha;-helices) <b>inside the bilayer</b>; a hydrophilic part in the <b>cytoplasm</b> that passes the signal on.</p></div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 456&ndash;457</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: acetylcholine to impulse ===== -->
+<section class="hs" data-slide="ach-impulse" aria-label="Acetylcholine: from receptor to impulse"><div class="hs-in">
+  <div class="hs-head"><h3>Acetylcholine: from receptor to impulse</h3><span class="hs-code">C2.1.8</span></div>
+  <div class="hs-flow">
+    <div>Impulse reaches the axon terminal; Ca<sup>2+</sup> enters</div>
+    <div>ACh released by exocytosis</div>
+    <div>ACh diffuses across the gap and binds its receptor</div>
+    <div class="on">Channel opens: Na<sup>+</sup> flows in</div>
+    <div class="or">Depolarisation; at threshold an action potential starts</div>
+  </div>
+  <div class="hs-cols">
+    <div>
+      <p>At rest the inside of the membrane is about <span class="k">&minus;70 mV</span>. Two ACh molecules must bind to open each receptor channel.</p>
+      <p>The more channels open, the bigger the depolarisation. If it reaches the <span class="k">threshold</span> (about &minus;50 mV), voltage-gated channels open and an impulse or muscle contraction follows.</p>
+      <p><b>Switching off:</b> <span class="k">acetylcholinesterase</span> in the gap breaks ACh into acetate and choline within about a millisecond. Choline is taken back and recycled.</p>
+    </div>
+    <div class="hs-box orange">
+      <h4>Drugs and toxins at this synapse</h4>
+      <ul>
+        <li><b>Nicotine</b> binds the receptor and opens it, like ACh</li>
+        <li><b>Curare</b> blocks the receptor: muscles cannot contract (paralysis)</li>
+        <li><b>Organophosphate</b> pesticides and nerve agents block acetylcholinesterase, so ACh stays and muscles stay stimulated</li>
+      </ul>
+      <p>Not all neurotransmitters excite: GABA opens Cl<sup>&minus;</sup> channels, making the inside <b>more</b> negative (inhibition).</p>
+    </div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 459&ndash;460</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: G protein switch ===== -->
+<section class="hs" data-slide="g-cycle" aria-label="The G protein: an on-off switch"><div class="hs-in">
+  <div class="hs-head"><h3>The G protein: an on&ndash;off switch</h3><span class="hs-code">C2.1.9</span></div>
+  <div class="hs-cols wide-left">
+    <ol class="hs-steps">
+      <li><span><b>Off.</b> The G protein (three subunits: &alpha;, &beta;, &gamma;) sits on the inside of the membrane with <b>GDP</b> bound.</span></li>
+      <li><span>The ligand binds the receptor outside; the receptor <b>changes shape</b>.</span></li>
+      <li><span>The receptor makes the &alpha; subunit release GDP and pick up <b>GTP</b>: <span class="k">switched on</span>.</span></li>
+      <li><span>The &alpha; subunit separates and activates an <b>effector</b>: an enzyme such as adenylyl cyclase, or an ion channel.</span></li>
+      <li><span>The &alpha; subunit breaks down GTP to GDP: <span class="k">switched off</span>. It joins &beta; and &gamma; again, ready for the next signal.</span></li>
+    </ol>
+    <div>
+      <div class="hs-box teal"><h4>A built-in timer</h4><p>Breaking down GTP means each G protein stays on for only seconds. While the ligand stays bound, one receptor switches on many G proteins: the first step of <b>amplification</b>.</p></div>
+      <p></p>
+      <div class="hs-box orange"><h4>When the switch jams: cholera</h4><p>Cholera toxin stops the &alpha; subunit breaking down GTP in gut cells. It stays on, cAMP stays high, and Cl<sup>&minus;</sup> ions and water pour into the gut: severe diarrhoea.</p></div>
+    </div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 460&ndash;461</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== Question slide: amplification (was slide 15) ===== -->
+<section class="hs" data-slide="amplify" aria-label="Practice: how big is amplification?"><div class="hs-in">
+  <div class="hs-head"><h3>Practice: how big is amplification?</h3><button type="button" class="hs-all">Show all answers</button><span class="hs-code">C2.1.7, 10</span></div>
+  <p class="sub">Approximate multiplication at each step after one adrenaline molecule binds (rounded values).</p>
+  <div class="hs-cols wide-right">
+    <table class="num">
+      <tr><th>Step</th><th>Each activates</th></tr>
+      <tr><td>Receptor &rarr; G proteins</td><td>10</td></tr>
+      <tr><td>Adenylyl cyclase &rarr; cAMP</td><td>100</td></tr>
+      <tr><td>Protein kinase A &rarr; next enzymes</td><td>10</td></tr>
+      <tr><td>Phosphorylase &rarr; glucose released</td><td>1000</td></tr>
+    </table>
+    <ol class="hs-qs">
+      <li>Calculate how many glucose molecules one adrenaline molecule could release. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">10 &times; 100 &times; 10 &times; 1000 = <b>10 000 000</b> (10<sup>7</sup>) glucose molecules from one adrenaline molecule.</div></li>
+      <li>Explain why amplification is useful in fight or flight. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">A tiny amount of adrenaline in the blood quickly releases a <b>large</b> amount of glucose for muscle respiration. Each step is fast, so the whole response takes only seconds.</div></li>
+      <li>Suggest why the signal must also be switched off quickly. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Once the danger has passed, glucose release must stop or blood glucose stays high and glycogen is wasted. Switching off also lets the cell respond to the next signal. (GTP is broken down, phosphodiesterase destroys cAMP, adrenaline leaves the receptor.)</div></li>
+    </ol>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== Question slide: check-in class 2 (was slide 16) ===== -->
+<section class="hs" data-slide="check2" aria-label="Check-in: class 2"><div class="hs-in">
+  <div class="hs-head"><h3>Check-in: class 2</h3><button type="button" class="hs-all">Show all answers</button><span class="hs-code">C2.1.6&ndash;9</span></div>
+  <ol class="hs-qs">
+    <li>Distinguish between transmembrane and intracellular receptors. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans"><b>Transmembrane:</b> span the plasma membrane and bind hydrophilic ligands (peptides, neurotransmitters) outside the cell; the signal passes in by transduction. <b>Intracellular:</b> in the cytoplasm or nucleus; bind hydrophobic ligands (steroids) that cross the membrane; usually change gene expression.</div></li>
+    <li>Explain what is meant by signal transduction. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Passing the message from a ligand bound <b>outside</b> to a response <b>inside</b>: the receptor changes shape and activates a chain of relay molecules, often with amplification, without the ligand entering.</div></li>
+    <li>Describe how acetylcholine changes the membrane potential. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">ACh binds its receptor, which is also an ion channel, and the channel opens. Na<sup>+</sup> ions diffuse in, so the inside becomes less negative (<b>depolarisation</b>). At threshold an action potential starts.</div></li>
+    <li>Outline how a G protein-coupled receptor passes on a signal. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">The ligand binds outside and the receptor changes shape. Inside, the G protein swaps GDP for GTP and is switched on. It activates an enzyme (e.g. adenylyl cyclase) or a channel, then switches off by breaking down GTP.</div></li>
+    <li>Explain what is meant by amplification. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Each activated molecule activates <b>many</b> of the next, so numbers multiply at each step. A few ligand molecules produce a large response.</div></li>
+  </ol>
+  <div class="hs-howto"><b>How to use this:</b> answer without your notes, then press <b>Show answer</b> or check against slides 15&ndash;21.</div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: adrenaline in different target cells ===== -->
+<section class="hs" data-slide="adr-targets" aria-label="Adrenaline: one hormone, many responses"><div class="hs-in">
+  <div class="hs-head"><h3>Adrenaline: one hormone, many responses</h3><span class="hs-code">C2.1.10</span></div>
+  <div class="hs-cols">
+    <div>
+      <h4>Inside a liver cell</h4>
+      <p>cAMP activates <span class="k">protein kinase A</span>. It adds phosphate to phosphorylase kinase, which then activates <span class="k">glycogen phosphorylase</span>: glycogen &rarr; glucose, which leaves the cell.</p>
+      <p>Protein kinase A also switches <b>off</b> glycogen synthase, so the glucose is not stored again.</p>
+      <div class="hs-box teal"><h4>Switching off</h4><p><span class="k">Phosphodiesterase</span> breaks cAMP down to AMP. Caffeine blocks phosphodiesterase, so cAMP, and its effects, last longer.</p></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>Target cell</th><th>Response</th></tr>
+        <tr><td>Liver</td><td>Glycogen broken down; glucose released into blood</td></tr>
+        <tr><td>Skeletal muscle</td><td>Glycogen broken down for its own respiration</td></tr>
+        <tr><td>Heart muscle</td><td>Faster, stronger contractions</td></tr>
+        <tr><td>Bronchiole muscle</td><td>Relaxes, so airways widen</td></tr>
+        <tr><td>Arterioles to gut and skin</td><td>Narrow, sending blood to the muscles</td></tr>
+      </table>
+      <p style="margin-top:.8cqw">Same hormone, different responses: cells have different types of adrenaline receptor and different enzymes inside.</p>
+    </div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 461&ndash;462</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: inside the insulin receptor ===== -->
+<section class="hs" data-slide="insulin-in" aria-label="Inside the insulin receptor"><div class="hs-in">
+  <div class="hs-head"><h3>Inside the insulin receptor</h3><span class="hs-code">C2.1.11</span></div>
+  <div class="hs-flow">
+    <div>Insulin binds the two &alpha; subunits outside</div>
+    <div>The two &beta; subunits move together and change shape</div>
+    <div class="on">&beta; subunits add phosphate from ATP to each other&rsquo;s <b>tyrosines</b></div>
+    <div>Phosphorylated tyrosines are docking sites for relay proteins</div>
+    <div class="or">Cascade: GLUT4 to the membrane; glycogen made</div>
+  </div>
+  <div class="hs-cols">
+    <div>
+      <p><b>Structure:</b> two &alpha; subunits outside the cell and two &beta; subunits that cross the membrane. The inner part of each &beta; subunit is the <span class="k">enzyme</span>: a <span class="k">tyrosine kinase</span>.</p>
+      <p>A kinase adds phosphate groups. Because the receptor phosphorylates <b>itself</b>, this is called <span class="k">autophosphorylation</span>.</p>
+      <p><b>Main targets:</b> muscle and fat cells (more glucose taken up through GLUT4) and liver cells (more glucose stored as glycogen). Blood glucose falls.</p>
+    </div>
+    <div class="hs-box orange"><h4>Type 2 diabetes</h4><p>Target cells become <b>insulin resistant</b>: fewer working receptors or weaker signalling inside. GLUT4 is not moved to the membrane, so blood glucose stays high even though insulin is present.</p><p>Compare type 1 diabetes, where the pancreas makes too little insulin.</p></div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 462&ndash;463</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: steroid hormones step by step ===== -->
+<section class="hs" data-slide="steroid-steps" aria-label="Steroid hormones step by step"><div class="hs-in">
+  <div class="hs-head"><h3>Steroid hormones step by step</h3><span class="hs-code">C2.1.12</span></div>
+  <div class="hs-cols wide-left">
+    <ol class="hs-steps">
+      <li><span>The hormone travels in the blood on a carrier protein, then leaves it.</span></li>
+      <li><span>It diffuses through the bilayer of <b>every</b> cell, but only target cells have its receptor.</span></li>
+      <li><span>It binds its <span class="k">receptor</span> in the cytoplasm or nucleus; the receptor changes shape.</span></li>
+      <li><span>The hormone&ndash;receptor complex enters the nucleus and binds <b>specific DNA sequences</b> (hormone response elements) near its target genes.</span></li>
+      <li><span>It acts as a <span class="k">transcription factor</span>: transcription of those genes goes up (or down).</span></li>
+      <li><span>New mRNA is translated into new proteins, which bring about the response.</span></li>
+    </ol>
+    <div>
+      <div class="hs-box teal"><h4>Timing</h4><p>Hours to start, because new proteins must be made, but the effect lasts hours to days.</p></div>
+      <p></p>
+      <div class="hs-box"><h4>Examples</h4><p>Oestradiol, progesterone, testosterone, cortisol, aldosterone.</p></div>
+      <p></p>
+      <div class="hs-box purple"><h4>Where is the amplification?</h4><p>No enzyme cascade, but each mRNA is translated many times, so one hormone molecule still gives many protein molecules.</p></div>
+    </div>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook p. 464</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: oestradiol and progesterone in the cycle ===== -->
+<section class="hs" data-slide="cycle" aria-label="Oestradiol and progesterone through the cycle"><div class="hs-in">
+  <div class="hs-head"><h3>Oestradiol and progesterone through the cycle</h3><span class="hs-code">C2.1.13</span></div>
+  <table>
+    <tr><th style="width:18%">Stage</th><th style="width:26%">Hormone</th><th>Target cells and effect</th></tr>
+    <tr><td>Early in the cycle</td><td>Low oestradiol</td><td>Hypothalamus and pituitary: <b>negative feedback</b> keeps FSH and LH in check</td></tr>
+    <tr><td>Just before ovulation</td><td>High oestradiol for about 2 days</td><td>Hypothalamus: more GnRH, so the pituitary releases a surge of LH (<b>positive feedback</b>): ovulation. Endometrium thickens.</td></tr>
+    <tr><td>After ovulation</td><td>Progesterone (and oestradiol) from the corpus luteum</td><td>Endometrium kept thick and full of blood vessels, ready for an embryo. Hypothalamus: GnRH reduced, so FSH and LH stay low.</td></tr>
+    <tr><td>No pregnancy</td><td>Progesterone falls</td><td>Endometrium breaks down (menstruation); FSH can rise and a new cycle starts</td></tr>
+  </table>
+  <div class="hs-box teal"><p><b>The same hormone can have opposite effects.</b> The response depends on the hormone&rsquo;s concentration and on which target cells, and which genes in them, respond. Details of the cycle are in D3.1.</p></div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook p. 465</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New: feedback examples ===== -->
+<section class="hs" data-slide="feedback-more" aria-label="Feedback: more examples"><div class="hs-in">
+  <div class="hs-head"><h3>Feedback: more examples</h3><span class="hs-code">C2.1.14</span></div>
+  <div class="hs-cols">
+    <div class="hs-box teal">
+      <h4>Negative feedback: keeps things stable</h4>
+      <ul>
+        <li><b>Blood glucose:</b> high glucose &rarr; insulin &rarr; glucose falls &rarr; less insulin</li>
+        <li><b>Thyroxine:</b> TSH &rarr; thyroxine; thyroxine reduces TRH and TSH release</li>
+        <li><b>Early cycle:</b> low oestradiol holds back FSH and LH</li>
+      </ul>
+      <p>The response <b>reverses</b> the change, keeping a variable near its set point.</p>
+    </div>
+    <div class="hs-box orange">
+      <h4>Positive feedback: drives a rapid change</h4>
+      <ul>
+        <li><b>Quorum sensing:</b> AHL switches on <i>luxI</i>, so more AHL is made</li>
+        <li><b>LH surge:</b> rising oestradiol &rarr; more LH &rarr; ovulation</li>
+        <li><b>Childbirth:</b> oxytocin &rarr; contractions &rarr; more oxytocin</li>
+      </ul>
+      <p>The response <b>increases</b> the change until an end point (birth, ovulation) breaks the loop.</p>
+    </div>
+  </div>
+  <div class="hs-box"><h4>Feedback inside a single cell</h4><p>Signalling pathways also switch themselves off. With a constant signal, cells remove or block some receptors (<b>desensitisation</b>), so they stop over-responding. This is why some drugs lose effect with repeated use.</p></div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL) &ndash; Textbook pp. 465&ndash;466</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== Question slide: working with data, insulin (was slide 22) ===== -->
+<section class="hs" data-slide="data-insulin" aria-label="Working with data: insulin and muscle cells"><div class="hs-in">
+  <div class="hs-head"><h3>Working with data: insulin and muscle cells</h3><button type="button" class="hs-all">Show all answers</button><span class="hs-code">C2.1.11</span></div>
+  <p class="sub">Glucose uptake by muscle cells at different insulin concentrations. These data are invented for practice; the pattern matches real studies.</p>
+  <div class="hs-cols wide-right">
+    <table class="num">
+      <tr><th>Insulin / pmol dm<sup>&minus;3</sup></th><th>Uptake / units</th></tr>
+      <tr><td>0</td><td>10</td></tr>
+      <tr><td>50</td><td>35</td></tr>
+      <tr><td>100</td><td>58</td></tr>
+      <tr><td>200</td><td>80</td></tr>
+      <tr><td>400</td><td>85</td></tr>
+    </table>
+    <ol class="hs-qs">
+      <li>Describe the effect of insulin on glucose uptake. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Uptake rises as insulin rises, from 10 to 85 units. It rises steeply up to 200 pmol dm<sup>&minus;3</sup>, then levels off: only 5 more units from 200 to 400.</div></li>
+      <li>Explain why uptake levels off. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Almost all insulin receptors are already occupied (<b>saturated</b>), and the number of GLUT4 transporters that can be moved to the membrane is limited. Adding more insulin cannot raise uptake much further.</div></li>
+      <li>Explain why uptake is not zero without insulin. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Some glucose transporters are always in the membrane, so glucose still enters by <b>facilitated diffusion</b> at a low rate.</div></li>
+      <li>Predict uptake in cells with fewer insulin receptors. <button type="button" class="hs-show">Show answer</button>
+        <div class="hs-ans">Lower uptake at every insulin concentration and a lower maximum, because fewer receptors can be activated. This is what happens in insulin resistance (type 2 diabetes).</div></li>
+    </ol>
+  </div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== New question slide: check-in class 3 ===== -->
+<section class="hs" data-slide="check3" aria-label="Check-in: class 3"><div class="hs-in">
+  <div class="hs-head"><h3>Check-in: class 3</h3><button type="button" class="hs-all">Show all answers</button><span class="hs-code">C2.1.10&ndash;14</span></div>
+  <ol class="hs-qs">
+    <li>Outline how adrenaline makes a liver cell release glucose. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Adrenaline binds a G protein-coupled receptor &rarr; the G protein is switched on &rarr; adenylyl cyclase makes cAMP from ATP &rarr; cAMP activates protein kinase A &rarr; a chain of phosphorylations activates glycogen phosphorylase &rarr; glycogen is broken down to glucose, which enters the blood.</div></li>
+    <li>Explain why the insulin receptor is called a tyrosine kinase. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">When insulin binds, the part of the receptor inside the cell acts as an enzyme (a kinase) that adds phosphate from ATP to <b>tyrosine</b> amino acids on the receptor itself. These phosphorylated tyrosines activate relay proteins.</div></li>
+    <li>Describe how a steroid hormone changes gene expression. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">It diffuses through the membrane and binds an intracellular receptor. The complex enters the nucleus, binds specific DNA sequences near target genes and acts as a <b>transcription factor</b>, changing their transcription, so new proteins are made.</div></li>
+    <li>Compare the effects of oestradiol and progesterone. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Both are steroids with intracellular receptors that change gene expression. Oestradiol acts on the hypothalamus (and pituitary), controlling GnRH and so FSH and LH. Progesterone acts on the endometrium, keeping it thick; it also lowers FSH and LH.</div></li>
+    <li>Distinguish positive from negative feedback, with an example of each. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans"><b>Negative:</b> the response reverses the change and keeps things stable (insulin lowers blood glucose, so less insulin is released). <b>Positive:</b> the response increases the change, driving it to an end point (AHL in quorum sensing; oxytocin in childbirth; the LH surge).</div></li>
+  </ol>
+  <div class="hs-howto"><b>How to use this:</b> answer without your notes, then press <b>Show answer</b> or check against slides 24&ndash;33.</div>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+
+<!-- ===== Question slide: exit activity (was slide 26) ===== -->
+<section class="hs" data-slide="exit" aria-label="Exit activity"><div class="hs-in">
+  <div class="hs-head"><h3>Exit activity: 5 minutes</h3><button type="button" class="hs-all">Show all answers</button></div>
+  <p class="k">On your own and without notes. Hand this in as you leave.</p>
+  <ol class="hs-qs hs-big">
+    <li>Distinguish between a transmembrane and an intracellular receptor. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Transmembrane receptors span the membrane and bind hydrophilic ligands outside the cell, passing the signal in by transduction. Intracellular receptors are in the cytoplasm or nucleus, bind hydrophobic ligands such as steroids, and change gene expression.</div></li>
+    <li>Outline the role of cAMP in the action of adrenaline. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans">Adrenaline (first messenger) stays outside. Through a G protein, adenylyl cyclase makes cAMP from ATP. cAMP is the <b>second messenger</b>: it activates protein kinase A, starting the cascade that releases glucose, and it amplifies the signal.</div></li>
+    <li>Give one example each of positive and negative feedback in signalling. <button type="button" class="hs-show">Show answer</button>
+      <div class="hs-ans"><b>Positive:</b> AHL switching on more AHL production in quorum sensing (or oxytocin in childbirth). <b>Negative:</b> insulin lowering blood glucose, so less insulin is released.</div></li>
+  </ol>
+  <div class="hs-foot"><span>C2.1 Chemical signalling (HL)</span><span class="hs-num"></span></div>
+</div></section>
+    </div>
+
     <div class="viewer-bar">
       <button type="button" id="viewer-prev" aria-label="Previous slide">&larr; Back</button>
-      <label for="viewer-range" class="viewer-count"><span id="viewer-num">1</span> of 27</label>
-      <input type="range" id="viewer-range" min="1" max="27" value="1">
+      <label for="viewer-range" class="viewer-count"><span id="viewer-num">1</span> of 40</label>
+      <input type="range" id="viewer-range" min="1" max="40" value="1">
       <button type="button" id="viewer-next" aria-label="Next slide">Next &rarr;</button>
     </div>
     <div class="viewer-videos" id="viewer-videos" hidden></div>
@@ -88,18 +511,19 @@
   <script id="slide-videos" type="application/json">
   {
     "5": [["Quorum Sensing: How Bacteria Talk", "Bonnie Bassler, TED", "q2nWNZ-gixI"]],
-    "12": [["Intro to Cell Signaling", "Amoeba Sisters", "-dbRterutHY"]],
-    "17": [["Signal Transduction Pathways", "Bozeman Science", "qOVkedxDqQo"]]
+    "17": [["Intro to Cell Signaling", "Amoeba Sisters", "-dbRterutHY"]],
+    "24": [["Signal Transduction Pathways", "Bozeman Science", "qOVkedxDqQo"]]
   }
   </script>
 </section>
-<section class="block" id="sims"><h2>Simulations and animations</h2><p class="block-intro">Simulations to control, and 3D walk-throughs and animations to watch, for this topic. Each one opens in a new tab; the slide number shows when it fits best in the lesson.</p><p class="sim-key"><span class="k-own">Made for What the Cell</span><span class="k-phet">PhET (University of Colorado)</span><span class="k-other">Other free websites</span></p><div class="sim-tabs" role="group" aria-label="Type"><button type="button" data-tab="all" aria-pressed="true">All (7)</button><button type="button" data-tab="sim" aria-pressed="false">Simulations (7)</button></div><div class="sim-list"><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="5">Slide 5</button></div><h3>Cell Signalling Lab: quorum sensing</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.2</span></p><p class="sim-task">Grow a population of bacteria in a squid&#39;s light organ and find the density at which their light genes switch on.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#qs" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-other" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="5">Slide 5</button></div><h3>Bacterial Quorum Sensing</h3><p class="sim-by">HHMI BioInteractive <span class="sim-codes">C2.1.2</span></p><p class="sim-task">Follow the experiments that showed how glowing bacteria sense their own numbers.</p><div class="sim-btns"><a class="sim-open" href="https://media.hhmi.org/biointeractive/click/Quorum_Sensing/01.html" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="13">Slide 13</button></div><h3>Cell Signalling Lab: acetylcholine receptor</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.8</span></p><p class="sim-task">Watch acetylcholine open a ligand-gated channel and follow the membrane potential to threshold and back.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#ach" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="17">Slide 17</button></div><h3>Cell Signalling Lab: adrenaline and G proteins</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.7, C2.1.9, C2.1.10</span></p><p class="sim-task">Step through adrenaline binding, the G protein, cAMP and the cascade that amplifies the signal.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#adr" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-other" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="17">Slide 17</button></div><h3>How Cells Communicate During Fight or Flight</h3><p class="sim-by">Learn.Genetics, University of Utah <span class="sim-codes">C2.1.9, C2.1.10</span></p><p class="sim-task">Follow adrenaline from its receptor, through the G protein, to glucose release in a liver cell.</p><div class="sim-btns"><a class="sim-open" href="https://learn.genetics.utah.edu/content/cells/fight_flight/" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="18">Slide 18</button></div><h3>Cell Signalling Lab: insulin and steroid receptors</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.11, C2.1.12, C2.1.13</span></p><p class="sim-task">Compare a tyrosine kinase receptor with an intracellular receptor that changes gene expression.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#ins" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-other" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="21">Slide 21</button></div><h3>Endocrine system</h3><p class="sim-by">Visualize Biology <span class="sim-codes">C2.1.14</span></p><p class="sim-task">Run blood glucose control with insulin and glucagon and test how negative feedback brings it back to normal.</p><div class="sim-btns"><a class="sim-open" href="https://visualizebiology.com/tools/endocrine-system/" target="_blank" rel="noopener">Open</a></div></article></div><script id="slide-sims" type="application/json">{"21":[["Endocrine system","Visualize Biology","https://visualizebiology.com/tools/endocrine-system/","Simulation"]],"18":[["Cell Signalling Lab: insulin and steroid receptors","What the Cell","https://whatthecell.org/signalling-lab.html#ins","Simulation"]],"17":[["Cell Signalling Lab: adrenaline and G proteins","What the Cell","https://whatthecell.org/signalling-lab.html#adr","Simulation"],["How Cells Communicate During Fight or Flight","Learn.Genetics, University of Utah","https://learn.genetics.utah.edu/content/cells/fight_flight/","Simulation"]],"5":[["Cell Signalling Lab: quorum sensing","What the Cell","https://whatthecell.org/signalling-lab.html#qs","Simulation"],["Bacterial Quorum Sensing","HHMI BioInteractive","https://media.hhmi.org/biointeractive/click/Quorum_Sensing/01.html","Simulation"]],"13":[["Cell Signalling Lab: acetylcholine receptor","What the Cell","https://whatthecell.org/signalling-lab.html#ach","Simulation"]]}</script></section>
+<script id="slide-order" type="application/json">["s01","s02","s03","s04","s05","h:qs-ahl","h:qs-beyond","s06","h:cyto-ca","s07","s08","h:local","h:data-qs","h:check1","s11","h:chem-receptor","s12","s13","h:ach-impulse","s14","h:g-cycle","h:amplify","h:check2","s17","h:adr-targets","s18","h:insulin-in","s19","h:steroid-steps","s20","h:cycle","s21","h:feedback-more","h:data-insulin","h:check3","s23","s24","s25","h:exit","s27"]</script>
+<section class="block" id="sims"><h2>Simulations and animations</h2><p class="block-intro">Simulations to control, and 3D walk-throughs and animations to watch, for this topic. Each one opens in a new tab; the slide number shows when it fits best in the lesson.</p><p class="sim-key"><span class="k-own">Made for What the Cell</span><span class="k-phet">PhET (University of Colorado)</span><span class="k-other">Other free websites</span></p><div class="sim-tabs" role="group" aria-label="Type"><button type="button" data-tab="all" aria-pressed="true">All (7)</button><button type="button" data-tab="sim" aria-pressed="false">Simulations (7)</button></div><div class="sim-list"><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="5">Slide 5</button></div><h3>Cell Signalling Lab: quorum sensing</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.2</span></p><p class="sim-task">Grow a population of bacteria in a squid&#39;s light organ and find the density at which their light genes switch on.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#qs" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-other" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="5">Slide 5</button></div><h3>Bacterial Quorum Sensing</h3><p class="sim-by">HHMI BioInteractive <span class="sim-codes">C2.1.2</span></p><p class="sim-task">Follow the experiments that showed how glowing bacteria sense their own numbers.</p><div class="sim-btns"><a class="sim-open" href="https://media.hhmi.org/biointeractive/click/Quorum_Sensing/01.html" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="18">Slide 18</button></div><h3>Cell Signalling Lab: acetylcholine receptor</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.8</span></p><p class="sim-task">Watch acetylcholine open a ligand-gated channel and follow the membrane potential to threshold and back.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#ach" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="24">Slide 24</button></div><h3>Cell Signalling Lab: adrenaline and G proteins</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.7, C2.1.9, C2.1.10</span></p><p class="sim-task">Step through adrenaline binding, the G protein, cAMP and the cascade that amplifies the signal.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#adr" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-other" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="24">Slide 24</button></div><h3>How Cells Communicate During Fight or Flight</h3><p class="sim-by">Learn.Genetics, University of Utah <span class="sim-codes">C2.1.9, C2.1.10</span></p><p class="sim-task">Follow adrenaline from its receptor, through the G protein, to glucose release in a liver cell.</p><div class="sim-btns"><a class="sim-open" href="https://learn.genetics.utah.edu/content/cells/fight_flight/" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-own" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="26">Slide 26</button></div><h3>Cell Signalling Lab: insulin and steroid receptors</h3><p class="sim-by">What the Cell <span class="sim-codes">C2.1.11, C2.1.12, C2.1.13</span></p><p class="sim-task">Compare a tyrosine kinase receptor with an intracellular receptor that changes gene expression.</p><div class="sim-btns"><a class="sim-open" href="https://whatthecell.org/signalling-lab.html#ins" target="_blank" rel="noopener">Open</a></div></article><article class="sim-card src-other" data-type="sim"><div class="sim-top"><span class="sim-type sim-sim">Simulation</span><button type="button" class="sim-slide" data-slide="32">Slide 32</button></div><h3>Endocrine system</h3><p class="sim-by">Visualize Biology <span class="sim-codes">C2.1.14</span></p><p class="sim-task">Run blood glucose control with insulin and glucagon and test how negative feedback brings it back to normal.</p><div class="sim-btns"><a class="sim-open" href="https://visualizebiology.com/tools/endocrine-system/" target="_blank" rel="noopener">Open</a></div></article></div><script id="slide-sims" type="application/json">{"32":[["Endocrine system","Visualize Biology","https://visualizebiology.com/tools/endocrine-system/","Simulation"]],"26":[["Cell Signalling Lab: insulin and steroid receptors","What the Cell","https://whatthecell.org/signalling-lab.html#ins","Simulation"]],"24":[["Cell Signalling Lab: adrenaline and G proteins","What the Cell","https://whatthecell.org/signalling-lab.html#adr","Simulation"],["How Cells Communicate During Fight or Flight","Learn.Genetics, University of Utah","https://learn.genetics.utah.edu/content/cells/fight_flight/","Simulation"]],"5":[["Cell Signalling Lab: quorum sensing","What the Cell","https://whatthecell.org/signalling-lab.html#qs","Simulation"],["Bacterial Quorum Sensing","HHMI BioInteractive","https://media.hhmi.org/biointeractive/click/Quorum_Sensing/01.html","Simulation"]],"18":[["Cell Signalling Lab: acetylcholine receptor","What the Cell","https://whatthecell.org/signalling-lab.html#ach","Simulation"]]}</script></section>
 <script src="../assets/sims.js?v=7571aa5a"></script>
 
 
 <section class="block" id="notes">
   <h2>Notes</h2>
-  <p class="block-intro">Written for this site from the class slides, with textbook page references for each statement. The chapter is on pages 450&ndash;466 of the course textbook. Image credits are on slide 27.</p>
+  <p class="block-intro">Written for this site from the class slides, with textbook page references for each statement. The chapter is on pages 450&ndash;466 of the course textbook. Image credits are on slide 40.</p>
   <!-- notes-pdf --><p class="notes-dl"><a class="dl" href="../resources/c2-1/ahl-c2-1-notes.pdf" data-filename="C2.1 Chemical signalling - notes.pdf">Download these notes (PDF)</a></p><!-- /notes-pdf -->
 
   <h3 class="note-group">Signals and receptors</h3>
@@ -176,6 +600,70 @@
   </div>
   <img class="sheet-preview" loading="lazy" src="../resources/c2-1/worksheet-preview.png" alt="First page of the worksheet" width="600" height="848">
 </section>
+<section class="block" id="dataq">
+  <div class="block-head"><h2>Data-based questions</h2></div>
+  <p class="block-intro">Questions built on experimental data, in the style of Paper 1B and Paper 2. The data are invented for practice; the patterns match real studies. Work each part on paper first, then press <b>Show answer</b> under it to check. 21 marks in total.</p>
+<article class="dq-card" id="dq-quorum"><header><h3>Glowing bacteria and the AHL signal</h3><span class="pill">11 marks</span></header>
+<div class="dq-intro"><p><i>Vibrio fischeri</i> bacteria were grown in flasks for 10 hours. Cell density and light output (arbitrary units) were measured every 2 hours. In one flask, synthetic AHL (the quorum sensing signal) was added at 0 h. Cell density was the same in both flasks.</p></div>
+<figure class="dq-graph"><svg viewBox="0 0 640 380" role="img" aria-label="Line graph of light output against time. Wild type: 0, 0, 1, 40, 180 and 220 at 0, 2, 4, 6, 8 and 10 hours. With AHL added at 0 hours: 2, 9, 33, 120, 205 and 225." style="width:100%;max-width:680px;height:auto;font-family:Atkinson Hyperlegible,Arial,sans-serif">
+  <g stroke="#E3DDF0" stroke-width="1"><line x1="70" y1="300" x2="580" y2="300"/><line x1="70" y1="246" x2="580" y2="246"/><line x1="70" y1="192" x2="580" y2="192"/><line x1="70" y1="138" x2="580" y2="138"/><line x1="70" y1="84" x2="580" y2="84"/><line x1="70" y1="30" x2="580" y2="30"/></g>
+  <g stroke="#1E0E4A" stroke-width="1.5"><line x1="70" y1="30" x2="70" y2="300"/><line x1="70" y1="300" x2="580" y2="300"/></g>
+  <g fill="#1E0E4A" font-size="13" text-anchor="end"><text x="62" y="304">0</text><text x="62" y="250">50</text><text x="62" y="196">100</text><text x="62" y="142">150</text><text x="62" y="88">200</text><text x="62" y="34">250</text></g>
+  <g fill="#1E0E4A" font-size="13" text-anchor="middle"><text x="70" y="320">0</text><text x="172" y="320">2</text><text x="274" y="320">4</text><text x="376" y="320">6</text><text x="478" y="320">8</text><text x="580" y="320">10</text></g>
+  <text x="325" y="346" fill="#1E0E4A" font-size="14" text-anchor="middle">Time / h</text>
+  <text transform="translate(20 165) rotate(-90)" fill="#1E0E4A" font-size="14" text-anchor="middle">Light output / arbitrary units</text>
+  <polyline fill="none" stroke="#2A1D5E" stroke-width="3" points="70,300 172,300 274,298.9 376,256.8 478,105.6 580,62.4"/>
+  <g fill="#2A1D5E"><circle cx="70" cy="300" r="4.5"/><circle cx="172" cy="300" r="4.5"/><circle cx="274" cy="298.9" r="4.5"/><circle cx="376" cy="256.8" r="4.5"/><circle cx="478" cy="105.6" r="4.5"/><circle cx="580" cy="62.4" r="4.5"/></g>
+  <polyline fill="none" stroke="#B0356F" stroke-width="3" stroke-dasharray="8 5" points="70,297.8 172,290.3 274,264.4 376,170.4 478,78.6 580,57"/>
+  <g fill="#fff" stroke="#B0356F" stroke-width="2.5"><rect x="66" y="293.8" width="8" height="8"/><rect x="168" y="286.3" width="8" height="8"/><rect x="270" y="260.4" width="8" height="8"/><rect x="372" y="166.4" width="8" height="8"/><rect x="474" y="74.6" width="8" height="8"/><rect x="576" y="53" width="8" height="8"/></g>
+  <g font-size="13" fill="#1E0E4A"><line x1="96" y1="52" x2="126" y2="52" stroke="#2A1D5E" stroke-width="3"/><circle cx="111" cy="52" r="4.5" fill="#2A1D5E"/><text x="134" y="56">Wild type</text>
+  <line x1="96" y1="76" x2="126" y2="76" stroke="#B0356F" stroke-width="3" stroke-dasharray="8 5"/><rect x="107" y="72" width="8" height="8" fill="#fff" stroke="#B0356F" stroke-width="2.5"/><text x="134" y="80">Wild type + AHL at 0 h</text></g>
+</svg></figure>
+<div class="dq-table table-wrap"><table><tr><th>Time / h</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><th>Cell density / million cells cm<sup>&minus;3</sup></th><td>1</td><td>4</td><td>15</td><td>60</td><td>200</td><td>260</td></tr></table></div>
+<ol class="dq-parts" type="a">
+<li><b>State</b> the light output of the wild type at 6 h. <span class="dq-mk">[1]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>40 arbitrary units (accept 38&ndash;42).</p></div></details></li>
+<li><b>Estimate</b>, using the graph and the table, the cell density at which light output of the wild type starts to rise steeply. <span class="dq-mk">[1]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>Between 15 and 60 million cells cm<sup>&minus;3</sup> (between 4 h and 6 h). Accept any value in this range.</p></div></details></li>
+<li><b>Compare</b> the light output of the two flasks. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>Any two of:</p><p>Both increase over time and end at a similar value (220 and 225 at 10 h).</p><p>With added AHL, light is produced from the start, while the wild type gives almost no light for the first 4 h.</p><p>The difference is greatest at 6 h (120 compared with 40); by 8&ndash;10 h the values are close.</p></div></details></li>
+<li><b>Explain</b> why adding AHL at 0 h causes light output at low cell density. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>The added AHL is already above the threshold concentration, so it binds the LuxR receptor in every cell [1].</p><p>LuxR with AHL bound acts as a transcription factor and switches on the light (<i>lux</i>) genes, so every cell makes luciferase even when there are few cells [1].</p></div></details></li>
+<li><b>Calculate</b> the light output per million cells cm<sup>&minus;3</sup> for the wild type at 4 h and at 10 h. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>4 h: 1 &divide; 15 = 0.067 [1]. 10 h: 220 &divide; 260 = 0.85 [1].</p><p>Each cell produces about 13 times more light at high density, showing the light genes are switched on above the threshold, not simply that there are more cells.</p></div></details></li>
+</ol>
+<p class="dq-sub">Mutant bacteria were then tested. Light output at 10 h:</p>
+<div class="dq-table table-wrap"><table><tr><th>Bacteria</th><th>Light at 10 h</th></tr><tr><th>Wild type</th><td>220</td></tr><tr><th><i>luxI</i> mutant (no LuxI enzyme)</th><td>0</td></tr><tr><th><i>luxI</i> mutant + AHL added</th><td>222</td></tr><tr><th><i>luxR</i> mutant (no LuxR protein)</th><td>0</td></tr><tr><th><i>luxR</i> mutant + AHL added</th><td>0</td></tr></table></div>
+<ol class="dq-parts" type="a" start="6">
+<li><b>Deduce</b> the roles of LuxI and LuxR from these results. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>LuxI is needed to <b>make</b> AHL: <i>luxI</i> mutants are dark, but glow normally when AHL is supplied [1].</p><p>LuxR is the <b>receptor</b> that detects AHL and switches on the light genes: <i>luxR</i> mutants stay dark even with AHL [1].</p></div></details></li>
+<li>The pathogen <i>Pseudomonas aeruginosa</i> uses a similar system to control toxins and biofilms. <b>Suggest</b> why a drug that blocks its LuxR-type receptor could treat infections, and one advantage over antibiotics. <span class="dq-mk">[1]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>The bacteria cannot sense their numbers, so they never switch on toxin and biofilm genes together, and the immune system can clear them. Because the drug does not kill the bacteria, there is less selection for resistance (and helpful bacteria are not harmed).</p></div></details></li>
+</ol>
+</article>
+<article class="dq-card" id="dq-adrenaline"><header><h3>Adrenaline, cAMP and glucose release</h3><span class="pill">10 marks</span></header>
+<div class="dq-intro"><p>Liver cells were kept in a solution with different concentrations of adrenaline for 5 minutes. The concentration of cAMP inside the cells and the rate of glucose release were measured. Values are means of five samples.</p></div>
+<div class="dq-table table-wrap"><table><tr><th>Adrenaline / nmol dm<sup>&minus;3</sup></th><td>0</td><td>1</td><td>10</td><td>100</td><td>1000</td></tr><tr><th>cAMP / pmol mg<sup>&minus;1</sup> protein</th><td>2</td><td>6</td><td>25</td><td>48</td><td>50</td></tr><tr><th>Glucose release / &micro;mol g<sup>&minus;1</sup> min<sup>&minus;1</sup></th><td>0.4</td><td>0.9</td><td>2.6</td><td>4.1</td><td>4.2</td></tr></table></div>
+<ol class="dq-parts" type="a">
+<li><b>Describe</b> the effect of adrenaline concentration on cAMP concentration. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>cAMP increases as adrenaline increases, from 2 to 48 pmol mg<sup>&minus;1</sup> between 0 and 100 nmol dm<sup>&minus;3</sup> [1].</p><p>Above 100 nmol dm<sup>&minus;3</sup> it levels off at about 50 [1].</p></div></details></li>
+<li><b>Calculate</b> the percentage increase in glucose release when adrenaline rises from 0 to 10 nmol dm<sup>&minus;3</sup>. <span class="dq-mk">[1]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>(2.6 &minus; 0.4) &divide; 0.4 &times; 100 = <b>550%</b></p></div></details></li>
+<li><b>Explain</b> why glucose release levels off at high adrenaline concentrations. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>Almost all the adrenaline receptors are occupied (saturated), so extra adrenaline cannot activate more G proteins [1].</p><p>cAMP therefore hardly rises (48 to 50), so the enzyme cascade and glycogen breakdown cannot go any faster [1].</p></div></details></li>
+</ol>
+<p class="dq-sub">The experiment was repeated at 10 nmol dm<sup>&minus;3</sup> adrenaline with two drugs added separately.</p>
+<div class="dq-table table-wrap"><table><tr><th>Treatment</th><th>cAMP / pmol mg<sup>&minus;1</sup></th><th>Glucose release</th></tr><tr><th>Adrenaline only</th><td>25</td><td>2.6</td></tr><tr><th>+ phosphodiesterase inhibitor</th><td>60</td><td>4.0</td></tr><tr><th>+ drug that blocks the adrenaline receptor</th><td>3</td><td>0.5</td></tr></table></div>
+<ol class="dq-parts" type="a" start="4">
+<li><b>Explain</b> the effect of the phosphodiesterase inhibitor. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>Phosphodiesterase normally breaks cAMP down to AMP; when it is inhibited, cAMP builds up (25 to 60) [1].</p><p>More cAMP activates more protein kinase A, so more glycogen phosphorylase is activated and glucose release rises (2.6 to 4.0) [1].</p></div></details></li>
+<li><b>Explain</b> the effect of the receptor-blocking drug. <span class="dq-mk">[2]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>The drug occupies the receptor, so adrenaline cannot bind and the G protein and adenylyl cyclase are not activated [1].</p><p>cAMP stays at its resting level (3), so glucose release stays at the resting rate (0.5) [1].</p></div></details></li>
+<li><b>Suggest</b> why some glucose is released even with no adrenaline. <span class="dq-mk">[1]</span>
+<details class="dq-ans"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div><p>There is always a little cAMP (2 pmol mg<sup>&minus;1</sup>) and some glycogen phosphorylase is always active, so a small amount of glycogen is broken down all the time.</p></div></details></li>
+</ol>
+</article>
+</section>
 <script id="quiz-data" type="application/json">
 [
  {"s":"C2.1.1","q":"What is a ligand?","o":["A signalling chemical that binds a receptor","A receptor protein","An enzyme","A gene"],"a":0,"e":"Receptors are specific to their ligands."},
@@ -215,7 +703,7 @@
     <p class="rights">&copy; 2026 Akash Parthi Bendran. Please ask before using or sharing any resources from this site: see <a href="../about.html#permission">permission to use</a>.</p>
   </main>
 </div>
-<script src="../assets/subtopic.js?v=eb2cf5e4"></script>
+<script src="../assets/subtopic.js?v=20261204"></script>
 <!-- lang --><script src="../assets/lang-help.js?v=420ab016" data-set="dp" data-v="bcfde9cb"></script><!-- /lang -->
 </body>
 </html>
